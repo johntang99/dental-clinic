@@ -111,3 +111,17 @@ How it renders (`components/sections/bridge.tsx`):
   `.sg.sg-embed` (classic theme colours mapped onto the signature tokens; icon sprite included).
 `page.cta` may be `true` or `{ variant }`; `head.variant` picks the page top layout.
 Classic sections take an optional `locale` for the signature layouts' labels and links.
+
+## Section library (添加 Add) — every site
+The Add dialog has three groups: sections this page can show again, copies of sections already on the
+site (signature), and new sections from `lib/blocks/starters.ts` (`LIBRARY_TYPES`, starter content in
+zh/en with placeholder text to replace). A page with its own booking bar re-shows it instead of adding one.
+
+Classic pages hold added sections in `blocks[]` (each with an `id`); the layout file places them with
+`{ "id": "block:<id>" }` among the template sections. Blocks not in the layout file are hidden.
+- Render: `components/sections/PageBlocks.tsx` — home renders `PageBlock` in layout order; inner pages
+  render `PageBlocks` (CSS `order` = layout index). Blocks use the signature block renderer inside
+  `SgEmbed`, with a context built from the classic site (blog posts, services, `site.json` locations,
+  `testimonials.json` reviews; clinic buttons go to `/contact`).
+- New shared-kind blocks on classic sites start on the classic layout (`CLASSIC_START_VARIANT`).
+- Editor: `insertClassicBlock` / `removeClassicBlock` in `lib/page-builder/model.ts`.

@@ -11,6 +11,7 @@ import HeroSection from '@/components/sections/Hero';
 import { HeroVariant } from '@/lib/section-variants';
 import { isSignature } from '@/lib/signature/skin';
 import { redirect } from 'next/navigation';
+import { PageBlocks } from '@/components/sections/PageBlocks';
 
 interface ContactPageContent {
   hero: {
@@ -376,6 +377,7 @@ export default async function ContactPage({ params }: ContactPageProps) {
         </div>
         </section>
       )}
+      <PageBlocks siteId={siteId} locale={locale} content={content} layout={layout} />
     </main>
   );
 }

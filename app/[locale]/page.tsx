@@ -6,6 +6,8 @@ import { buildPageMetadata } from '@/lib/seo';
 import type { SiteInfo, BlogPost } from '@/lib/types';
 import { CredentialsSection } from '@/components/sections/HeroSection';
 import Hero from '@/components/sections/Hero';
+import { PageBlock } from '@/components/sections/PageBlocks';
+import { BLOCK_PREFIX } from '@/lib/blocks/starters';
 import TestimonialsSection from '@/components/sections/TestimonialsSection';
 import HowItWorksSection from '@/components/sections/HowItWorksSection';
 import ConditionsSection from '@/components/sections/ConditionsSection';
@@ -209,6 +211,9 @@ export default async function HomePage({ params }: PageProps) {
   }
 
   const renderSection = (sectionId: string) => {
+    if (sectionId.startsWith(BLOCK_PREFIX)) {
+      return <PageBlock siteId={siteId} locale={locale} id={sectionId} blocks={(content as any).blocks} />;
+    }
     switch (sectionId) {
       case 'hero':
         return (

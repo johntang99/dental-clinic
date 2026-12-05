@@ -14,6 +14,7 @@ import { HeroVariant } from '@/lib/section-variants';
 import { isSignature } from '@/lib/signature/skin';
 import { signatureMetadata, loadSignaturePage, loadSignatureContext } from '@/lib/signature/data';
 import { SignatureStandard } from '@/components/signature/Pages';
+import { PageBlocks } from '@/components/sections/PageBlocks';
 
 interface CaseStudy {
   id: string;
@@ -326,6 +327,7 @@ export default async function CaseStudiesPage({ params }: CaseStudiesPageProps) 
           />
         </div>
       )}
+      <PageBlocks siteId={siteId} locale={locale} content={content} layout={layout} />
     </main>
   );
 }

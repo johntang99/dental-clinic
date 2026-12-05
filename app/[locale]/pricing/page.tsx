@@ -7,6 +7,7 @@ import { Locale } from '@/lib/types';
 import { Accordion, Badge } from '@/components/ui';
 import CTASection from '@/components/sections/CTASection';
 import { isSignature } from '@/lib/signature/skin';
+import { PageBlocks } from '@/components/sections/PageBlocks';
 
 interface PricingPageData {
   hero: {
@@ -465,6 +466,7 @@ export default async function PricingPage({ params }: PricingPageProps) {
           />
         </div>
       )}
+      <PageBlocks siteId={siteId} locale={locale} content={content} layout={layout} />
     </main>
   );
 }

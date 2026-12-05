@@ -4,6 +4,7 @@
  * applies those edits back to the right file. Pure functions — no I/O.
  */
 import { CLASSIC_PAGES, PAGE_SETTING_KEYS, SECTION_TYPES, type ClassicSectionDef } from './registry';
+import { BLOCK_PREFIX } from '@/lib/blocks/starters';
 
 export type PageModel = 'classic' | 'signature';
 
@@ -84,6 +85,27 @@ function seoSection(content: any): BuilderSection[] {
     : [];
 }
 
+/** A block added to a classic page (layout entry `block:<id>`). */
+function classicBlockSection(content: any, key: string, hidden: boolean): BuilderSection | null {
+  const blocks: any[] = Array.isArray(content?.blocks) ? content.blocks : [];
+  const i = blocks.findIndex((b) => `${BLOCK_PREFIX}${b?.id}` === key);
+  if (i < 0) return null;
+  const b = blocks[i];
+  return {
+    key,
+    type: SECTION_TYPES[b?.type] ? b.type : 'generic',
+    subtitle: typeof b?.title === 'string' && b.title ? b.title : undefined,
+    hidden,
+    movable: true,
+    hideable: true,
+    removable: true,
+    anchor: key,
+    paths: [['blocks', String(i)]],
+    variantPaths: SECTION_TYPES[b?.type]?.variants ? [['blocks', String(i), 'variant']] : undefined,
+    blockIndex: i,
+  };
+}
+
 export function classicSections(slug: string, content: any, layout: LayoutFile | null): BuilderSection[] {
   const page = CLASSIC_PAGES[slug];
   const out: BuilderSection[] = [...seoSection(content)];
@@ -97,6 +119,11 @@ export function classicSections(slug: string, content: any, layout: LayoutFile |
 
     if (useLayout) {
       for (const id of listed) {
+        if (id.startsWith(BLOCK_PREFIX)) {
+          const sec = classicBlockSection(content, id, false);
+          if (sec) out.push(sec);
+          continue;
+        }
         const def = defs.get(id) || { id, type: SECTION_TYPES[id] ? id : 'generic', paths: [[id]] };
         out.push(classicSection(def, false, true));
       }
@@ -110,7 +137,16 @@ export function classicSections(slug: string, content: any, layout: LayoutFile |
         if (present(def)) out.push(classicSection(def, false, page.layout));
       }
     }
+    // added blocks not placed by the layout file are hidden
+    for (const b of Array.isArray(content?.blocks) ? content.blocks : []) {
+      const key = `${BLOCK_PREFIX}${b?.id}`;
+      if (b?.id && !(useLayout && listed.includes(key))) {
+        const sec = classicBlockSection(content, key, true);
+        if (sec) out.push(sec);
+      }
+    }
     for (const sec of out) sec.paths.forEach((p) => claimed.add(p[0]));
+    claimed.add('blocks');
   }
 
   const leftovers = Object.keys(content || {}).filter((k) => !claimed.has(k) && !PAGE_SETTING_KEYS.has(k));
@@ -202,6 +238,37 @@ export function setCtaShown(content: any, shown: boolean) {
   if (shown) next.cta = true;
   else delete next.cta;
   return next;
+}
+
+/** Classic page: add a block and place it in the layout after `afterKey` (or at the end). */
+export function insertClassicBlock(
+  content: any,
+  sections: BuilderSection[],
+  layout: LayoutFile | null,
+  block: any,
+  id: string,
+  afterKey?: string
+): { content: any; layout: LayoutFile; key: string } {
+  const copy = JSON.parse(JSON.stringify(block));
+  delete copy.hidden;
+  copy.id = id;
+  const key = `${BLOCK_PREFIX}${id}`;
+  const visible = sections.filter((s) => s.movable && !s.hidden);
+  const idx = afterKey ? visible.findIndex((s) => s.key === afterKey) : -1;
+  const at = idx < 0 ? visible.length : idx + 1;
+  visible.splice(at, 0, { key, type: copy.type, hidden: false, movable: true, hideable: true, removable: true, paths: [] });
+  return { content: { ...content, blocks: [...(content.blocks || []), copy] }, layout: classicLayoutFrom(visible, layout), key };
+}
+
+/** Classic page: remove a block and its layout entry. */
+export function removeClassicBlock(content: any, layout: LayoutFile | null, key: string) {
+  const blocks = (content.blocks || []).filter((b: any) => `${BLOCK_PREFIX}${b?.id}` !== key);
+  const next = { ...content, blocks };
+  if (!blocks.length) delete next.blocks;
+  return {
+    content: next,
+    layout: layout ? { ...layout, sections: (layout.sections || []).filter((s) => s.id !== key) } : layout,
+  };
 }
 
 export function removeBlock(content: any, index: number) {

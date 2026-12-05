@@ -25,6 +25,8 @@ export interface BlockExtras {
   currentSlug?: string;
   /** preselected clinic id for the booking form (from ?clinic=) */
   clinic?: string;
+  /** where a clinic card's details button goes (sites without /clinics/<id> pages) */
+  clinicLink?: string;
 }
 
 type Ctx = SignatureContext & BlockExtras;
@@ -168,7 +170,7 @@ export function ClinicCard({ loc, ctx }: { loc: SgLocation; ctx: Ctx }) {
         </div>
         <ClinicInfo loc={loc} locale={locale} />
         <div className="row">
-          <a className="btn" href={localizeUrl(`/clinics/${loc.id}`, locale)}>
+          <a className="btn" href={localizeUrl(ctx.clinicLink || `/clinics/${loc.id}`, locale)}>
             {ui.clinicDetails}
           </a>
           <a className="btn ghost" href={mapsUrl(loc)} target="_blank" rel="noopener" data-track={`map_${loc.id}`}>
@@ -196,10 +198,12 @@ export function ClinicInfo({ loc, transit = true, locale }: { loc: SgLocation; t
           {paren(loc.languagesLabel, locale)}
         </span>
       </div>
-      <div>
-        <Ic name="clock" />
-        <span>{loc.hoursText}</span>
-      </div>
+      {loc.hoursText && (
+        <div>
+          <Ic name="clock" />
+          <span>{loc.hoursText}</span>
+        </div>
+      )}
       {transit && loc.transit?.text && (
         <div>
           <Ic name={loc.transit.icon || 'pin'} />
@@ -484,7 +488,7 @@ function renderBlock(b: SgBlock, ctx: Ctx, key: number): ReactNode {
               key: `${i}-${s.title}`,
               title: s.title,
               href: localizeUrl(s.href, locale),
-              icon: <Ic name={s.icon} />,
+              icon: <CardIcon name={s.icon} />,
               image: s.image || serviceFor(s.href)?.head?.image,
               description: s.text,
               tag: s.tag,
@@ -501,7 +505,7 @@ function renderBlock(b: SgBlock, ctx: Ctx, key: number): ReactNode {
         key: s.slug,
         title: s.hubTitle || s.title,
         href: localizeUrl(`/services/${s.slug}`, locale),
-        icon: <Ic name={s.icon} />,
+        icon: <CardIcon name={s.icon} />,
         image: s.head?.image,
         description: s.head?.lead,
         bullets: s.list,
@@ -537,7 +541,7 @@ function renderBlock(b: SgBlock, ctx: Ctx, key: number): ReactNode {
               key: s.slug,
               title: s.title,
               href: localizeUrl(`/services/${s.slug}`, locale),
-              icon: <Ic name={s.icon} />,
+              icon: <CardIcon name={s.icon} />,
               image: s.head?.image,
               // the original block shows only icon + name; text appears in layouts built around it
               description: variant === 'icon-cards' ? undefined : s.head?.lead,

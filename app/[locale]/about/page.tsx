@@ -17,6 +17,7 @@ import { CheckCircle2, MapPin, Clock } from 'lucide-react';
 import { isSignature } from '@/lib/signature/skin';
 import { signatureMetadata, loadSignaturePage, loadSignatureContext } from '@/lib/signature/data';
 import { SignatureStandard } from '@/components/signature/Pages';
+import { PageBlocks } from '@/components/sections/PageBlocks';
 
 interface AboutPageData {
   hero: {
@@ -721,6 +722,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
           />
         </div>
       )}
+      <PageBlocks siteId={siteId} locale={locale} content={content} layout={layout} />
     </main>
   );
 }

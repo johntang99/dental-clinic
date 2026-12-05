@@ -11,6 +11,7 @@ import { Button, Badge, Card, CardHeader, CardTitle, CardDescription, CardConten
 import CTASection from '@/components/sections/CTASection';
 import { Shield, Heart, Sparkles } from 'lucide-react';
 import { isSignature } from '@/lib/signature/skin';
+import { PageBlocks } from '@/components/sections/PageBlocks';
 
 interface ConditionsPageData {
   layoutVariant?: 'categories-tabs' | 'category-detail-alternating';
@@ -616,6 +617,7 @@ export default async function ConditionsPage({ params }: ConditionsPageProps) {
           />
         </div>
       )}
+      <PageBlocks siteId={siteId} locale={locale} content={content} layout={layout} />
     </main>
   );
 }

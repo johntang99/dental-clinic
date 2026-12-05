@@ -5,6 +5,7 @@ import { SignatureFieldsForm, labelFor } from '@/components/admin/panels/Signatu
 import { ImagePickerModal } from '@/components/admin/ImagePickerModal';
 import VariantThumb from './VariantThumb';
 import { PAGE_LABELS, SECTION_TYPES, pagePath } from '@/lib/page-builder/registry';
+import { BLOCK_PREFIX, LIBRARY_TYPES, newBlockId, starterBlock } from '@/lib/blocks/starters';
 import {
   type BuilderSection,
   type LayoutFile,
@@ -12,6 +13,8 @@ import {
   classicLayoutFrom,
   getAt,
   insertBlock,
+  insertClassicBlock,
+  removeClassicBlock,
   setCtaShown,
   moveBlock,
   removeBlock,
@@ -212,6 +215,13 @@ export default function PageBuilder({
 
   const remove = (sec: BuilderSection) => {
     if (sec.blockIndex === undefined) return;
+    if (model === 'classic' && sec.key.startsWith(BLOCK_PREFIX)) {
+      const next = removeClassicBlock(content, layout, sec.key);
+      setContent(next.content);
+      setLayout(next.layout);
+      setConfirmRemove('');
+      return;
+    }
     setContent(removeBlock(content, sec.blockIndex));
     setConfirmRemove('');
   };
@@ -231,7 +241,11 @@ export default function PageBuilder({
 
   const openLibrary = async () => {
     setShowLibrary(true);
-    if (model !== 'signature' || libraryItems) return;
+    if (libraryItems) return;
+    if (model !== 'signature') {
+      setLibraryItems([]);
+      return;
+    }
     // Starting points = one example of each block type used on this site.
     const found = new Map<string, { from: string; block: any }>();
     for (const p of pages) {
@@ -244,6 +258,14 @@ export default function PageBuilder({
   };
 
   const addBlock = (block: any) => {
+    if (model === 'classic') {
+      const next = insertClassicBlock(content, sections, layout, block, newBlockId(), current?.key);
+      setContent(next.content);
+      setLayout(next.layout);
+      setSelected(next.key);
+      setShowLibrary(false);
+      return;
+    }
     const at = current?.blockIndex !== undefined ? current.blockIndex + 1 : (content.blocks || []).length;
     setContent(insertBlock(content, block, at));
     setSelected(`block-${at}`);
@@ -432,6 +454,11 @@ export default function PageBuilder({
     : '';
   const hiddenClassic = model === 'classic' ? sections.filter((s) => s.movable && s.hidden) : [];
   const ctaOff = model === 'signature' ? sections.find((s) => s.key === 'cta' && s.hidden) : undefined;
+  // pages with their own booking bar (shown or hidden) re-show it instead of adding a second one
+  const hasOwnCta = sections.some((s) => s.key === 'cta');
+  const starters = LIBRARY_TYPES.filter((t) => !(t === 'cta' && hasOwnCta) && !(libraryItems || []).some((it) => it.block?.type === t)).map((t) =>
+    starterBlock(t, locale, model === 'signature' ? 'signature' : 'classic')
+  );
 
   return (
     <div className="-mx-6 -my-6 flex h-[calc(100vh-64px)] flex-col bg-gray-50">
@@ -736,74 +763,83 @@ export default function PageBuilder({
               <h3 className="text-base font-semibold">添加版块 Add a section</h3>
               <button type="button" onClick={() => setShowLibrary(false)} className="text-gray-400 hover:text-gray-700">✕</button>
             </div>
-            {model === 'classic' ? (
-              hiddenClassic.length ? (
-                <div className="grid gap-2 sm:grid-cols-2">
-                  {hiddenClassic.map((sec) => (
-                    <button
-                      key={sec.key}
-                      type="button"
-                      onClick={() => {
-                        toggleHidden(sec);
-                        setSelected(sec.key);
-                        setShowLibrary(false);
-                      }}
-                      className="flex items-center gap-3 rounded-lg border border-gray-200 p-2 text-left hover:border-blue-400"
-                    >
-                      <VariantThumb type={sec.type} variant={(sec.variantPaths && (getAt(content, sec.variantPaths[0]) as string)) || SECTION_TYPES[sec.type]?.defaultVariant} className="w-24 shrink-0 rounded" />
-                      <span>
-                        <span className="block text-sm font-medium">{SECTION_TYPES[sec.type]?.label.zh}</span>
-                        <span className="block text-xs text-gray-400">{SECTION_TYPES[sec.type]?.label.en} · 已有内容，重新显示</span>
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              ) : (
-                <p className="text-sm text-gray-500">此页面所有版块都已显示。All of this page&apos;s sections are already shown.</p>
-              )
-            ) : libraryItems === null ? (
+            {libraryItems === null ? (
               <p className="text-sm text-gray-400">加载中… Loading…</p>
             ) : (
-              <>
-                <p className="mb-3 text-xs text-gray-500">
-                  新版块会复制本网站已有的同类版块作为起点，插入到当前选中版块之后。New sections start as a copy of one already on this site and go after the selected section.
+              <div className="space-y-5">
+                <p className="text-xs text-gray-500">
+                  新版块插入到当前选中版块之后，可在右侧预览中修改后再保存。New sections go after the selected section; edit them in the preview before saving.
                 </p>
-                <div className="grid gap-2 sm:grid-cols-2">
-                  {ctaOff && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        toggleHidden(ctaOff);
-                        setSelected('cta');
-                        setShowLibrary(false);
-                      }}
-                      className="flex items-center gap-3 rounded-lg border border-gray-200 p-2 text-left hover:border-blue-400"
-                    >
-                      <VariantThumb type="sg-cta" className="w-24 shrink-0 rounded" />
-                      <span>
-                        <span className="block text-sm font-medium">{SECTION_TYPES['sg-cta'].label.zh}</span>
-                        <span className="block text-xs text-gray-400">{SECTION_TYPES['sg-cta'].label.en} · 放在页面底部 Goes at the bottom</span>
-                      </span>
-                    </button>
-                  )}
-                  {libraryItems.map(({ from, block }) => (
-                    <button
-                      key={block.type}
-                      type="button"
-                      onClick={() => addBlock(block)}
-                      className="flex items-center gap-3 rounded-lg border border-gray-200 p-2 text-left hover:border-blue-400"
-                    >
-                      <VariantThumb type={block.type} className="w-24 shrink-0 rounded" />
-                      <span>
-                        <span className="block text-sm font-medium">{SECTION_TYPES[block.type]?.label.zh || block.type}</span>
-                        <span className="block text-xs text-gray-400">
-                          {SECTION_TYPES[block.type]?.label.en || ''} · 来自 {pageLabel(from)}
-                        </span>
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </>
+                {(hiddenClassic.length > 0 || ctaOff) && (
+                  <div>
+                    <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-400">重新显示 Show again</h4>
+                    <div className="grid gap-2 sm:grid-cols-2">
+                      {[...(ctaOff ? [ctaOff] : []), ...hiddenClassic].map((sec) => (
+                        <button
+                          key={sec.key}
+                          type="button"
+                          onClick={() => {
+                            toggleHidden(sec);
+                            setSelected(sec.key);
+                            setShowLibrary(false);
+                          }}
+                          className="flex items-center gap-3 rounded-lg border border-gray-200 p-2 text-left hover:border-blue-400"
+                        >
+                          <VariantThumb type={sec.type} variant={(sec.variantPaths && (getAt(content, sec.variantPaths[0]) as string)) || SECTION_TYPES[sec.type]?.defaultVariant} className="w-24 shrink-0 rounded" />
+                          <span>
+                            <span className="block text-sm font-medium">{SECTION_TYPES[sec.type]?.label.zh || sec.type}</span>
+                            <span className="block text-xs text-gray-400">{SECTION_TYPES[sec.type]?.label.en} · 已有内容 Has content</span>
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {libraryItems.length > 0 && (
+                  <div>
+                    <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-400">复制本站版块 Copy from this site</h4>
+                    <div className="grid gap-2 sm:grid-cols-2">
+                      {libraryItems.map(({ from, block }) => (
+                        <button
+                          key={block.type}
+                          type="button"
+                          onClick={() => addBlock(block)}
+                          className="flex items-center gap-3 rounded-lg border border-gray-200 p-2 text-left hover:border-blue-400"
+                        >
+                          <VariantThumb type={block.type} variant={block.variant || SECTION_TYPES[block.type]?.defaultVariant} className="w-24 shrink-0 rounded" />
+                          <span>
+                            <span className="block text-sm font-medium">{SECTION_TYPES[block.type]?.label.zh || block.type}</span>
+                            <span className="block text-xs text-gray-400">
+                              {SECTION_TYPES[block.type]?.label.en || ''} · 来自 {pageLabel(from)}
+                            </span>
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {starters.length > 0 && (
+                  <div>
+                    <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-400">新版块 New section</h4>
+                    <div className="grid gap-2 sm:grid-cols-2">
+                      {starters.map((block) => (
+                        <button
+                          key={String(block.type)}
+                          type="button"
+                          onClick={() => addBlock(block)}
+                          className="flex items-center gap-3 rounded-lg border border-gray-200 p-2 text-left hover:border-blue-400"
+                        >
+                          <VariantThumb type={String(block.type)} variant={(block.variant as string) || SECTION_TYPES[String(block.type)]?.defaultVariant} className="w-24 shrink-0 rounded" />
+                          <span>
+                            <span className="block text-sm font-medium">{SECTION_TYPES[String(block.type)]?.label.zh || String(block.type)}</span>
+                            <span className="block text-xs text-gray-400">{SECTION_TYPES[String(block.type)]?.label.en || ''} · 空白模板 Starter</span>
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
             )}
           </div>
         </div>

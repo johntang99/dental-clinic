@@ -15,6 +15,7 @@ import { Award, Users, Shield } from 'lucide-react';
 import { isSignature } from '@/lib/signature/skin';
 import { signatureMetadata, loadSignaturePage, loadSignatureContext } from '@/lib/signature/data';
 import { SignatureStandard } from '@/components/signature/Pages';
+import { PageBlocks } from '@/components/sections/PageBlocks';
 
 interface ServicesPageProps {
   params: {
@@ -396,6 +397,7 @@ export default async function ServicesPageComponent({ params }: ServicesPageProp
           />
         </div>
       )}
+      <PageBlocks siteId={siteId} locale={locale} content={content} layout={layout} />
     </main>
   );
 }

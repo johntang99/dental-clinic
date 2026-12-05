@@ -8,6 +8,7 @@ import CTASection from '@/components/sections/CTASection';
 import HeroSection from '@/components/sections/Hero';
 import { HeroVariant } from '@/lib/section-variants';
 import { isSignature } from '@/lib/signature/skin';
+import { PageBlocks } from '@/components/sections/PageBlocks';
  
  import GalleryGrid, { GalleryCategory, GalleryImage } from '@/components/gallery/GalleryGrid';
  import { MapPin, Clock } from 'lucide-react';
@@ -251,6 +252,7 @@ interface PageLayoutConfig {
           />
         </div>
       )}
+       <PageBlocks siteId={siteId} locale={locale} content={content} layout={layout} />
      </main>
    );
  }
