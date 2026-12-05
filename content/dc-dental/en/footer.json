@@ -1,0 +1,68 @@
+{
+  "about": {
+    "title": "DC Dental · Harvardian Dental Care",
+    "text": "A comprehensive dental practice known for dental implants and gum disease treatment. Lead Dentist Dr. Jun S. Song graduated from Columbia University College of Dental Medicine and completed periodontal training at Harvard School of Dental Medicine."
+  },
+  "clinicLinkText": "Clinic details →",
+  "quickLinks": {
+    "title": "Quick Links",
+    "links": [
+      {
+        "text": "Dental Implants",
+        "url": "/services/dental-implants"
+      },
+      {
+        "text": "LANAP Laser Gum Therapy",
+        "url": "/services/lanap"
+      },
+      {
+        "text": "Services",
+        "url": "/services"
+      },
+      {
+        "text": "Insurance & Payment",
+        "url": "/insurance"
+      },
+      {
+        "text": "Book Online",
+        "url": "/book"
+      }
+    ]
+  },
+  "legal": {
+    "left": "© 2026 DC Dental · Harvardian Dental Care",
+    "right": "Website prototype · Photos from Unsplash, to be replaced with clinic photos · Items marked “to be provided” need clinic confirmation"
+  },
+  "cta": {
+    "title": "Consult first, then decide",
+    "text": "Dr. Song’s team will evaluate your needs and explain a clear plan and its costs.",
+    "buttons": [
+      {
+        "text": "Book Online",
+        "url": "/book"
+      },
+      {
+        "text": "718-460-6868",
+        "url": "tel:7184606868",
+        "ghost": true,
+        "track": "call_flushing"
+      },
+      {
+        "text": "718-281-2222",
+        "url": "tel:7182812222",
+        "ghost": true,
+        "track": "call_bayside"
+      }
+    ]
+  },
+  "reviews": {
+    "tag": "BAAM Review",
+    "title": "Patient Reviews",
+    "text": "Reviews widget placeholder. Once live, the BAAM Review system will display real patient reviews from both clinics.",
+    "button": {
+      "text": "Share your experience",
+      "url": "/book"
+    },
+    "placeholder": "Real reviews load here"
+  }
+}

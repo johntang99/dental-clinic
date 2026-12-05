@@ -1,0 +1,110 @@
+{
+  "slug": "root-canal",
+  "order": 4,
+  "icon": "root",
+  "featured": false,
+  "title": "Root Canal Treatment",
+  "hubTitle": "Root Canals",
+  "list": [
+    "Root canal treatment",
+    "Root canal retreatment",
+    "Emergency pain relief"
+  ],
+  "seo": {
+    "title": "Root Canal Treatment in Flushing & Bayside | Save Your Tooth",
+    "description": "When decay or a crack reaches the nerve and causes pain or infection, a root canal removes the inflamed pulp and seals the tooth to help save it."
+  },
+  "head": {
+    "title": "Root Canal Treatment",
+    "lead": "When decay or a crack reaches the nerve and causes severe toothache or infection, root canal treatment removes the inflamed pulp, disinfects and seals the canals, and helps save your natural tooth whenever possible.",
+    "image": "https://images.unsplash.com/photo-1777793389944-f7165259a05c?w=1400&q=80&fm=jpg&fit=crop",
+    "alt": "Dentist explaining with a tooth model",
+    "icon": "root",
+    "buttons": [
+      {
+        "text": "Book a Consultation",
+        "url": "/book",
+        "track": "cta_book_endo"
+      },
+      {
+        "text": "Flushing 718-460-6868",
+        "url": "tel:7184606868",
+        "ghost": true,
+        "track": "call_flushing"
+      },
+      {
+        "text": "Bayside 718-281-2222",
+        "url": "tel:7182812222",
+        "ghost": true,
+        "track": "call_bayside"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "cards",
+      "title": "Our Services",
+      "cols": 3,
+      "check": true,
+      "items": [
+        {
+          "title": "Root canal treatment",
+          "text": "We remove infected pulp, then clean, disinfect and fill the canals."
+        },
+        {
+          "title": "Root canal retreatment",
+          "text": "Treating a tooth again when infection returns after a previous root canal."
+        },
+        {
+          "title": "Emergency pain relief",
+          "text": "For severe toothache, we focus first on relieving pain and controlling infection."
+        }
+      ]
+    },
+    {
+      "type": "when-steps",
+      "bg": "field",
+      "whenTitle": "When to See Us",
+      "when": [
+        "Constant or nighttime toothache",
+        "Lingering pain after hot or cold",
+        "Swollen gums or a pimple on the gum",
+        "A darkening tooth"
+      ],
+      "stepsTitle": "Your Visit",
+      "steps": [
+        "X-ray evaluation",
+        "Local anesthesia",
+        "Cleaning & disinfecting the canals",
+        "Filling & sealing",
+        "Crown for protection"
+      ]
+    },
+    {
+      "type": "faq",
+      "title": "FAQ",
+      "text": "The following is general information. Your dentist will assess your situation at your visit.",
+      "items": [
+        {
+          "q": "Is a root canal painful?",
+          "a": "Treatment is done under anesthesia, and its main purpose is to relieve the pain you already have."
+        },
+        {
+          "q": "Why do I need a crown after a root canal?",
+          "a": "A tooth is more brittle after a root canal, and a crown lowers the risk of it cracking."
+        }
+      ]
+    },
+    {
+      "type": "related-services",
+      "bg": "field",
+      "title": "Other Services",
+      "button": {
+        "text": "All Services",
+        "url": "/services"
+      },
+      "limit": 4
+    }
+  ],
+  "cta": true
+}

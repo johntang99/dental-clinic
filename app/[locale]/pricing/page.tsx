@@ -6,6 +6,7 @@ import { buildPageMetadata } from '@/lib/seo';
 import { Locale } from '@/lib/types';
 import { Accordion, Badge } from '@/components/ui';
 import CTASection from '@/components/sections/CTASection';
+import { isSignature } from '@/lib/signature/skin';
 
 interface PricingPageData {
   hero: {
@@ -124,6 +125,7 @@ export async function generateMetadata({ params }: PricingPageProps): Promise<Me
 export default async function PricingPage({ params }: PricingPageProps) {
   const { locale } = params;
   const siteId = await getRequestSiteId();
+  if (await isSignature(siteId)) notFound(); // not part of the signature skin
   const content = await loadPageContent<PricingPageData>('pricing', locale, siteId);
   const layout = await loadPageContent<PageLayoutConfig>('pricing.layout', locale, siteId);
   const headerConfig = await loadContent<HeaderMenuConfig>(siteId, locale, 'header.json');

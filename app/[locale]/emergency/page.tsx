@@ -5,6 +5,7 @@ import { getRequestSiteId, loadContent, loadPageContent } from '@/lib/content';
 import { buildPageMetadata } from '@/lib/seo';
 import { Locale } from '@/lib/types';
 import { Badge, Card, CardHeader, CardTitle, CardContent, Icon } from '@/components/ui';
+import { isSignature } from '@/lib/signature/skin';
 
 interface EmergencyPageData {
   hero: {
@@ -71,6 +72,7 @@ export async function generateMetadata({ params }: EmergencyPageProps): Promise<
 export default async function EmergencyPage({ params }: EmergencyPageProps) {
   const { locale } = params;
   const siteId = await getRequestSiteId();
+  if (await isSignature(siteId)) notFound(); // not part of the signature skin
   const content = await loadPageContent<EmergencyPageData>('emergency', locale, siteId);
   const headerConfig = await loadContent<HeaderMenuConfig>(siteId, locale, 'header.json');
 

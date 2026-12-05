@@ -1,0 +1,110 @@
+{
+  "slug": "extractions",
+  "order": 8,
+  "icon": "gum",
+  "featured": false,
+  "title": "拔牙与智齿",
+  "hubTitle": "拔牙与智齿",
+  "list": [
+    "智齿拔除",
+    "微创拔牙",
+    "拔牙后修复规划"
+  ],
+  "seo": {
+    "title": "拔牙与智齿 | 法拉盛 贝赛 实惠牙科 哈佛牙科",
+    "description": "对于无法保留的牙齿与阻生智齿，以微创方式拔除，并在拔牙前就规划好后续修复，例如植牙或牙桥。"
+  },
+  "head": {
+    "title": "拔牙与智齿",
+    "lead": "对于无法保留的牙齿与阻生智齿，以微创方式拔除，并在拔牙前就规划好后续修复，例如植牙或牙桥。",
+    "image": "https://images.unsplash.com/photo-1777445374290-eedda5be8e5b?w=1400&q=80&fm=jpg&fit=crop",
+    "alt": "全景牙科 X 光片",
+    "icon": "gum",
+    "buttons": [
+      {
+        "text": "预约面诊",
+        "url": "/book",
+        "track": "cta_book_extract"
+      },
+      {
+        "text": "法拉盛 718-460-6868",
+        "url": "tel:7184606868",
+        "ghost": true,
+        "track": "call_flushing"
+      },
+      {
+        "text": "贝赛 718-281-2222",
+        "url": "tel:7182812222",
+        "ghost": true,
+        "track": "call_bayside"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "cards",
+      "title": "服务项目",
+      "cols": 3,
+      "check": true,
+      "items": [
+        {
+          "title": "智齿拔除",
+          "text": "阻生、反复发炎或影响邻牙的智齿。"
+        },
+        {
+          "title": "微创拔牙",
+          "text": "减少组织创伤，有助于术后恢复。"
+        },
+        {
+          "title": "拔牙后修复规划",
+          "text": "评估是否需要植骨，安排植牙或牙桥。"
+        }
+      ]
+    },
+    {
+      "type": "when-steps",
+      "bg": "field",
+      "whenTitle": "什么情况需要就诊",
+      "when": [
+        "智齿反复发炎、肿痛",
+        "牙齿严重蛀坏或裂开无法保留",
+        "牙周病导致严重松动",
+        "矫正需要"
+      ],
+      "stepsTitle": "就诊流程",
+      "steps": [
+        "X 光评估",
+        "说明方案与注意事项",
+        "局部麻醉下拔除",
+        "术后护理与复查",
+        "规划后续修复"
+      ]
+    },
+    {
+      "type": "faq",
+      "title": "常见问题",
+      "text": "以下为一般性说明，个人情况以医生面诊为准。",
+      "items": [
+        {
+          "q": "拔智齿会痛吗？",
+          "a": "在麻醉下进行；术后可能有肿胀，可按医嘱服药缓解。"
+        },
+        {
+          "q": "拔牙后多久可以植牙？",
+          "a": "视骨量与愈合情况而定，宋医生会在面诊时评估。"
+        }
+      ]
+    },
+    {
+      "type": "related-services",
+      "bg": "field",
+      "title": "其他服务",
+      "button": {
+        "text": "全部服务",
+        "url": "/services"
+      },
+      "limit": 4
+    }
+  ],
+  "cta": true
+}

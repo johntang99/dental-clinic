@@ -7,6 +7,9 @@ import { getRequestSiteId, loadAllItems, loadItemBySlug, loadContent } from '@/l
 import { buildPageMetadata } from '@/lib/seo';
 import { Badge, Card, CardHeader, CardTitle, CardContent, Icon, Accordion } from '@/components/ui';
 import CTASection from '@/components/sections/CTASection';
+import { isSignature } from '@/lib/signature/skin';
+import { signatureMetadata, loadSignaturePage, loadSignatureContext } from '@/lib/signature/data';
+import { SignatureService } from '@/components/signature/Pages';
 
 interface ServiceSection {
   type: 'intro' | 'candidates' | 'advantages' | 'process' | 'whyUs';
@@ -61,6 +64,7 @@ interface HeaderMenuConfig {
 export async function generateMetadata({ params }: ServiceDetailPageProps): Promise<Metadata> {
   const { locale, slug } = params;
   const siteId = await getRequestSiteId();
+  if (await isSignature(siteId)) return signatureMetadata({ siteId, locale: (params.locale as Locale), slug: `services/${params.slug}`, path: `/services/${params.slug}`, seo: (await loadSignatureContext(siteId, (params.locale as Locale))).services.find((s) => s.slug === params.slug)?.seo });
   const service = await loadItemBySlug<ServiceData>(siteId, locale, 'services', slug);
 
   if (!service) {
@@ -85,6 +89,7 @@ export async function generateMetadata({ params }: ServiceDetailPageProps): Prom
 export default async function ServiceDetailPage({ params }: ServiceDetailPageProps) {
   const { locale, slug } = params;
   const siteId = await getRequestSiteId();
+  if (await isSignature(siteId)) return <SignatureService siteId={siteId} locale={(params.locale as Locale)} slug={params.slug} />;
   const service = await loadItemBySlug<ServiceData>(siteId, locale, 'services', slug);
   const headerConfig = await loadContent<HeaderMenuConfig>(siteId, locale, 'header.json');
 

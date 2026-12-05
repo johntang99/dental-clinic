@@ -1,0 +1,100 @@
+{
+  "seo": {
+    "title": "成功案例 | 一颗种植牙的 25 年",
+    "description": "真实病例，长期追踪。宋医生一例 2000 年完成的植牙，追踪 25 年依然稳固。"
+  },
+  "head": {
+    "title": "成功案例",
+    "lead": "真实病例，长期追踪。所有图片均经患者同意后发布。",
+    "image": "https://images.unsplash.com/photo-1600170311833-c2cf5280ce49?w=1400&q=80&fm=jpg&fit=crop",
+    "alt": "医生讲解牙齿扫描",
+    "icon": "scan"
+  },
+  "blocks": [
+    {
+      "type": "timeline",
+      "bg": "dark",
+      "tag": "种植牙 · 长期追踪",
+      "title": "一颗种植牙的 25 年",
+      "text": "宋医生在整理旧病历时，翻出一位患者 2000 年的植牙记录。四个时间点的影像，记录了同一颗植牙的四分之一个世纪。",
+      "items": [
+        {
+          "k": "2000",
+          "text": "手术当年。宋医生精准规划植体的角度与深度。"
+        },
+        {
+          "k": "10 年",
+          "text": "X 光片中，植体如立在山脊上的支柱，周围牙槽骨密度紧密，无发炎或退缩。"
+        },
+        {
+          "k": "18 年",
+          "text": "3D 扫描显示，植体周围骨质均匀包覆。"
+        },
+        {
+          "k": "25 年",
+          "text": "植体与口腔结构契合，牙周健康，咀嚼有力。"
+        }
+      ],
+      "quote": {
+        "text": "“让我欣慰的是，这颗植牙到现在还像新的一样健康。”",
+        "source": "宋医生。来源：《大纪元》2025 年 11 月 23 日报道。X 光影像由诊所提供，待取得授权后展示。"
+      }
+    },
+    {
+      "type": "case-slots",
+      "title": "更多病例",
+      "text": "以下为版位示意，待诊所提供经患者授权的术前术后照片与说明。",
+      "items": [
+        {
+          "tag": "种植牙",
+          "title": "单颗前牙植牙",
+          "icon": "implant",
+          "before": "https://images.unsplash.com/photo-1679911522750-aeedd9c88550?w=1400&q=80&fm=jpg&fit=crop",
+          "after": "https://images.unsplash.com/photo-1677026010083-78ec7f1b84ed?w=1400&q=80&fm=jpg&fit=crop",
+          "note": "示意图片 · 图文待诊所提供"
+        },
+        {
+          "tag": "全口植牙",
+          "title": "全口固定植牙重建",
+          "icon": "crown",
+          "before": "https://images.unsplash.com/photo-1562330743-fbc6ef07ca78?w=1400&q=80&fm=jpg&fit=crop",
+          "after": "https://images.unsplash.com/photo-1777444270707-850bfe730c10?w=1400&q=80&fm=jpg&fit=crop",
+          "note": "示意图片 · 图文待诊所提供"
+        },
+        {
+          "tag": "LANAP",
+          "title": "重度牙周炎激光治疗",
+          "icon": "laser",
+          "before": "https://images.unsplash.com/photo-1660732205495-f65510d8180e?w=1400&q=80&fm=jpg&fit=crop",
+          "after": "https://images.unsplash.com/photo-1655807946138-811bb2340d34?w=1400&q=80&fm=jpg&fit=crop",
+          "note": "示意图片 · 图文待诊所提供"
+        },
+        {
+          "tag": "牙周病",
+          "title": "牙周病治疗案例（诊所资料中的患者故事）",
+          "icon": "gum",
+          "before": "https://images.unsplash.com/photo-1664529842504-5743d286ec1b?w=1400&q=80&fm=jpg&fit=crop",
+          "after": "https://images.unsplash.com/photo-1663182245833-7dd667277043?w=1400&q=80&fm=jpg&fit=crop",
+          "note": "示意图片 · 图文待诊所提供"
+        },
+        {
+          "tag": "牙齿美容",
+          "title": "瓷贴片微笑改善",
+          "icon": "spark",
+          "before": "https://images.unsplash.com/photo-1670250492416-570b5b7343b1?w=1400&q=80&fm=jpg&fit=crop",
+          "after": "https://images.unsplash.com/photo-1769559893692-c6d0623bf8e4?w=1400&q=80&fm=jpg&fit=crop",
+          "note": "示意图片 · 图文待诊所提供"
+        },
+        {
+          "tag": "矫正",
+          "title": "隐形矫正",
+          "icon": "align",
+          "before": "https://images.unsplash.com/photo-1598256989809-394fa4f6cd26?w=1400&q=80&fm=jpg&fit=crop",
+          "after": "https://images.unsplash.com/photo-1609840113929-b130355987e1?w=1400&q=80&fm=jpg&fit=crop",
+          "note": "示意图片 · 图文待诊所提供"
+        }
+      ]
+    }
+  ],
+  "cta": true
+}

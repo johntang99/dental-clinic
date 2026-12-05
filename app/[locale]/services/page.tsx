@@ -14,6 +14,9 @@ import ServicesSection from '@/components/sections/ServicesSection';
 import HeroSection from '@/components/sections/HeroSection';
 import { HeroVariant } from '@/lib/section-variants';
 import { Award, Users, Shield } from 'lucide-react';
+import { isSignature } from '@/lib/signature/skin';
+import { signatureMetadata, loadSignaturePage, loadSignatureContext } from '@/lib/signature/data';
+import { SignatureStandard } from '@/components/signature/Pages';
 
 interface ServicesPageProps {
   params: {
@@ -52,6 +55,7 @@ function normalizeMarkdown(text: string) {
 export async function generateMetadata({ params }: ServicesPageProps): Promise<Metadata> {
   const { locale } = params;
   const siteId = await getRequestSiteId();
+  if (await isSignature(siteId)) return signatureMetadata({ siteId, locale: (params.locale as Locale), slug: 'services', path: '/services', seo: (await loadSignaturePage(siteId, (params.locale as Locale), 'services'))?.seo });
   const content = await loadPageContent<ServicesPage>('services', locale, siteId);
 
   return buildPageMetadata({
@@ -68,6 +72,7 @@ export default async function ServicesPageComponent({ params }: ServicesPageProp
   
   // Load page content
   const siteId = await getRequestSiteId();
+  if (await isSignature(siteId)) return <SignatureStandard siteId={siteId} locale={(params.locale as Locale)} page="services" />;
   const content = await loadPageContent<ServicesPage>('services', locale, siteId);
   const layout = await loadPageContent<PageLayoutConfig>('services.layout', locale, siteId);
   const blogPosts = await loadAllItems<BlogListItem>(siteId, locale, 'blog');

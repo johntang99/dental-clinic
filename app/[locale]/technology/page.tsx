@@ -7,6 +7,7 @@ import { Badge, Card, CardHeader, CardTitle, CardDescription, CardContent, Icon 
 import CTASection from '@/components/sections/CTASection';
 import HeroSection from '@/components/sections/HeroSection';
 import { HeroVariant } from '@/lib/section-variants';
+import { isSignature } from '@/lib/signature/skin';
 
 interface TechnologyPageData {
   hero: {
@@ -53,6 +54,7 @@ export async function generateMetadata({ params }: TechnologyPageProps): Promise
 export default async function TechnologyPage({ params }: TechnologyPageProps) {
   const { locale } = params;
   const siteId = await getRequestSiteId();
+  if (await isSignature(siteId)) notFound(); // not part of the signature skin
   const content = await loadPageContent<TechnologyPageData>('technology', locale, siteId);
 
   // Load technology list

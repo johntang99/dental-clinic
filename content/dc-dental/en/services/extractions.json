@@ -1,0 +1,110 @@
+{
+  "slug": "extractions",
+  "order": 8,
+  "icon": "gum",
+  "featured": false,
+  "title": "Extractions & Wisdom Teeth",
+  "hubTitle": "Extractions & Wisdom Teeth",
+  "list": [
+    "Wisdom teeth removal",
+    "Gentle, minimally invasive extractions",
+    "Tooth replacement planning"
+  ],
+  "seo": {
+    "title": "Tooth Extractions & Wisdom Teeth | Flushing & Bayside",
+    "description": "Gentle removal of teeth that can’t be saved and impacted wisdom teeth, with replacement such as implants or bridges planned before extraction."
+  },
+  "head": {
+    "title": "Extractions & Wisdom Teeth",
+    "lead": "We gently remove teeth that can’t be saved and impacted wisdom teeth, and plan the replacement, such as an implant or bridge, before the extraction.",
+    "image": "https://images.unsplash.com/photo-1777445374290-eedda5be8e5b?w=1400&q=80&fm=jpg&fit=crop",
+    "alt": "Panoramic dental X-ray",
+    "icon": "gum",
+    "buttons": [
+      {
+        "text": "Book a Consultation",
+        "url": "/book",
+        "track": "cta_book_extract"
+      },
+      {
+        "text": "Flushing 718-460-6868",
+        "url": "tel:7184606868",
+        "ghost": true,
+        "track": "call_flushing"
+      },
+      {
+        "text": "Bayside 718-281-2222",
+        "url": "tel:7182812222",
+        "ghost": true,
+        "track": "call_bayside"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "cards",
+      "title": "Our Services",
+      "cols": 3,
+      "check": true,
+      "items": [
+        {
+          "title": "Wisdom teeth removal",
+          "text": "For wisdom teeth that are impacted, repeatedly inflamed or affecting nearby teeth."
+        },
+        {
+          "title": "Gentle, minimally invasive extractions",
+          "text": "Less trauma to the tissue helps with recovery."
+        },
+        {
+          "title": "Tooth replacement planning",
+          "text": "We assess whether bone grafting is needed and plan an implant or bridge."
+        }
+      ]
+    },
+    {
+      "type": "when-steps",
+      "bg": "field",
+      "whenTitle": "When to See Us",
+      "when": [
+        "Wisdom teeth that keep getting inflamed or painful",
+        "A tooth too decayed or cracked to save",
+        "Severe looseness from gum disease",
+        "Extraction needed for orthodontics"
+      ],
+      "stepsTitle": "Your Visit",
+      "steps": [
+        "X-ray evaluation",
+        "Plan and precautions explained",
+        "Extraction under local anesthesia",
+        "Aftercare & follow-up",
+        "Planning your replacement"
+      ]
+    },
+    {
+      "type": "faq",
+      "title": "FAQ",
+      "text": "The following is general information. Your dentist will assess your situation at your visit.",
+      "items": [
+        {
+          "q": "Does wisdom tooth removal hurt?",
+          "a": "It’s done under anesthesia. You may have some swelling afterward, which medication as directed by your dentist can help relieve."
+        },
+        {
+          "q": "How soon after an extraction can I get an implant?",
+          "a": "It depends on your bone and how well you heal. Dr. Song will evaluate this at your consultation."
+        }
+      ]
+    },
+    {
+      "type": "related-services",
+      "bg": "field",
+      "title": "Other Services",
+      "button": {
+        "text": "All Services",
+        "url": "/services"
+      },
+      "limit": 4
+    }
+  ],
+  "cta": true
+}

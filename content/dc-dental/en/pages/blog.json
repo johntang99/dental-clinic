@@ -1,0 +1,45 @@
+{
+  "seo": {
+    "title": "Dental Tips from Dr. Song’s Team | Flushing & Bayside",
+    "description": "Dental health information from Dr. Song’s team, written in a Q&A format so search engines and AI assistants can understand and cite it accurately."
+  },
+  "head": {
+    "title": "Dental Tips",
+    "lead": "Dental health information prepared by Dr. Song’s team. Each article is written as questions and answers, so search engines and AI assistants can understand and cite it accurately.",
+    "image": "https://images.unsplash.com/photo-1674775372064-8c75d3f8c757?w=1400&q=80&fm=jpg&fit=crop",
+    "alt": "Smiling woman brushing her teeth",
+    "icon": "brush"
+  },
+  "blocks": [
+    {
+      "type": "articles",
+      "limit": 0
+    },
+    {
+      "type": "faq",
+      "bg": "field",
+      "title": "General Questions",
+      "text": "This content is for general education only and is not a substitute for an in-person dental exam.",
+      "items": [
+        {
+          "q": "How often should I get my teeth cleaned?",
+          "a": "A checkup and cleaning every six months is generally recommended. Patients with gum disease may need periodontal maintenance every three to four months."
+        },
+        {
+          "q": "Can I see the dentist while pregnant?",
+          "a": "The second trimester is usually the most suitable time for routine treatment. Please let your dentist know you are pregnant at your visit."
+        },
+        {
+          "q": "What can I do about sensitive teeth?",
+          "a": "Sensitivity may be related to receding gums, tooth wear or cavities. We recommend an exam to find the cause and treat it accordingly."
+        }
+      ]
+    }
+  ],
+  "article": {
+    "relatedTitle": "Related Services",
+    "faqTitle": "FAQ",
+    "backText": "← Back to Dental Tips",
+    "disclaimer": "This content is for general education only and is not a substitute for an in-person dental exam."
+  }
+}

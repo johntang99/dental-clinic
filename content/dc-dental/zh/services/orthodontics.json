@@ -1,0 +1,105 @@
+{
+  "slug": "orthodontics",
+  "order": 5,
+  "icon": "align",
+  "featured": false,
+  "title": "牙齿矫正",
+  "hubTitle": "矫正",
+  "list": [
+    "隐形矫正（Clear Correct）",
+    "传统钢丝矫正"
+  ],
+  "seo": {
+    "title": "牙齿矫正 | 法拉盛 贝赛 实惠牙科 哈佛牙科",
+    "description": "隐形矫正（Clear Correct）与传统钢丝矫正，改善牙齿拥挤、牙缝、暴牙与咬合问题，让笑容更整齐，也更容易清洁。"
+  },
+  "head": {
+    "title": "牙齿矫正",
+    "lead": "隐形矫正（Clear Correct）与传统钢丝矫正，改善牙齿拥挤、牙缝、暴牙与咬合问题，让笑容更整齐，也更容易清洁。",
+    "image": "https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=1400&q=80&fm=jpg&fit=crop",
+    "alt": "透明隐形牙套",
+    "icon": "align",
+    "buttons": [
+      {
+        "text": "预约面诊",
+        "url": "/book",
+        "track": "cta_book_ortho"
+      },
+      {
+        "text": "法拉盛 718-460-6868",
+        "url": "tel:7184606868",
+        "ghost": true,
+        "track": "call_flushing"
+      },
+      {
+        "text": "贝赛 718-281-2222",
+        "url": "tel:7182812222",
+        "ghost": true,
+        "track": "call_bayside"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "cards",
+      "title": "服务项目",
+      "cols": 2,
+      "check": true,
+      "items": [
+        {
+          "title": "隐形矫正（Clear Correct）",
+          "text": "透明牙套，美观、可摘戴，方便进食与清洁。"
+        },
+        {
+          "title": "传统钢丝矫正",
+          "text": "适用范围广，可处理较复杂的排列问题。"
+        }
+      ]
+    },
+    {
+      "type": "when-steps",
+      "bg": "field",
+      "whenTitle": "什么情况需要就诊",
+      "when": [
+        "牙齿拥挤或歪斜",
+        "牙缝明显",
+        "暴牙、深覆咬合、反咬合",
+        "因牙周病导致牙齿移位（需先控制牙周）"
+      ],
+      "stepsTitle": "就诊流程",
+      "steps": [
+        "面诊与拍片",
+        "口扫或取模",
+        "制定矫正方案",
+        "定期复诊调整",
+        "保持器维持"
+      ]
+    },
+    {
+      "type": "faq",
+      "title": "常见问题",
+      "text": "以下为一般性说明，个人情况以医生面诊为准。",
+      "items": [
+        {
+          "q": "成年人可以矫正吗？",
+          "a": "可以，只要牙周健康条件允许。有牙周病者应先治疗牙周。"
+        },
+        {
+          "q": "隐形矫正要戴多久？",
+          "a": "视个人情况而定，面诊评估后告知预估疗程。"
+        }
+      ]
+    },
+    {
+      "type": "related-services",
+      "bg": "field",
+      "title": "其他服务",
+      "button": {
+        "text": "全部服务",
+        "url": "/services"
+      },
+      "limit": 4
+    }
+  ],
+  "cta": true
+}

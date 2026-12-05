@@ -1,0 +1,110 @@
+{
+  "slug": "no-fault-dental-injury",
+  "order": 9,
+  "icon": "shield",
+  "featured": false,
+  "title": "No-Fault Dental Injuries",
+  "hubTitle": "No-Fault Dental Injuries",
+  "list": [
+    "Tooth injuries",
+    "Broken tooth repair",
+    "Help with insurance claims"
+  ],
+  "seo": {
+    "title": "No-Fault Dental Injury Care | Flushing & Bayside Dentist",
+    "description": "Teeth injured in an accident may be treated under No-Fault insurance. We help gather records and file your claim so you can focus on recovery."
+  },
+  "head": {
+    "title": "No-Fault Dental Injuries",
+    "lead": "Teeth injured in an accident may be treated under No-Fault insurance. We help you gather records and file your claim, so you can focus on getting better.",
+    "image": "https://images.unsplash.com/photo-1777444969135-caf869407707?w=1400&q=80&fm=jpg&fit=crop",
+    "alt": "Dentist reviewing dental X-rays",
+    "icon": "shield",
+    "buttons": [
+      {
+        "text": "Book a Consultation",
+        "url": "/book",
+        "track": "cta_book_nofault"
+      },
+      {
+        "text": "Flushing 718-460-6868",
+        "url": "tel:7184606868",
+        "ghost": true,
+        "track": "call_flushing"
+      },
+      {
+        "text": "Bayside 718-281-2222",
+        "url": "tel:7182812222",
+        "ghost": true,
+        "track": "call_bayside"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "cards",
+      "title": "Our Services",
+      "cols": 3,
+      "check": true,
+      "items": [
+        {
+          "title": "Tooth injuries",
+          "text": "We assess damage to the teeth, roots and surrounding tissue."
+        },
+        {
+          "title": "Broken tooth repair",
+          "text": "Depending on the damage, we repair with a filling, crown, root canal or implant."
+        },
+        {
+          "title": "Help with insurance claims",
+          "text": "We help prepare records, X-rays, treatment plans and other claim documents."
+        }
+      ]
+    },
+    {
+      "type": "when-steps",
+      "bg": "field",
+      "whenTitle": "When to See Us",
+      "when": [
+        "A broken or chipped tooth",
+        "A loose or shifted tooth",
+        "A tooth knocked out",
+        "Tooth pain or discoloration after an injury"
+      ],
+      "stepsTitle": "Your Visit",
+      "steps": [
+        "Come in for an exam as soon as possible",
+        "X-rays and documentation",
+        "Treatment plan",
+        "Help with your insurance claim",
+        "Treatment & follow-up"
+      ]
+    },
+    {
+      "type": "faq",
+      "title": "FAQ",
+      "text": "The following is general information. Your dentist will assess your situation at your visit.",
+      "items": [
+        {
+          "q": "What should I bring?",
+          "a": "Please bring your accident report and insurance claim information. Our front desk will help you with the rest."
+        },
+        {
+          "q": "What if a tooth gets knocked out?",
+          "a": "Pick it up by the crown (avoid touching the root), keep it in milk or saline, and call us right away."
+        }
+      ]
+    },
+    {
+      "type": "related-services",
+      "bg": "field",
+      "title": "Other Services",
+      "button": {
+        "text": "All Services",
+        "url": "/services"
+      },
+      "limit": 4
+    }
+  ],
+  "cta": true
+}

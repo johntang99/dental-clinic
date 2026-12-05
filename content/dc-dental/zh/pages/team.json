@@ -1,0 +1,102 @@
+{
+  "seo": {
+    "title": "医疗团队 | 院长宋医生 Dr. Jun S. Song",
+    "description": "院长宋医生与三位牙医博士，分别在法拉盛与贝赛两家诊所服务，提供国语、英语、韩语就诊。"
+  },
+  "head": {
+    "title": "医疗团队",
+    "lead": "院长宋医生与三位牙医博士，分别在法拉盛与贝赛两家诊所服务，提供国语、英语、韩语就诊。",
+    "image": "https://images.unsplash.com/photo-1663755489920-5e09f66d011a?w=1400&q=80&fm=jpg&fit=crop",
+    "alt": "牙医为患者检查",
+    "icon": "tooth"
+  },
+  "blocks": [
+    {
+      "type": "doctor",
+      "photo": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/dr-song-portrait.jpg",
+      "photoAlt": "Dr. Jun S. Song 宋医生",
+      "tag": "院长 · 种植牙 · 牙周病治疗",
+      "name": "Dr. Jun S. Song 宋医生",
+      "paragraphs": [
+        {
+          "text": "宋医生 1996 年以四年全额奖学金毕业于哥伦比亚大学牙医学院，1999 年在哈佛大学牙医学院完成三年全职牙周病专科住院训练，获牙周病治疗证书与口腔生物学硕士学位。临床执业至今已第 28 年，专注种植牙、牙周病与 LANAP 激光治疗。"
+        },
+        {
+          "text": "据诊所资料，宋医生职业生涯累计完成逾万颗植牙，并曾担任欧洲植体公司临床讲师。",
+          "muted": true,
+          "note": "待诊所确认"
+        }
+      ],
+      "cert": {
+        "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/harvard-certificate.jpg",
+        "alt": "哈佛大学牙医学院牙周病学证书，Jun Suk Song，1996–1999",
+        "tag": "学历认证",
+        "title": "哈佛大学牙医学院 牙周病学证书",
+        "text": "Harvard University School of Dental Medicine，Research Fellow in Periodontology。完成三年牙周病学课程（1996 年 7 月 1 日至 1999 年 6 月 30 日），证书持有人 Jun Suk Song。"
+      },
+      "card": {
+        "title": "医生资历卡（结构化，供搜索引擎与 AI 引用）",
+        "rows": [
+          {
+            "k": "姓名",
+            "v": "Jun S. Song, DDS（宋医生）",
+            "note": "学位缩写待确认"
+          },
+          {
+            "k": "职位",
+            "v": "院长，DC Dental 及 Harvardian Dental Care"
+          },
+          {
+            "k": "牙医学位",
+            "v": "Columbia University College of Dental Medicine，1996"
+          },
+          {
+            "k": "专科训练",
+            "v": "Harvard School of Dental Medicine，牙周病学，1999"
+          },
+          {
+            "k": "硕士",
+            "v": "口腔生物学（Oral Biology）"
+          },
+          {
+            "k": "学会会员",
+            "v": "ADA、NYSDA、ICOI、AAP"
+          },
+          {
+            "k": "专长",
+            "v": "种植牙、全口植牙、LANAP 激光牙周治疗、牙周病"
+          },
+          {
+            "k": "语言",
+            "v": "英语、韩语",
+            "note": "待确认"
+          }
+        ]
+      }
+    },
+    {
+      "type": "team",
+      "bg": "field",
+      "title": "牙医团队",
+      "text": "各位医生的个人简介与照片待诊所提供。",
+      "items": [
+        {
+          "name": "Rachel Yang, DDS",
+          "image": "https://images.unsplash.com/photo-1659353888906-adb3e0041693?w=1400&q=80&fm=jpg&fit=crop",
+          "text": "学历、专长、语言与执业诊所 · 待提供"
+        },
+        {
+          "name": "Myung S. Moon, DMD",
+          "image": "https://images.unsplash.com/photo-1685022036567-0b91b29276e1?w=1400&q=80&fm=jpg&fit=crop",
+          "text": "学历、专长、语言与执业诊所 · 待提供"
+        },
+        {
+          "name": "第三位牙医博士",
+          "image": "https://images.unsplash.com/photo-1634637167547-4c5c99d023ed?w=1400&q=80&fm=jpg&fit=crop",
+          "text": "姓名与简介 · 待诊所提供"
+        }
+      ]
+    }
+  ],
+  "cta": true
+}

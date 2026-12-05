@@ -1,0 +1,84 @@
+{
+  "seo": {
+    "title": "关于我们 | 专业，也实惠",
+    "description": "实惠牙科 DC Dental 与哈佛牙科 Harvardian Dental Care 由宋医生与三位牙医博士共同主持，是以种植牙与牙周病治疗为特色的综合牙科。"
+  },
+  "head": {
+    "title": "专业，也实惠",
+    "crumbLabel": "关于我们",
+    "lead": "实惠牙科 DC Dental 与哈佛牙科 Harvardian Dental Care 由宋医生与三位牙医博士共同主持，是以种植牙与牙周病治疗为特色的综合牙科。我们相信，专科水准的治疗不应只属于少数人。",
+    "image": "https://images.unsplash.com/photo-1762625570087-6d98fca29531?w=1400&q=80&fm=jpg&fit=crop",
+    "alt": "诊所候诊区",
+    "icon": "tooth"
+  },
+  "blocks": [
+    {
+      "type": "cards",
+      "cols": 3,
+      "items": [
+        {
+          "icon": "scan",
+          "title": "精准比速度重要",
+          "text": "宋医生常对年轻医生说，要重视基础。每一颗植牙的角度与深度，都是长期稳固的关键。"
+        },
+        {
+          "icon": "shield",
+          "title": "院长亲自诊疗",
+          "text": "从评估、规划到手术，宋医生坚持亲自参与，对结果负责。"
+        },
+        {
+          "icon": "card",
+          "title": "价格实惠，透明报价",
+          "text": "接受大部分牙科保险及 No-Fault 车祸工伤保险，费用事先说明清楚。"
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "bg": "field",
+      "media": "right",
+      "image": "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=1400&q=80&fm=jpg&fit=crop",
+      "alt": "医生查看 X 光片",
+      "icon": "scan",
+      "title": "先进技术与严格感控",
+      "info": [
+        {
+          "icon": "laser",
+          "text": "PerioLase 激光牙周治疗系统（LANAP）"
+        },
+        {
+          "icon": "scan",
+          "text": "3D 影像与导航植牙"
+        },
+        {
+          "icon": "shield",
+          "text": "气溶胶抽吸、紫外线空气过滤、一室一患、每位患者后全面消毒"
+        }
+      ],
+      "note": "设备型号与诊所环境照片待诊所提供",
+      "minHeight": 380
+    },
+    {
+      "type": "media",
+      "title": "媒体报道",
+      "article": {
+        "tag": "大纪元 · 2025 年 11 月",
+        "title": "纽约实惠牙科植牙见证：25 年后依然稳固如新",
+        "text": "报道宋医生整理旧病历时发现的一例 25 年植牙追踪，以及他对精准与医患信任的看法。",
+        "url": "https://www.epochtimes.com/b5/25/11/22/n14641194.htm",
+        "linkText": "阅读原文 →"
+      },
+      "video": {
+        "title": "新唐人电视广告 · 李沐阳主持",
+        "subtitle": "视频嵌入位，待诊所提供链接",
+        "poster": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/dr-song-hero.jpg",
+        "url": ""
+      }
+    },
+    {
+      "type": "clinics",
+      "bg": "field",
+      "title": "我们的诊所"
+    }
+  ]
+}

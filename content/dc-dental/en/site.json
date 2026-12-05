@@ -1,0 +1,151 @@
+{
+  "id": "dc-dental",
+  "businessName": "DC Dental · Harvardian Dental Care",
+  "businessNameEN": "DC Dental · Harvardian Dental Care",
+  "tagline": "Dental Implants & LANAP Laser Gum Therapy · Flushing & Bayside",
+  "description": "DC Dental in Flushing and Harvardian Dental Care in Bayside, led by Dr. Jun S. Song, focus on dental implants and LANAP laser treatment for gum disease.",
+  "phone": "718-460-6868",
+  "phoneEmergency": "718-460-6868",
+  "email": "info@harvardiandental.com",
+  "emailAppointments": "info@harvardiandental.com",
+  "address": "142-10A Roosevelt Ave, P#8",
+  "addressFull": "142-10A Roosevelt Ave, P#8, Flushing, NY 11354",
+  "city": "Flushing",
+  "state": "NY",
+  "zip": "11354",
+  "lat": 40.7602827,
+  "lng": -73.8262636,
+  "addressMapUrl": "https://www.google.com/maps/search/?api=1&query=142-10A+Roosevelt+Ave+Flushing+NY+11354",
+  "hours": {
+    "monday": "9:00 AM - 6:00 PM",
+    "tuesday": "9:00 AM - 6:00 PM",
+    "wednesday": "9:00 AM - 6:00 PM",
+    "thursday": "9:00 AM - 6:00 PM",
+    "friday": "9:00 AM - 6:00 PM",
+    "saturday": "Closed",
+    "sunday": "Closed"
+  },
+  "languages": [
+    {
+      "code": "zh",
+      "label": "中文",
+      "enabled": true
+    },
+    {
+      "code": "en",
+      "label": "English",
+      "enabled": true
+    },
+    {
+      "code": "ko",
+      "label": "한국어",
+      "enabled": true
+    }
+  ],
+  "display": {
+    "defaultLocale": "zh",
+    "showLanguageSwitcher": true
+  },
+  "booking": {
+    "bookingUrl": "/book",
+    "onlineBookingEnabled": true,
+    "callToBook": true
+  },
+  "insurance": {
+    "acceptsInsurance": true,
+    "inNetworkNote": "We accept most dental insurance plans, plus No-Fault coverage for car accident and workplace injuries."
+  },
+  "social": {},
+  "credentials": {
+    "specializations": [
+      "Dental Implants",
+      "Full-Arch Implants",
+      "LANAP Laser Gum Therapy",
+      "Gum Disease Treatment"
+    ]
+  },
+  "locations": [
+    {
+      "id": "flushing",
+      "isPrimary": true,
+      "name": "DC Dental Flushing",
+      "brand": "DC Dental",
+      "area": "Flushing",
+      "short": "Flushing",
+      "address": "142-10A Roosevelt Ave, P#8",
+      "city": "Flushing, NY 11354",
+      "addressFull": "142-10A Roosevelt Ave, P#8, Flushing, NY 11354",
+      "phone": "718-460-6868",
+      "phoneRaw": "7184606868",
+      "languagesLabel": "Mandarin",
+      "hours": {
+        "monday": "9:00 AM - 6:00 PM",
+        "tuesday": "9:00 AM - 6:00 PM",
+        "wednesday": "9:00 AM - 6:00 PM",
+        "thursday": "9:00 AM - 6:00 PM",
+        "friday": "9:00 AM - 6:00 PM",
+        "saturday": "Closed",
+        "sunday": "Closed"
+      },
+      "hoursText": "Mon–Fri 9 AM–6 PM (to be confirmed)",
+      "footerHours": "Mon–Fri 9 AM–6 PM",
+      "transit": {
+        "icon": "train",
+        "text": "Downtown Flushing, about a 5-minute walk from the 7 train"
+      },
+      "image": "https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1400&q=80&fm=jpg&fit=crop",
+      "mapQuery": "142-10A+Roosevelt+Ave+Flushing+NY+11354",
+      "lat": 40.7602827,
+      "lng": -73.8262636,
+      "intro": "On Roosevelt Ave in downtown Flushing, within walking distance of the 7 train. Care is offered mainly in Mandarin, with a focus on dental implants and laser gum treatment at affordable prices for Flushing and the surrounding Chinese community.",
+      "footerTitle": "DC Dental Flushing",
+      "footerNote": "",
+      "gbpName": "DC Dental Flushing",
+      "pageNote": "Led by Dr. Song, our Lead Dentist.",
+      "langOptionLabel": "Mandarin",
+      "email": ""
+    },
+    {
+      "id": "bayside",
+      "isPrimary": false,
+      "name": "Harvardian Dental Care Bayside",
+      "brand": "Harvardian Dental Care",
+      "area": "Bayside",
+      "short": "Bayside",
+      "address": "46-01 Bell Blvd",
+      "city": "Bayside, NY 11361",
+      "addressFull": "46-01 Bell Blvd, Bayside, NY 11361",
+      "phone": "718-281-2222",
+      "phoneRaw": "7182812222",
+      "languagesLabel": "Chinese · English · Korean",
+      "hours": {},
+      "hoursText": "Hours to be provided by clinic",
+      "footerHours": "",
+      "transit": {
+        "icon": "car",
+        "text": "On Bell Blvd, with on-site parking"
+      },
+      "image": "https://images.unsplash.com/photo-1704455306251-b4634215d98f?w=1400&q=80&fm=jpg&fit=crop",
+      "mapQuery": "46-01+Bell+Blvd+Bayside+NY+11361",
+      "intro": "On Bell Blvd in Bayside, close to the Korean and Chinese communities. We offer care in Chinese, English and Korean, and on-site parking makes it easy to drive in from Long Island and eastern Queens.",
+      "footerTitle": "Harvardian Dental Care Bayside",
+      "footerNote": "(parking available)",
+      "gbpName": "Harvardian Dental Care",
+      "pageNote": "Led by Dr. Song, our Lead Dentist. Korean-speaking patients can communicate directly in Korean.",
+      "langOptionLabel": "Chinese · English · Korean",
+      "email": ""
+    }
+  ],
+  "clinicServices": [
+    "Dental Implants",
+    "Full-Arch Implants",
+    "LANAP Laser Gum Therapy",
+    "Cleanings & Exams",
+    "Fillings",
+    "Root Canals",
+    "Crowns & Bridges",
+    "Clear Aligners",
+    "Whitening & Veneers",
+    "No-Fault Injuries"
+  ]
+}

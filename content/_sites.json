@@ -39,6 +39,20 @@
       ],
       "createdAt": "2026-03-03T05:26:06.481Z",
       "updatedAt": "2026-03-03T05:26:06.482Z"
+    },
+    {
+      "id": "dc-dental",
+      "name": "实惠牙科 · 哈佛牙科 DC Dental · Harvardian Dental Care",
+      "domain": "harvardiandental.com",
+      "enabled": true,
+      "defaultLocale": "zh",
+      "supportedLocales": [
+        "zh",
+        "en",
+        "ko"
+      ],
+      "createdAt": "2026-12-05T00:00:00Z",
+      "updatedAt": "2026-12-05T00:00:00Z"
     }
   ]
 }

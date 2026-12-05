@@ -1,0 +1,100 @@
+{
+  "seo": {
+    "title": "Implant Case Studies | 25-Year Follow-Up, Flushing & Bayside",
+    "description": "Real cases with long-term follow-up. An implant Dr. Song placed in 2000 remains stable 25 years later."
+  },
+  "head": {
+    "title": "Case Studies",
+    "lead": "Real cases with long-term follow-up. All images are shared with patient consent.",
+    "image": "https://images.unsplash.com/photo-1600170311833-c2cf5280ce49?w=1400&q=80&fm=jpg&fit=crop",
+    "alt": "Dentist explaining a dental scan",
+    "icon": "scan"
+  },
+  "blocks": [
+    {
+      "type": "timeline",
+      "bg": "dark",
+      "tag": "Implants · Long-term follow-up",
+      "title": "25 years of one implant",
+      "text": "While going through old records, Dr. Song came across a patient’s implant from 2000. Images from four points in time trace the same implant across a quarter century.",
+      "items": [
+        {
+          "k": "2000",
+          "text": "The year of surgery. Dr. Song carefully planned the implant’s angle and depth."
+        },
+        {
+          "k": "10 yrs",
+          "text": "On X-ray, the implant stands like a pillar on a ridge, with dense surrounding bone and no inflammation or recession."
+        },
+        {
+          "k": "18 yrs",
+          "text": "A 3D scan shows bone evenly surrounding the implant."
+        },
+        {
+          "k": "25 yrs",
+          "text": "The implant fits well with the surrounding structures, the gums are healthy, and the patient chews comfortably."
+        }
+      ],
+      "quote": {
+        "text": "“What makes me happy is that this implant is still as healthy as a new one.”",
+        "source": "Dr. Song. Source: The Epoch Times, November 23, 2025. X-ray images provided by the clinic; to be shown once permission is obtained."
+      }
+    },
+    {
+      "type": "case-slots",
+      "title": "More Cases",
+      "text": "These are placeholders. Before-and-after photos and descriptions, with patient permission, to be provided by clinic.",
+      "items": [
+        {
+          "tag": "Implants",
+          "title": "Single front-tooth implant",
+          "icon": "implant",
+          "before": "https://images.unsplash.com/photo-1679911522750-aeedd9c88550?w=1400&q=80&fm=jpg&fit=crop",
+          "after": "https://images.unsplash.com/photo-1677026010083-78ec7f1b84ed?w=1400&q=80&fm=jpg&fit=crop",
+          "note": "Sample images · Photos and text to be provided by clinic"
+        },
+        {
+          "tag": "Full-Arch Implants",
+          "title": "Full-arch fixed implant restoration",
+          "icon": "crown",
+          "before": "https://images.unsplash.com/photo-1562330743-fbc6ef07ca78?w=1400&q=80&fm=jpg&fit=crop",
+          "after": "https://images.unsplash.com/photo-1777444270707-850bfe730c10?w=1400&q=80&fm=jpg&fit=crop",
+          "note": "Sample images · Photos and text to be provided by clinic"
+        },
+        {
+          "tag": "LANAP",
+          "title": "Laser treatment for severe periodontitis",
+          "icon": "laser",
+          "before": "https://images.unsplash.com/photo-1660732205495-f65510d8180e?w=1400&q=80&fm=jpg&fit=crop",
+          "after": "https://images.unsplash.com/photo-1655807946138-811bb2340d34?w=1400&q=80&fm=jpg&fit=crop",
+          "note": "Sample images · Photos and text to be provided by clinic"
+        },
+        {
+          "tag": "Gum Disease",
+          "title": "Gum disease treatment (patient story from clinic records)",
+          "icon": "gum",
+          "before": "https://images.unsplash.com/photo-1664529842504-5743d286ec1b?w=1400&q=80&fm=jpg&fit=crop",
+          "after": "https://images.unsplash.com/photo-1663182245833-7dd667277043?w=1400&q=80&fm=jpg&fit=crop",
+          "note": "Sample images · Photos and text to be provided by clinic"
+        },
+        {
+          "tag": "Cosmetic",
+          "title": "Smile makeover with porcelain veneers",
+          "icon": "spark",
+          "before": "https://images.unsplash.com/photo-1670250492416-570b5b7343b1?w=1400&q=80&fm=jpg&fit=crop",
+          "after": "https://images.unsplash.com/photo-1769559893692-c6d0623bf8e4?w=1400&q=80&fm=jpg&fit=crop",
+          "note": "Sample images · Photos and text to be provided by clinic"
+        },
+        {
+          "tag": "Orthodontics",
+          "title": "Clear aligners",
+          "icon": "align",
+          "before": "https://images.unsplash.com/photo-1598256989809-394fa4f6cd26?w=1400&q=80&fm=jpg&fit=crop",
+          "after": "https://images.unsplash.com/photo-1609840113929-b130355987e1?w=1400&q=80&fm=jpg&fit=crop",
+          "note": "Sample images · Photos and text to be provided by clinic"
+        }
+      ]
+    }
+  ],
+  "cta": true
+}

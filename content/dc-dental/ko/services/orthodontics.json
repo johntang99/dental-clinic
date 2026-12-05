@@ -1,0 +1,105 @@
+{
+  "slug": "orthodontics",
+  "order": 5,
+  "icon": "align",
+  "featured": false,
+  "title": "치아 교정",
+  "hubTitle": "교정",
+  "list": [
+    "투명교정 (Clear Correct)",
+    "일반 브라켓 교정"
+  ],
+  "seo": {
+    "title": "치아 교정 · 투명교정 | 플러싱 · 베이사이드 치과",
+    "description": "투명교정(Clear Correct)과 일반 브라켓 교정으로 덧니, 벌어진 치아, 돌출입, 교합 문제를 개선해 더 가지런하고 관리하기 쉬운 치아를 만듭니다."
+  },
+  "head": {
+    "title": "치아 교정",
+    "lead": "투명교정(Clear Correct)과 일반 브라켓 교정으로 덧니, 벌어진 치아, 돌출입, 교합 문제를 개선하여 미소는 더 가지런하게, 관리는 더 쉽게 해 드립니다.",
+    "image": "https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=1400&q=80&fm=jpg&fit=crop",
+    "alt": "투명교정 장치",
+    "icon": "align",
+    "buttons": [
+      {
+        "text": "상담 예약",
+        "url": "/book",
+        "track": "cta_book_ortho"
+      },
+      {
+        "text": "플러싱 718-460-6868",
+        "url": "tel:7184606868",
+        "ghost": true,
+        "track": "call_flushing"
+      },
+      {
+        "text": "베이사이드 718-281-2222",
+        "url": "tel:7182812222",
+        "ghost": true,
+        "track": "call_bayside"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "cards",
+      "title": "진료 항목",
+      "cols": 2,
+      "check": true,
+      "items": [
+        {
+          "title": "투명교정 (Clear Correct)",
+          "text": "투명한 장치로 눈에 잘 띄지 않고, 탈부착이 가능해 식사와 양치가 편리합니다."
+        },
+        {
+          "title": "일반 브라켓 교정",
+          "text": "적용 범위가 넓어 비교적 복잡한 치열 문제도 치료할 수 있습니다."
+        }
+      ]
+    },
+    {
+      "type": "when-steps",
+      "bg": "field",
+      "whenTitle": "이럴 때 내원하세요",
+      "when": [
+        "치아가 겹치거나 비뚤어짐",
+        "치아 사이가 눈에 띄게 벌어짐",
+        "돌출입, 깊은 교합, 반대 교합(주걱턱)",
+        "치주질환으로 치아가 이동함 (잇몸 치료 선행 필요)"
+      ],
+      "stepsTitle": "진료 과정",
+      "steps": [
+        "상담 및 X-ray 촬영",
+        "구강 스캔 또는 본뜨기",
+        "교정 계획 수립",
+        "정기 내원 및 조정",
+        "유지장치로 유지"
+      ]
+    },
+    {
+      "type": "faq",
+      "title": "자주 묻는 질문",
+      "text": "아래 내용은 일반적인 안내이며, 개인별 상황은 의사의 진료 결과에 따릅니다.",
+      "items": [
+        {
+          "q": "성인도 교정할 수 있나요?",
+          "a": "네, 잇몸 건강 상태가 허락한다면 가능합니다. 치주질환이 있는 경우 잇몸 치료를 먼저 받으셔야 합니다."
+        },
+        {
+          "q": "투명교정은 얼마나 오래 해야 하나요?",
+          "a": "개인마다 다르며, 상담 평가 후 예상 치료 기간을 안내해 드립니다."
+        }
+      ]
+    },
+    {
+      "type": "related-services",
+      "bg": "field",
+      "title": "다른 진료",
+      "button": {
+        "text": "전체 진료 보기",
+        "url": "/services"
+      },
+      "limit": 4
+    }
+  ],
+  "cta": true
+}

@@ -1,0 +1,147 @@
+{
+  "slug": "dental-implants",
+  "order": 1,
+  "icon": "implant",
+  "featured": true,
+  "tag": "Featured",
+  "title": "Dental Implants",
+  "hubTitle": "Dental Implants",
+  "list": [
+    "Single-tooth implants",
+    "Multiple implants / implant bridges",
+    "Full-arch fixed implants",
+    "Bone grafting & sinus lifts"
+  ],
+  "seo": {
+    "title": "Dental Implants in Flushing · 3D-Guided | Dr. Song",
+    "description": "Periodontally trained Dr. Song assesses your bone and gums, plans with 3D imaging and places implants with guided precision. Clear written quotes."
+  },
+  "head": {
+    "title": "Dental Implants\nPrecise, built to last",
+    "lead": "Dr. Song, trained in periodontics, personally assesses your bone and gum health, plans implant angle and depth with 3D imaging, and uses guided surgery for precise placement. Fair prices, with a clear written quote after your consultation.",
+    "image": "https://images.unsplash.com/photo-1771442873035-474765b40ac6?w=1400&q=80&fm=jpg&fit=crop",
+    "alt": "Dental implant and crown",
+    "icon": "implant",
+    "buttons": [
+      {
+        "text": "Book an Implant Consult",
+        "url": "/book",
+        "track": "cta_book_implant"
+      },
+      {
+        "text": "Bayside 718-281-2222",
+        "url": "tel:7182812222",
+        "ghost": true,
+        "track": "call_bayside"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "cards",
+      "title": "Who It’s For",
+      "cols": 3,
+      "items": [
+        {
+          "icon": "tooth",
+          "title": "One missing tooth",
+          "text": "No need to grind down neighboring teeth. One implant and one crown look and function much like a natural tooth."
+        },
+        {
+          "icon": "crown",
+          "title": "Several missing teeth",
+          "text": "An implant-supported bridge uses fewer implants, balancing stability and cost."
+        },
+        {
+          "icon": "implant",
+          "title": "No teeth / trouble with dentures",
+          "text": "Full-arch fixed implants replace loose removable dentures, so you can chew and smile with confidence again."
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "bg": "field",
+      "title": "The Implant Process",
+      "text": "Actual steps and timelines vary from person to person and are determined at your consultation.",
+      "items": [
+        {
+          "title": "Consultation & 3D imaging",
+          "text": "We check your gums and bone, take 3D images, and see whether gum treatment or bone grafting is needed first."
+        },
+        {
+          "title": "Digital planning",
+          "text": "We design the implant’s position, angle and depth on a 3D model, avoiding nerves and sinuses."
+        },
+        {
+          "title": "Guided, minimally invasive placement",
+          "text": "The implant is placed precisely according to plan, with a small incision and usually milder recovery."
+        },
+        {
+          "title": "Healing & integration",
+          "text": "The implant bonds with the jawbone. You can wear a temporary tooth in the meantime."
+        },
+        {
+          "title": "Final crown & maintenance",
+          "text": "We place the final crown, then regular checkups and gum care help keep the implant stable long term."
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "media": "left",
+      "image": "https://images.unsplash.com/photo-1777443726993-8f9c8e96e46e?w=1400&q=80&fm=jpg&fit=crop",
+      "alt": "Dentist reviewing a 3D dental scan",
+      "icon": "scan",
+      "title": "Why Choose Us for Implants",
+      "checks": [
+        {
+          "bold": "A periodontal perspective.",
+          "text": "Whether an implant lasts depends on the gums and bone. Trained in periodontics at Harvard, Dr. Song builds a solid foundation first."
+        },
+        {
+          "bold": "3D-guided, minimally invasive.",
+          "text": "More precise and safer than freehand placement."
+        },
+        {
+          "bold": "Proven over the long term.",
+          "text": "An implant placed by Dr. Song has been followed for 25 years and remains stable today."
+        },
+        {
+          "bold": "Fair, transparent pricing.",
+          "text": "After your consultation, you’ll get a written plan with itemized costs. We work with insurance and payment plans."
+        }
+      ],
+      "note": "Implant pricing: current price list to be provided by clinic (the 2020 promotional price is no longer used)"
+    },
+    {
+      "type": "faq",
+      "bg": "field",
+      "title": "Dental Implant FAQ",
+      "text": "The following is general medical information. Your individual situation will be assessed at your consultation.",
+      "items": [
+        {
+          "q": "Do implants hurt?",
+          "a": "Surgery is done under local anesthesia, so you generally won’t feel pain during the procedure. Guided placement uses a smaller incision, and most patients have mild discomfort afterward that over-the-counter pain relievers can manage."
+        },
+        {
+          "q": "How long does the implant process take?",
+          "a": "From placement to the final crown usually takes several months while the implant bonds with the bone. It takes longer if bone grafting is needed. Your timeline will be determined at your consultation."
+        },
+        {
+          "q": "Can I get an implant if I don’t have enough bone?",
+          "a": "In most cases, bone grafting or a sinus lift can build up the bone. 3D imaging lets us measure bone accurately and plan your treatment."
+        },
+        {
+          "q": "Can I get implants if I have gum disease?",
+          "a": "Gum disease needs to be controlled first. With his periodontal training, Dr. Song treats the gums before placing implants, so the implant has a healthy foundation."
+        },
+        {
+          "q": "Does insurance cover implants?",
+          "a": "Some dental plans cover part of the cost of the implant or crown. We can check your insurance benefits for you."
+        }
+      ]
+    }
+  ],
+  "cta": true
+}

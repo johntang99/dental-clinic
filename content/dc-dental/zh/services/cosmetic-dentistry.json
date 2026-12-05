@@ -1,0 +1,109 @@
+{
+  "slug": "cosmetic-dentistry",
+  "order": 6,
+  "icon": "spark",
+  "featured": false,
+  "title": "牙齿美容",
+  "hubTitle": "牙齿美容",
+  "list": [
+    "牙齿美白",
+    "瓷贴片",
+    "微笑设计"
+  ],
+  "seo": {
+    "title": "牙齿美容 | 法拉盛 贝赛 实惠牙科 哈佛牙科",
+    "description": "牙齿美白、瓷贴片与微笑设计，改善牙齿颜色、形状与比例，打造自然、自信的笑容。"
+  },
+  "head": {
+    "title": "牙齿美容",
+    "lead": "牙齿美白、瓷贴片与微笑设计，改善牙齿颜色、形状与比例，打造自然、自信的笑容。",
+    "image": "https://images.unsplash.com/photo-1489278353717-f64c6ee8a4d2?w=1400&q=80&fm=jpg&fit=crop",
+    "alt": "自信的笑容",
+    "icon": "spark",
+    "buttons": [
+      {
+        "text": "预约面诊",
+        "url": "/book",
+        "track": "cta_book_cosmetic"
+      },
+      {
+        "text": "法拉盛 718-460-6868",
+        "url": "tel:7184606868",
+        "ghost": true,
+        "track": "call_flushing"
+      },
+      {
+        "text": "贝赛 718-281-2222",
+        "url": "tel:7182812222",
+        "ghost": true,
+        "track": "call_bayside"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "cards",
+      "title": "服务项目",
+      "cols": 3,
+      "check": true,
+      "items": [
+        {
+          "title": "牙齿美白",
+          "text": "改善色素沉着与牙齿暗黄。"
+        },
+        {
+          "title": "瓷贴片",
+          "text": "以薄瓷片改善颜色、形状、小牙缝与轻微不齐。"
+        },
+        {
+          "title": "微笑设计",
+          "text": "综合考虑脸型、唇形与牙龈线，规划整体笑容。"
+        }
+      ]
+    },
+    {
+      "type": "when-steps",
+      "bg": "field",
+      "whenTitle": "什么情况需要就诊",
+      "when": [
+        "牙齿暗黄或有色斑",
+        "门牙形状不理想",
+        "小牙缝或轻微不齐",
+        "重要场合前希望改善笑容"
+      ],
+      "stepsTitle": "就诊流程",
+      "steps": [
+        "面诊沟通期望",
+        "检查牙周与牙体健康",
+        "设计与试戴",
+        "完成治疗与保养指导"
+      ]
+    },
+    {
+      "type": "faq",
+      "title": "常见问题",
+      "text": "以下为一般性说明，个人情况以医生面诊为准。",
+      "items": [
+        {
+          "q": "美白会伤牙吗？",
+          "a": "在医生指导下进行，部分人可能出现短暂敏感。"
+        },
+        {
+          "q": "贴片需要磨牙吗？",
+          "a": "通常只需少量修整，具体视设计而定。"
+        }
+      ]
+    },
+    {
+      "type": "related-services",
+      "bg": "field",
+      "title": "其他服务",
+      "button": {
+        "text": "全部服务",
+        "url": "/services"
+      },
+      "limit": 4
+    }
+  ],
+  "cta": true
+}

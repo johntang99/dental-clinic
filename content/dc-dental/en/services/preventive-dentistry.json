@@ -1,0 +1,113 @@
+{
+  "slug": "preventive-dentistry",
+  "order": 7,
+  "icon": "brush",
+  "featured": false,
+  "title": "Preventive Dentistry",
+  "hubTitle": "Preventive Dentistry",
+  "list": [
+    "Checkups & cleanings",
+    "X-rays",
+    "Fluoride & sealants"
+  ],
+  "seo": {
+    "title": "Preventive Dentistry in Flushing & Bayside | Cleanings",
+    "description": "Regular checkups and cleanings are the simplest way to prevent cavities and gum disease. Catching problems early makes treatment easier and less costly."
+  },
+  "head": {
+    "title": "Preventive Dentistry",
+    "lead": "Regular checkups and cleanings are the simplest, most effective way to prevent cavities and gum disease. Catching problems early means simpler, less costly treatment.",
+    "image": "https://images.unsplash.com/photo-1681939282781-341ac4f61996?w=1400&q=80&fm=jpg&fit=crop",
+    "alt": "Dentist examining a patient’s teeth",
+    "icon": "brush",
+    "buttons": [
+      {
+        "text": "Book a Consultation",
+        "url": "/book",
+        "track": "cta_book_prevent"
+      },
+      {
+        "text": "Flushing 718-460-6868",
+        "url": "tel:7184606868",
+        "ghost": true,
+        "track": "call_flushing"
+      },
+      {
+        "text": "Bayside 718-281-2222",
+        "url": "tel:7182812222",
+        "ghost": true,
+        "track": "call_bayside"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "cards",
+      "title": "Our Services",
+      "cols": 4,
+      "check": true,
+      "items": [
+        {
+          "title": "Checkups & cleanings",
+          "text": "We remove tartar and plaque and check for cavities and gum problems."
+        },
+        {
+          "title": "X-rays",
+          "text": "Reveal cavities and bone changes that can’t be seen by eye."
+        },
+        {
+          "title": "Fluoride & sealants",
+          "text": "Help strengthen teeth against decay."
+        },
+        {
+          "title": "Periodontal maintenance",
+          "text": "Regular follow-up care after gum disease treatment."
+        }
+      ]
+    },
+    {
+      "type": "when-steps",
+      "bg": "field",
+      "whenTitle": "When to See Us",
+      "when": [
+        "More than six months since your last checkup",
+        "Bleeding when brushing",
+        "Visible tartar buildup",
+        "Bad breath"
+      ],
+      "stepsTitle": "Your Visit",
+      "steps": [
+        "Oral exam",
+        "X-rays (if needed)",
+        "Cleaning & polishing",
+        "Home care guidance"
+      ]
+    },
+    {
+      "type": "faq",
+      "title": "FAQ",
+      "text": "The following is general information. Your dentist will assess your situation at your visit.",
+      "items": [
+        {
+          "q": "How often should I get a cleaning?",
+          "a": "Every six months is generally recommended. Patients with gum disease may need maintenance every three to four months."
+        },
+        {
+          "q": "Will cleanings make the gaps between my teeth bigger?",
+          "a": "No. A cleaning removes tartar, so gaps that were filled in by tartar become visible again."
+        }
+      ]
+    },
+    {
+      "type": "related-services",
+      "bg": "field",
+      "title": "Other Services",
+      "button": {
+        "text": "All Services",
+        "url": "/services"
+      },
+      "limit": 4
+    }
+  ],
+  "cta": true
+}

@@ -1,0 +1,100 @@
+{
+  "seo": {
+    "title": "치료 사례 | 임플란트 하나의 25년",
+    "description": "실제 사례, 장기 추적. 송준 원장이 2000년에 식립한 임플란트가 25년이 지나도 안정적으로 유지되고 있는 사례를 소개합니다."
+  },
+  "head": {
+    "title": "치료 사례",
+    "lead": "실제 사례, 장기 추적. 모든 사진은 환자의 동의를 받은 후 게시합니다.",
+    "image": "https://images.unsplash.com/photo-1600170311833-c2cf5280ce49?w=1400&q=80&fm=jpg&fit=crop",
+    "alt": "치아 스캔을 설명하는 의사",
+    "icon": "scan"
+  },
+  "blocks": [
+    {
+      "type": "timeline",
+      "bg": "dark",
+      "tag": "임플란트 · 장기 추적",
+      "title": "임플란트 하나의 25년",
+      "text": "송준 원장은 오래된 진료 기록을 정리하던 중 한 환자의 2000년 임플란트 기록을 발견했습니다. 네 시점의 영상이 같은 임플란트의 사반세기를 보여 줍니다.",
+      "items": [
+        {
+          "k": "2000",
+          "text": "수술한 해. 송준 원장이 임플란트의 각도와 깊이를 정밀하게 계획했습니다."
+        },
+        {
+          "k": "10년",
+          "text": "X-ray에서 임플란트가 산등성이에 선 기둥처럼 자리 잡고 있으며, 주변 치조골 밀도가 치밀하고 염증이나 퇴축이 보이지 않습니다."
+        },
+        {
+          "k": "18년",
+          "text": "3D 스캔에서 임플란트 주변을 뼈가 고르게 감싸고 있는 것이 확인됩니다."
+        },
+        {
+          "k": "25년",
+          "text": "임플란트가 구강 구조와 잘 맞물려 있으며, 잇몸이 건강하고 씹는 힘도 좋습니다."
+        }
+      ],
+      "quote": {
+        "text": "“이 임플란트가 지금도 새것처럼 건강하다는 것이 무척 뿌듯합니다.”",
+        "source": "송준 원장. 출처: 에포크타임스(大紀元) 2025년 11월 23일 보도. X-ray 영상은 병원 제공, 사용 허가 후 게시 예정."
+      }
+    },
+    {
+      "type": "case-slots",
+      "title": "더 많은 사례",
+      "text": "아래는 레이아웃 예시입니다. 환자 동의를 받은 치료 전후 사진과 설명은 병원 제공 예정입니다.",
+      "items": [
+        {
+          "tag": "임플란트",
+          "title": "앞니 1개 임플란트",
+          "icon": "implant",
+          "before": "https://images.unsplash.com/photo-1679911522750-aeedd9c88550?w=1400&q=80&fm=jpg&fit=crop",
+          "after": "https://images.unsplash.com/photo-1677026010083-78ec7f1b84ed?w=1400&q=80&fm=jpg&fit=crop",
+          "note": "참고용 이미지 · 사진과 설명 병원 제공 예정"
+        },
+        {
+          "tag": "전악 임플란트",
+          "title": "전악 고정식 임플란트 재건",
+          "icon": "crown",
+          "before": "https://images.unsplash.com/photo-1562330743-fbc6ef07ca78?w=1400&q=80&fm=jpg&fit=crop",
+          "after": "https://images.unsplash.com/photo-1777444270707-850bfe730c10?w=1400&q=80&fm=jpg&fit=crop",
+          "note": "참고용 이미지 · 사진과 설명 병원 제공 예정"
+        },
+        {
+          "tag": "LANAP",
+          "title": "중증 치주염 레이저 치료",
+          "icon": "laser",
+          "before": "https://images.unsplash.com/photo-1660732205495-f65510d8180e?w=1400&q=80&fm=jpg&fit=crop",
+          "after": "https://images.unsplash.com/photo-1655807946138-811bb2340d34?w=1400&q=80&fm=jpg&fit=crop",
+          "note": "참고용 이미지 · 사진과 설명 병원 제공 예정"
+        },
+        {
+          "tag": "치주질환",
+          "title": "치주질환 치료 사례 (병원 자료 속 환자 이야기)",
+          "icon": "gum",
+          "before": "https://images.unsplash.com/photo-1664529842504-5743d286ec1b?w=1400&q=80&fm=jpg&fit=crop",
+          "after": "https://images.unsplash.com/photo-1663182245833-7dd667277043?w=1400&q=80&fm=jpg&fit=crop",
+          "note": "참고용 이미지 · 사진과 설명 병원 제공 예정"
+        },
+        {
+          "tag": "심미 치과",
+          "title": "라미네이트 스마일 개선",
+          "icon": "spark",
+          "before": "https://images.unsplash.com/photo-1670250492416-570b5b7343b1?w=1400&q=80&fm=jpg&fit=crop",
+          "after": "https://images.unsplash.com/photo-1769559893692-c6d0623bf8e4?w=1400&q=80&fm=jpg&fit=crop",
+          "note": "참고용 이미지 · 사진과 설명 병원 제공 예정"
+        },
+        {
+          "tag": "교정",
+          "title": "투명교정",
+          "icon": "align",
+          "before": "https://images.unsplash.com/photo-1598256989809-394fa4f6cd26?w=1400&q=80&fm=jpg&fit=crop",
+          "after": "https://images.unsplash.com/photo-1609840113929-b130355987e1?w=1400&q=80&fm=jpg&fit=crop",
+          "note": "참고용 이미지 · 사진과 설명 병원 제공 예정"
+        }
+      ]
+    }
+  ],
+  "cta": true
+}

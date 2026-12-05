@@ -1,0 +1,73 @@
+{
+  "logo": {
+    "title": "实惠牙科 · 哈佛牙科",
+    "subtitle": "DC DENTAL · HARVARDIAN DENTAL CARE",
+    "image": ""
+  },
+  "nav": [
+    {
+      "key": "home",
+      "label": "首页",
+      "url": "/"
+    },
+    {
+      "key": "implants",
+      "label": "种植牙",
+      "url": "/services/dental-implants",
+      "hot": true
+    },
+    {
+      "key": "lanap",
+      "label": "LANAP激光牙周",
+      "url": "/services/lanap",
+      "hot": true
+    },
+    {
+      "key": "services",
+      "label": "牙科服务",
+      "url": "/services"
+    },
+    {
+      "key": "about",
+      "label": "关于我们",
+      "url": "/about"
+    },
+    {
+      "key": "team",
+      "label": "医疗团队",
+      "url": "/team"
+    },
+    {
+      "key": "cases",
+      "label": "成功案例",
+      "url": "/case-studies"
+    },
+    {
+      "key": "knowledge",
+      "label": "口腔知识",
+      "url": "/blog"
+    },
+    {
+      "key": "insurance",
+      "label": "保险和支付",
+      "url": "/insurance"
+    },
+    {
+      "key": "booking",
+      "label": "预约",
+      "url": "/book",
+      "book": true
+    }
+  ],
+  "util": {
+    "phonePrefix": {
+      "flushing": "法拉盛实惠牙科",
+      "bayside": "贝赛哈佛牙科"
+    }
+  },
+  "mobileBar": {
+    "flushing": "法拉盛",
+    "bayside": "贝赛",
+    "book": "预约"
+  }
+}

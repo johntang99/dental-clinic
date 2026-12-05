@@ -1,0 +1,109 @@
+{
+  "seo": {
+    "title": "Insurance & Payment | Dentist in Flushing & Bayside",
+    "description": "We accept most dental insurance and No-Fault. Before treatment, we explain what insurance covers and what you’ll pay, so there are no surprises."
+  },
+  "head": {
+    "title": "Insurance & Payment",
+    "lead": "Affordable care is in our name, and it’s a promise we keep. Before treatment, we explain the costs clearly: what insurance covers and what you’ll pay.",
+    "image": "https://images.unsplash.com/photo-1765896387398-1e1ae8d2eb85?w=1400&q=80&fm=jpg&fit=crop",
+    "alt": "Caregiver with an older patient",
+    "icon": "card"
+  },
+  "blocks": [
+    {
+      "type": "cards",
+      "cols": 3,
+      "items": [
+        {
+          "icon": "shield",
+          "title": "Most dental insurance accepted",
+          "text": "We work with PPO and other major dental plans, and can check your benefits and file claims with your insurer for you.",
+          "note": "List of insurance carriers to be provided by clinic"
+        },
+        {
+          "icon": "car",
+          "title": "No-Fault insurance",
+          "text": "Mouth and tooth injuries from car accidents or work injuries may be treated under No-Fault insurance."
+        },
+        {
+          "icon": "card",
+          "title": "Self-pay & payment plans",
+          "text": "No insurance? You can still be seen. Self-pay prices are affordable, and payment plans are available for larger treatments.",
+          "note": "Payment methods and financing providers to be confirmed"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "bg": "field",
+      "title": "Fee Guide",
+      "text": "Price list placeholder. Actual fees depend on your exam results and treatment plan.",
+      "head": [
+        "Treatment",
+        "Details",
+        "Price"
+      ],
+      "rows": [
+        [
+          "New patient exam & X-rays",
+          "Oral exam, X-rays, treatment recommendations",
+          {
+            "note": "To be provided"
+          }
+        ],
+        [
+          "Single dental implant",
+          "Implant, abutment, crown",
+          {
+            "note": "To be provided"
+          }
+        ],
+        [
+          "Full-arch fixed implants",
+          "Per arch, depending on plan",
+          {
+            "note": "To be provided"
+          }
+        ],
+        [
+          "LANAP laser gum therapy",
+          "Full mouth",
+          {
+            "note": "To be provided"
+          }
+        ],
+        [
+          "Clear aligners",
+          "Clear Correct",
+          {
+            "note": "To be provided"
+          }
+        ]
+      ]
+    },
+    {
+      "type": "faq",
+      "title": "Payment FAQ",
+      "items": [
+        {
+          "q": "Can you check my insurance benefits?",
+          "a": "Yes. Share your insurance card information and we’ll help check your benefits and out-of-pocket costs before your visit."
+        },
+        {
+          "q": "What if I hurt my teeth in a car accident?",
+          "a": "You may be able to use No-Fault insurance. Bring your accident report and claim information, and we’ll help you file."
+        },
+        {
+          "q": "Can I be seen without insurance?",
+          "a": "Yes. Self-pay prices are affordable, and we’ll explain the costs before treatment."
+        },
+        {
+          "q": "Do you offer payment plans?",
+          "a": "Payment plans are available for larger treatments. Please ask our front desk for details."
+        }
+      ]
+    }
+  ],
+  "cta": true
+}

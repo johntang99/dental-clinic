@@ -1,0 +1,118 @@
+{
+  "slug": "general-dentistry",
+  "order": 3,
+  "icon": "tooth",
+  "featured": false,
+  "title": "General Dentistry",
+  "hubTitle": "General Dentistry",
+  "list": [
+    "Fillings (composite)",
+    "Crowns / bridges",
+    "Inlays & onlays",
+    "Night guards & mouthguards"
+  ],
+  "seo": {
+    "title": "General Dentistry in Flushing & Bayside | Fillings, Crowns",
+    "description": "Fillings, crowns, bridges and inlays to repair cavities, cracks and damage. We examine and take X-rays first, then explain your plan and costs."
+  },
+  "head": {
+    "title": "General Dentistry",
+    "lead": "Fillings, crowns, bridges and inlays repair cavities, cracks and damaged teeth, restoring their shape and function. Before treatment, we examine and take X-rays, then explain your plan and costs.",
+    "image": "https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=1400&q=80&fm=jpg&fit=crop",
+    "alt": "Dental exam",
+    "icon": "tooth",
+    "buttons": [
+      {
+        "text": "Book a Consultation",
+        "url": "/book",
+        "track": "cta_book_general"
+      },
+      {
+        "text": "Flushing 718-460-6868",
+        "url": "tel:7184606868",
+        "ghost": true,
+        "track": "call_flushing"
+      },
+      {
+        "text": "Bayside 718-281-2222",
+        "url": "tel:7182812222",
+        "ghost": true,
+        "track": "call_bayside"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "cards",
+      "title": "Our Services",
+      "cols": 2,
+      "check": true,
+      "items": [
+        {
+          "title": "Fillings (composite)",
+          "text": "Tooth-colored composite repairs cavities and small chips, closely matching your natural teeth."
+        },
+        {
+          "title": "Crowns",
+          "text": "For larger damage or after a root canal, a crown covers and protects the tooth, restoring its strength and shape."
+        },
+        {
+          "title": "Bridges",
+          "text": "Supported by the teeth on either side, a bridge replaces one or more missing teeth."
+        },
+        {
+          "title": "Inlays & onlays",
+          "text": "Between a filling and a crown, they preserve more healthy tooth structure."
+        },
+        {
+          "title": "Night guards & mouthguards",
+          "text": "Protect your teeth from nighttime grinding or during sports."
+        }
+      ]
+    },
+    {
+      "type": "when-steps",
+      "bg": "field",
+      "whenTitle": "When to See Us",
+      "when": [
+        "Sensitivity to hot, cold, sour or sweet",
+        "Pain when biting",
+        "A hole, discoloration or chipped tooth",
+        "A loose or broken old filling"
+      ],
+      "stepsTitle": "Your Visit",
+      "steps": [
+        "Oral exam & X-rays",
+        "Treatment plan & costs explained",
+        "Treatment under local anesthesia",
+        "Bite adjustment & follow-up"
+      ]
+    },
+    {
+      "type": "faq",
+      "title": "FAQ",
+      "text": "The following is general information. Your dentist will assess your situation at your visit.",
+      "items": [
+        {
+          "q": "Do fillings hurt?",
+          "a": "Fillings are usually done under local anesthesia, so you typically won’t feel pain during the procedure."
+        },
+        {
+          "q": "How long do crowns last?",
+          "a": "It depends on the material, your bite and daily oral care. Regular checkups help a crown last longer."
+        }
+      ]
+    },
+    {
+      "type": "related-services",
+      "bg": "field",
+      "title": "Other Services",
+      "button": {
+        "text": "All Services",
+        "url": "/services"
+      },
+      "limit": 4
+    }
+  ],
+  "cta": true
+}

@@ -1,0 +1,32 @@
+{
+  "slug": "dr-jun-song",
+  "nameEN": "Jun S. Song, DDS",
+  "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/dr-song-portrait.jpg",
+  "featured": true,
+  "order": 1,
+  "credentials": [
+    {
+      "credential": "DDS, Columbia University College of Dental Medicine (1996)"
+    },
+    {
+      "credential": "Certificate in Periodontology, Harvard School of Dental Medicine (1999)"
+    },
+    {
+      "credential": "MS, Oral Biology"
+    }
+  ],
+  "certifications": [
+    "ADA",
+    "NYSDA",
+    "ICOI",
+    "AAP"
+  ],
+  "name": "송준 원장 (Dr. Jun S. Song)",
+  "title": "원장 · 치주과 수련",
+  "role": "임플란트 · 치주 치료 · LANAP 레이저 치료",
+  "bio": "컬럼비아 치과대학 졸업(1996), 하버드 치과대학 치주과 수련(1999). 28년째 임상 진료 중이며 임플란트, 치주질환, LANAP 레이저 치료를 전문으로 합니다.",
+  "languages": [
+    "영어",
+    "한국어"
+  ]
+}

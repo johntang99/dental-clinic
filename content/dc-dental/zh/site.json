@@ -1,0 +1,151 @@
+{
+  "id": "dc-dental",
+  "businessName": "实惠牙科 · 哈佛牙科",
+  "businessNameEN": "DC Dental · Harvardian Dental Care",
+  "tagline": "种植牙与 LANAP 激光牙周治疗 · 法拉盛与贝赛",
+  "description": "法拉盛实惠牙科 DC Dental 与贝赛哈佛牙科 Harvardian Dental Care，宋医生 Dr. Jun S. Song 主诊，专注种植牙与 LANAP 激光牙周病治疗。",
+  "phone": "718-460-6868",
+  "phoneEmergency": "718-460-6868",
+  "email": "info@harvardiandental.com",
+  "emailAppointments": "info@harvardiandental.com",
+  "address": "142-10A Roosevelt Ave, P#8",
+  "addressFull": "142-10A Roosevelt Ave, P#8, Flushing, NY 11354",
+  "city": "Flushing",
+  "state": "NY",
+  "zip": "11354",
+  "lat": 40.7602827,
+  "lng": -73.8262636,
+  "addressMapUrl": "https://www.google.com/maps/search/?api=1&query=142-10A+Roosevelt+Ave+Flushing+NY+11354",
+  "hours": {
+    "monday": "9:00 AM - 6:00 PM",
+    "tuesday": "9:00 AM - 6:00 PM",
+    "wednesday": "9:00 AM - 6:00 PM",
+    "thursday": "9:00 AM - 6:00 PM",
+    "friday": "9:00 AM - 6:00 PM",
+    "saturday": "休息",
+    "sunday": "休息"
+  },
+  "languages": [
+    {
+      "code": "zh",
+      "label": "中文",
+      "enabled": true
+    },
+    {
+      "code": "en",
+      "label": "English",
+      "enabled": true
+    },
+    {
+      "code": "ko",
+      "label": "한국어",
+      "enabled": true
+    }
+  ],
+  "display": {
+    "defaultLocale": "zh",
+    "showLanguageSwitcher": true
+  },
+  "booking": {
+    "bookingUrl": "/book",
+    "onlineBookingEnabled": true,
+    "callToBook": true
+  },
+  "insurance": {
+    "acceptsInsurance": true,
+    "inNetworkNote": "接受大部分牙科保险及 No-Fault 车祸工伤保险。"
+  },
+  "social": {},
+  "credentials": {
+    "specializations": [
+      "种植牙",
+      "全口植牙",
+      "LANAP 激光牙周治疗",
+      "牙周病"
+    ]
+  },
+  "locations": [
+    {
+      "id": "flushing",
+      "isPrimary": true,
+      "name": "法拉盛实惠牙科",
+      "brand": "DC Dental",
+      "area": "法拉盛 Flushing",
+      "short": "法拉盛",
+      "address": "142-10A Roosevelt Ave, P#8",
+      "city": "Flushing, NY 11354",
+      "addressFull": "142-10A Roosevelt Ave, P#8, Flushing, NY 11354",
+      "phone": "718-460-6868",
+      "phoneRaw": "7184606868",
+      "languagesLabel": "国语",
+      "hours": {
+        "monday": "9:00 AM - 6:00 PM",
+        "tuesday": "9:00 AM - 6:00 PM",
+        "wednesday": "9:00 AM - 6:00 PM",
+        "thursday": "9:00 AM - 6:00 PM",
+        "friday": "9:00 AM - 6:00 PM",
+        "saturday": "休息",
+        "sunday": "休息"
+      },
+      "hoursText": "周一至周五 9:00–18:00（待复核）",
+      "footerHours": "周一至周五 9:00–18:00",
+      "transit": {
+        "icon": "train",
+        "text": "法拉盛市中心，步行约 5 分钟至 7 号线地铁站"
+      },
+      "image": "https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1400&q=80&fm=jpg&fit=crop",
+      "mapQuery": "142-10A+Roosevelt+Ave+Flushing+NY+11354",
+      "lat": 40.7602827,
+      "lng": -73.8262636,
+      "intro": "位于法拉盛市中心 Roosevelt Ave，地铁 7 号线步行可达。以国语服务为主，专注种植牙与激光牙周病治疗，价格实惠，方便法拉盛及周边华人社区就诊。",
+      "footerTitle": "法拉盛 DC Dental",
+      "footerNote": "",
+      "gbpName": "DC Dental 法拉盛实惠牙科",
+      "pageNote": "由院长宋医生主持。",
+      "langOptionLabel": "国语",
+      "email": ""
+    },
+    {
+      "id": "bayside",
+      "isPrimary": false,
+      "name": "贝赛哈佛牙科",
+      "brand": "Harvardian Dental Care",
+      "area": "贝赛 Bayside",
+      "short": "贝赛",
+      "address": "46-01 Bell Blvd",
+      "city": "Bayside, NY 11361",
+      "addressFull": "46-01 Bell Blvd, Bayside, NY 11361",
+      "phone": "718-281-2222",
+      "phoneRaw": "7182812222",
+      "languagesLabel": "中文 · 英语 · 韩语",
+      "hours": {},
+      "hoursText": "营业时间待诊所提供",
+      "footerHours": "",
+      "transit": {
+        "icon": "car",
+        "text": "Bell Blvd 主街，诊所设有停车场"
+      },
+      "image": "https://images.unsplash.com/photo-1704455306251-b4634215d98f?w=1400&q=80&fm=jpg&fit=crop",
+      "mapQuery": "46-01+Bell+Blvd+Bayside+NY+11361",
+      "intro": "位于贝赛 Bell Blvd，邻近韩裔与华裔社区，提供中、英、韩三语服务，设有停车场，方便长岛及皇后区东部患者驾车前来。",
+      "footerTitle": "贝赛 Harvardian Dental Care",
+      "footerNote": "（有停车场）",
+      "gbpName": "Harvardian Dental Care 哈佛牙科",
+      "pageNote": "由院长宋医生主持，韩语患者可直接以韩语沟通。",
+      "langOptionLabel": "中 · 英 · 韩",
+      "email": ""
+    }
+  ],
+  "clinicServices": [
+    "种植牙",
+    "全口植牙",
+    "LANAP 激光牙周治疗",
+    "洗牙检查",
+    "补牙",
+    "根管治疗",
+    "牙冠牙桥",
+    "隐形矫正",
+    "美白贴片",
+    "No-Fault 外伤"
+  ]
+}

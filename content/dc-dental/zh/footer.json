@@ -1,0 +1,68 @@
+{
+  "about": {
+    "title": "实惠牙科 · 哈佛牙科",
+    "text": "以种植牙与牙周病治疗为特色的专业综合牙科。院长宋医生 Dr. Jun S. Song，哥伦比亚大学牙医学院毕业，哈佛大学牙医学院牙周病专科训练。"
+  },
+  "clinicLinkText": "诊所详情 →",
+  "quickLinks": {
+    "title": "快速链接",
+    "links": [
+      {
+        "text": "种植牙",
+        "url": "/services/dental-implants"
+      },
+      {
+        "text": "LANAP 激光牙周治疗",
+        "url": "/services/lanap"
+      },
+      {
+        "text": "牙科服务",
+        "url": "/services"
+      },
+      {
+        "text": "保险和支付",
+        "url": "/insurance"
+      },
+      {
+        "text": "在线预约",
+        "url": "/book"
+      }
+    ]
+  },
+  "legal": {
+    "left": "© 2026 DC Dental · Harvardian Dental Care",
+    "right": "网站原型 · 照片来自 Unsplash，正式版将替换为诊所实拍 · 标注“待提供”之处需诊所确认"
+  },
+  "cta": {
+    "title": "先面诊，再决定",
+    "text": "宋医生团队为您评估，给出清楚的方案与费用。",
+    "buttons": [
+      {
+        "text": "在线预约",
+        "url": "/book"
+      },
+      {
+        "text": "718-460-6868",
+        "url": "tel:7184606868",
+        "ghost": true,
+        "track": "call_flushing"
+      },
+      {
+        "text": "718-281-2222",
+        "url": "tel:7182812222",
+        "ghost": true,
+        "track": "call_bayside"
+      }
+    ]
+  },
+  "reviews": {
+    "tag": "BAAM Review",
+    "title": "患者评价",
+    "text": "评价组件位置。正式上线后，由 BAAM Review 系统同步显示两家诊所的真实患者评价。",
+    "button": {
+      "text": "分享您的就诊体验",
+      "url": "/book"
+    },
+    "placeholder": "真实评价载入位"
+  }
+}

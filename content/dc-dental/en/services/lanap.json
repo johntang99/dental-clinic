@@ -1,0 +1,177 @@
+{
+  "slug": "lanap",
+  "order": 2,
+  "icon": "laser",
+  "featured": true,
+  "tag": "Featured",
+  "title": "LANAP Laser Gum Therapy",
+  "hubTitle": "Gum Treatment",
+  "list": [
+    "LANAP laser gum therapy",
+    "Deep cleaning (scaling & root planing)",
+    "Gum recession treatment",
+    "Periodontal maintenance"
+  ],
+  "seo": {
+    "title": "LANAP Laser Gum Therapy in Flushing & Bayside | No Cutting",
+    "description": "Bleeding gums or loose teeth may signal gum disease. LANAP-trained Dr. Song uses the PerioLase laser to treat it without cutting the gums."
+  },
+  "head": {
+    "title": "LANAP Laser Gum Therapy\nNo cutting, save your teeth",
+    "lead": "Bleeding gums, loose teeth and persistent bad breath can be signs of gum disease. Dr. Song has specialized training in LANAP laser gum therapy and uses the PerioLase laser to remove bacteria and support gum tissue regeneration without cutting the gums.",
+    "image": "https://images.unsplash.com/photo-1657470179447-0f5aa16daa91?w=1400&q=80&fm=jpg&fit=crop",
+    "alt": "Dentist treating a patient",
+    "icon": "laser",
+    "crumbLabel": "LANAP Laser Gum Therapy",
+    "buttons": [
+      {
+        "text": "Book a Gum Exam",
+        "url": "/book",
+        "track": "cta_book_lanap"
+      },
+      {
+        "text": "Flushing 718-460-6868",
+        "url": "tel:7184606868",
+        "ghost": true,
+        "track": "call_flushing"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "split",
+      "media": "right",
+      "title": "Gum disease: a leading cause of tooth loss in adults",
+      "paragraphs": [
+        {
+          "text": "According to clinic materials, about 70% to 90% of Chinese adults have gum disease, and about 40% of them need specialist treatment. Early gum disease is almost painless and is often not noticed until teeth become loose."
+        },
+        {
+          "text": "Common signs: bleeding when brushing, red, swollen or receding gums, widening gaps between teeth, loose or shifting teeth, persistent bad breath, and changes in your bite.",
+          "muted": true
+        }
+      ],
+      "note": "Source references for these statistics to be provided by clinic (needed for GEO citations)",
+      "cards": [
+        {
+          "icon": "gum",
+          "title": "Bleeding gums",
+          "text": "Bleeding when you brush or floss is the first sign of inflammation."
+        },
+        {
+          "icon": "tooth",
+          "title": "Loose teeth",
+          "text": "As supporting bone is lost, teeth begin to wobble or shift."
+        },
+        {
+          "icon": "spark",
+          "title": "Persistent bad breath",
+          "text": "Bacteria build up in gum pockets and are hard to remove by brushing."
+        },
+        {
+          "icon": "root",
+          "title": "Exposed roots",
+          "text": "Receding gums cause sensitivity to hot and cold and make teeth look longer."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "bg": "field",
+      "title": "LANAP vs. Traditional Flap Surgery",
+      "text": "Results and suitability vary by patient; your dentist will make a recommendation after an evaluation.",
+      "head": [
+        "",
+        "LANAP laser therapy",
+        "Traditional flap surgery"
+      ],
+      "win": [
+        1
+      ],
+      "rows": [
+        [
+          "Cutting the gums",
+          "Not needed",
+          "Gums are cut and folded back"
+        ],
+        [
+          "Stitches",
+          "Usually not needed",
+          "Needed"
+        ],
+        [
+          "Bacteria removal",
+          "Laser selectively removes bacteria (reported up to 99%)",
+          "Mechanical scraping"
+        ],
+        [
+          "Gum recession",
+          "Less",
+          "Common after surgery"
+        ],
+        [
+          "Treatment",
+          "About 2 hours per session",
+          "Multiple surgeries"
+        ],
+        [
+          "Recovery",
+          "Most patients resume normal activities the next day",
+          "Longer recovery"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "The Treatment Process",
+      "items": [
+        {
+          "title": "Gum exam",
+          "text": "We measure gum pocket depth and take X-rays to assess bone loss."
+        },
+        {
+          "title": "Laser cleaning",
+          "text": "The laser enters the gum pocket to remove diseased tissue and bacteria."
+        },
+        {
+          "title": "Root cleaning",
+          "text": "Ultrasonic instruments remove tartar from the root surfaces."
+        },
+        {
+          "title": "Laser sealing",
+          "text": "A second laser pass forms a stable blood clot that seals the gum pocket."
+        },
+        {
+          "title": "Bite adjustment & follow-up",
+          "text": "We adjust your bite and schedule regular checkups to track tissue regeneration."
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "bg": "field",
+      "title": "Laser Gum Therapy FAQ",
+      "text": "Dr. Song is one of the few Asian American dentists in Queens with certified LANAP training.",
+      "note": "“Only” claim to be used only after clinic confirmation",
+      "items": [
+        {
+          "q": "Does LANAP hurt?",
+          "a": "Treatment is done under local anesthesia without cutting the gums, and most patients have only mild discomfort afterward."
+        },
+        {
+          "q": "How long does treatment take?",
+          "a": "Each session takes about 2 hours, and treatment is usually done one section of the mouth at a time."
+        },
+        {
+          "q": "How long do the results last?",
+          "a": "Results depend on daily oral care and regular periodontal maintenance. Follow-up visits are needed as scheduled by your dentist."
+        },
+        {
+          "q": "Can loose teeth still be treated?",
+          "a": "The goal of LANAP is to help save natural teeth. Whether a tooth can be kept depends on how much bone has been lost, which we assess during your exam."
+        }
+      ]
+    }
+  ],
+  "cta": true
+}

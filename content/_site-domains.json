@@ -53,6 +53,18 @@
       "domain": "cn.drhuortho.com",
       "environment": "prod",
       "enabled": true
+    },
+    {
+      "siteId": "dc-dental",
+      "domain": "dc-dental.local",
+      "environment": "dev",
+      "enabled": true
+    },
+    {
+      "siteId": "dc-dental",
+      "domain": "harvardiandental.com",
+      "environment": "prod",
+      "enabled": true
     }
   ]
 }

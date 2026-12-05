@@ -12,6 +12,7 @@ import {
 import { buildPageMetadata, getBaseUrlFromRequest } from '@/lib/seo';
 import { getSiteDisplayName } from '@/lib/siteInfo';
 import type { Locale, SiteInfo } from '@/lib/types';
+import { isSignature } from '@/lib/signature/skin';
 
 interface LocalSeoLocation {
   id: string;
@@ -169,6 +170,7 @@ export async function generateMetadata({ params }: LocalSeoPageProps): Promise<M
 export default async function LocalSeoPage({ params }: LocalSeoPageProps) {
   const { locale, slug } = params;
   const siteId = await getRequestSiteId();
+  if (await isSignature(siteId)) notFound(); // not part of the signature skin
 
   const [page, allPages, siteInfo] = await Promise.all([
     loadItemBySlug<LocalSeoPageData>(siteId, locale, 'local-seo', slug),

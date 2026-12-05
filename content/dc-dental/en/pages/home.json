@@ -1,0 +1,350 @@
+{
+  "seo": {
+    "title": "Dental Implants & LANAP in Flushing & Bayside | DC Dental",
+    "description": "DC Dental in Flushing and Harvardian Dental Care in Bayside. Dr. Jun S. Song focuses on dental implants and LANAP laser treatment for gum disease."
+  },
+  "hero": {
+    "variant": "photo-rotate",
+    "interval": 6500,
+    "label": "Slideshow",
+    "slides": [
+      {
+        "id": "a",
+        "tab": "Dr. Song",
+        "tone": "light",
+        "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/dr-song-hero.jpg",
+        "imageAlt": "Dr. Jun S. Song",
+        "imagePosition": "75% 35%",
+        "caption": {
+          "title": "Dr. Jun S. Song",
+          "text": "Lead Dentist · Harvard periodontal training"
+        },
+        "kicker": "Lead Dentist · Dr. Jun S. Song",
+        "title": "Harvard-trained in gum care",
+        "titleAccent": "Treated by Dr. Song",
+        "titleTail": "Implants & laser gum therapy",
+        "lead": "Dr. Jun S. Song graduated from Columbia’s dental school\nand trained in periodontics at Harvard, now in his 28th year of practice.\nHe personally evaluates and treats every patient.",
+        "primary": {
+          "text": "Book Online",
+          "url": "/book",
+          "icon": "cal",
+          "track": "cta_book_hero_a"
+        },
+        "secondary": {
+          "text": "718-460-6868",
+          "url": "tel:7184606868",
+          "icon": "phone",
+          "track": "call_flushing"
+        },
+        "creds": [
+          {
+            "value": "1996",
+            "label": "Columbia dental school\nfull four-year scholarship"
+          },
+          {
+            "value": "1999",
+            "label": "Harvard dental school\nperiodontal training"
+          },
+          {
+            "value": "28 yrs",
+            "label": "Hands-on care in\nimplants & gum disease"
+          }
+        ]
+      },
+      {
+        "id": "b",
+        "tab": "Two Clinics",
+        "tone": "light",
+        "image": "https://images.unsplash.com/photo-1629909614456-6b1c5c94cecc?w=1400&q=80&fm=jpg&fit=crop",
+        "imageAlt": "Clinic waiting area",
+        "imagePosition": "70% 50%",
+        "caption": {
+          "title": "Flushing · Bayside",
+          "text": "Sample photo · To be replaced with clinic photos"
+        },
+        "kicker": "Flushing · Bayside · Serving NYC & Long Island",
+        "title": "Two clinics",
+        "titleAccent": "Close to home",
+        "titleTail": "Expert, comfortable, affordable",
+        "lead": "Flushing: Roosevelt Ave, near the 7 train, Mandarin spoken.\nBayside: Bell Blvd, with parking, Chinese, English and Korean spoken.\nMost dental insurance and No-Fault accepted; costs explained up front.",
+        "primary": {
+          "text": "Choose a Clinic",
+          "url": "/book",
+          "icon": "cal",
+          "track": "cta_book_hero_b"
+        },
+        "secondary": {
+          "text": "Bayside 718-281-2222",
+          "url": "tel:7182812222",
+          "icon": "phone",
+          "track": "call_bayside"
+        },
+        "creds": [
+          {
+            "value": "Flushing",
+            "label": "718-460-6868\nMandarin"
+          },
+          {
+            "value": "Bayside",
+            "label": "718-281-2222\nChinese · English · Korean"
+          },
+          {
+            "value": "Insurance",
+            "label": "Most plans accepted\nplus No-Fault"
+          }
+        ]
+      },
+      {
+        "id": "c",
+        "tab": "Implants · LANAP",
+        "tone": "dark",
+        "image": "https://images.unsplash.com/photo-1777444270707-850bfe730c10?w=1400&q=80&fm=jpg&fit=crop",
+        "imageAlt": "Dental implant model",
+        "imagePosition": "70% 50%",
+        "caption": {
+          "title": "3D-guided implants",
+          "text": "Illustration of implant, abutment and crown"
+        },
+        "kicker": "Our focus · Implants & LANAP",
+        "title": "3D-guided implants",
+        "titleAccent": "Precise, built to last",
+        "titleTail": "Laser gum disease care",
+        "lead": "We assess your gums and bone first, then plan implant angle and depth with 3D imaging.\nLANAP laser therapy treats gum disease without cutting the gums, helping save natural teeth.\nOne implant placed by Dr. Song remains stable after 25 years.",
+        "primary": {
+          "text": "Book an Implant Consult",
+          "url": "/book",
+          "icon": "cal",
+          "track": "cta_book_hero_c"
+        },
+        "secondary": {
+          "text": "718-460-6868",
+          "url": "tel:7184606868",
+          "icon": "phone",
+          "track": "call_flushing"
+        },
+        "creds": [
+          {
+            "value": "25 yrs",
+            "label": "Long-term implant\nfollow-up, real case"
+          },
+          {
+            "value": "3D",
+            "label": "Imaging assessment\nguided placement"
+          },
+          {
+            "value": "LANAP",
+            "label": "Laser gum therapy\nspecialized training"
+          }
+        ]
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "stats",
+      "bg": "dark",
+      "items": [
+        {
+          "value": "28",
+          "unit": " yrs",
+          "label": "Clinical experience (2025)"
+        },
+        {
+          "value": "10,000",
+          "unit": "+",
+          "label": "Implants placed",
+          "note": "To be confirmed by clinic"
+        },
+        {
+          "value": "4",
+          "unit": "",
+          "label": "Dentists on our team"
+        },
+        {
+          "value": "3",
+          "label": "Languages: Chinese · English · Korean"
+        }
+      ]
+    },
+    {
+      "type": "programs",
+      "title": "Our Two Specialties",
+      "text": "A comprehensive dental practice centered on implants and gum disease treatment. Our periodontally trained Lead Dentist plans each case himself, putting precise placement and long-term gum health first.",
+      "items": [
+        {
+          "href": "/services/dental-implants",
+          "image": "https://images.unsplash.com/photo-1593022356769-11f762e25ed9?w=1400&q=80&fm=jpg&fit=crop",
+          "alt": "Dental implant model",
+          "icon": "implant",
+          "tag": "Specialty",
+          "title": "Dental Implants",
+          "text": "From single and multiple teeth to full-arch fixed implants. 3D imaging and guided planning for precise angle and depth, with a minimally invasive approach.",
+          "more": "About dental implants →"
+        },
+        {
+          "href": "/services/lanap",
+          "image": "https://images.unsplash.com/photo-1588776814546-daab30f310ce?w=1400&q=80&fm=jpg&fit=crop",
+          "alt": "Dentist providing treatment",
+          "icon": "laser",
+          "tag": "Specialty",
+          "title": "LANAP Laser Gum Therapy",
+          "text": "PerioLase laser treatment for periodontitis, with no cutting of the gums and no stitches, to help you keep your own teeth.",
+          "more": "About laser gum therapy →"
+        }
+      ]
+    },
+    {
+      "type": "doctor",
+      "bg": "field",
+      "photo": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/dr-song-portrait.jpg",
+      "photoAlt": "Dr. Jun S. Song",
+      "tag": "Lead Dentist",
+      "name": "Dr. Jun S. Song",
+      "lead": "One of very few Korean American dentists in the U.S. with periodontal specialty training. Now nearly 60, he still treats his patients personally.",
+      "cv": [
+        {
+          "k": "1996",
+          "v": "Graduated from Columbia University College of Dental Medicine on a full four-year scholarship"
+        },
+        {
+          "k": "1999",
+          "v": "Completed a three-year periodontics residency at Harvard School of Dental Medicine, earning a certificate in periodontology and a master’s in oral biology"
+        },
+        {
+          "k": "Memberships",
+          "v": "ADA (American Dental Association), NYSDA (New York State Dental Association), ICOI (International Congress of Oral Implantologists), AAP (American Academy of Periodontology)"
+        },
+        {
+          "k": "Technology",
+          "v": "Certified training in LANAP laser gum therapy; 3D-guided implant surgery"
+        }
+      ],
+      "cert": {
+        "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/harvard-certificate.jpg",
+        "alt": "Harvard School of Dental Medicine certificate in periodontology, Jun Suk Song, 1996–1999",
+        "tag": "Credentials",
+        "title": "Harvard School of Dental Medicine Certificate in Periodontology",
+        "text": "Harvard University School of Dental Medicine, Research Fellow in Periodontology. Completed the three-year periodontology program (July 1, 1996 to June 30, 1999). Certificate holder: Jun Suk Song."
+      },
+      "quote": {
+        "text": "“Dentistry is a skill, but the trust between doctor and patient is an art.”",
+        "source": "Dr. Song, The Epoch Times, November 2025"
+      },
+      "buttons": [
+        {
+          "text": "Meet Our Team",
+          "url": "/team"
+        },
+        {
+          "text": "Our Approach",
+          "url": "/about",
+          "ghost": true
+        }
+      ]
+    },
+    {
+      "type": "services-grid",
+      "title": "Complete Dental Care",
+      "button": {
+        "text": "All Services",
+        "url": "/services"
+      },
+      "items": [
+        {
+          "icon": "tooth",
+          "title": "General Dentistry",
+          "text": "Fillings · Crowns / bridges · Inlays",
+          "href": "/services/general-dentistry"
+        },
+        {
+          "icon": "root",
+          "title": "Root Canal Treatment",
+          "text": "Root canals · Retreatment · Emergency pain relief",
+          "href": "/services/root-canal"
+        },
+        {
+          "icon": "align",
+          "title": "Orthodontics",
+          "text": "Clear aligners · Traditional braces",
+          "href": "/services/orthodontics"
+        },
+        {
+          "icon": "spark",
+          "title": "Cosmetic Dentistry",
+          "text": "Whitening · Porcelain veneers · Smile design",
+          "href": "/services/cosmetic-dentistry"
+        },
+        {
+          "icon": "brush",
+          "title": "Preventive Care",
+          "text": "Checkups · Cleanings · X-rays",
+          "href": "/services/preventive-dentistry"
+        },
+        {
+          "icon": "implant",
+          "title": "Full-Arch Implants",
+          "text": "Full-mouth restoration · An alternative to removable dentures",
+          "href": "/services/dental-implants"
+        },
+        {
+          "icon": "gum",
+          "title": "Extractions & Wisdom Teeth",
+          "text": "Wisdom teeth removal · Gentle extractions · Tooth replacement",
+          "href": "/services/extractions"
+        },
+        {
+          "icon": "shield",
+          "title": "No-Fault Dental Injuries",
+          "text": "Tooth injuries · Broken tooth repair · Claims help",
+          "href": "/services/no-fault-dental-injury"
+        }
+      ]
+    },
+    {
+      "type": "clinics",
+      "bg": "field",
+      "title": "Two Clinics, Close to Home",
+      "text": "Downtown Flushing and Bell Blvd in Bayside. The same Lead Dentist, the same standards."
+    },
+    {
+      "type": "reviews"
+    },
+    {
+      "type": "articles",
+      "bg": "field",
+      "title": "Dental Tips",
+      "button": {
+        "text": "More Articles",
+        "url": "/blog"
+      },
+      "limit": 3
+    },
+    {
+      "type": "faq",
+      "title": "Frequently Asked Questions",
+      "text": "Common questions about dental implants, laser gum therapy and visiting us. See each service page for more.",
+      "button": {
+        "text": "Book a Consultation",
+        "url": "/book"
+      },
+      "items": [
+        {
+          "q": "What is Dr. Song’s background?",
+          "a": "Dr. Song graduated from Columbia University College of Dental Medicine in 1996 on a full four-year scholarship and completed periodontal specialty training at Harvard School of Dental Medicine in 1999. He is now in his 28th year of practice."
+        },
+        {
+          "q": "How are the two clinics different?",
+          "a": "DC Dental Flushing is on Roosevelt Ave near the 7 train, with care in Mandarin. Harvardian Dental Care Bayside is on Bell Blvd, has parking, and offers care in Chinese, English and Korean. Both are led by Dr. Song."
+        },
+        {
+          "q": "Why are your prices more affordable?",
+          "a": "We offer specialist-level care at fair prices. After your consultation, you’ll receive a written plan with itemized costs. We accept most dental insurance and No-Fault."
+        },
+        {
+          "q": "Do I need an appointment?",
+          "a": "We recommend booking by phone or online so we can arrange the right dentist and time. For a toothache or other urgent problem, please call us directly."
+        }
+      ]
+    }
+  ]
+}

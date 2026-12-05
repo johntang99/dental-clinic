@@ -1,0 +1,109 @@
+{
+  "slug": "cosmetic-dentistry",
+  "order": 6,
+  "icon": "spark",
+  "featured": false,
+  "title": "Cosmetic Dentistry",
+  "hubTitle": "Cosmetic Dentistry",
+  "list": [
+    "Teeth whitening",
+    "Porcelain veneers",
+    "Smile design"
+  ],
+  "seo": {
+    "title": "Cosmetic Dentistry in Flushing & Bayside | Veneers",
+    "description": "Teeth whitening, porcelain veneers and smile design to improve the color, shape and proportion of your teeth for a natural, confident smile."
+  },
+  "head": {
+    "title": "Cosmetic Dentistry",
+    "lead": "Teeth whitening, porcelain veneers and smile design improve the color, shape and proportion of your teeth for a natural, confident smile.",
+    "image": "https://images.unsplash.com/photo-1489278353717-f64c6ee8a4d2?w=1400&q=80&fm=jpg&fit=crop",
+    "alt": "A confident smile",
+    "icon": "spark",
+    "buttons": [
+      {
+        "text": "Book a Consultation",
+        "url": "/book",
+        "track": "cta_book_cosmetic"
+      },
+      {
+        "text": "Flushing 718-460-6868",
+        "url": "tel:7184606868",
+        "ghost": true,
+        "track": "call_flushing"
+      },
+      {
+        "text": "Bayside 718-281-2222",
+        "url": "tel:7182812222",
+        "ghost": true,
+        "track": "call_bayside"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "cards",
+      "title": "Our Services",
+      "cols": 3,
+      "check": true,
+      "items": [
+        {
+          "title": "Teeth whitening",
+          "text": "Reduces staining and yellowing."
+        },
+        {
+          "title": "Porcelain veneers",
+          "text": "Thin porcelain shells improve color and shape, and close small gaps or minor crowding."
+        },
+        {
+          "title": "Smile design",
+          "text": "We plan your whole smile around your face shape, lips and gum line."
+        }
+      ]
+    },
+    {
+      "type": "when-steps",
+      "bg": "field",
+      "whenTitle": "When to See Us",
+      "when": [
+        "Yellowed or stained teeth",
+        "Front teeth you’re unhappy with",
+        "Small gaps or slightly uneven teeth",
+        "Wanting a better smile before a big occasion"
+      ],
+      "stepsTitle": "Your Visit",
+      "steps": [
+        "Consultation about your goals",
+        "Gum and tooth health check",
+        "Design & trial fitting",
+        "Treatment & care instructions"
+      ]
+    },
+    {
+      "type": "faq",
+      "title": "FAQ",
+      "text": "The following is general information. Your dentist will assess your situation at your visit.",
+      "items": [
+        {
+          "q": "Does whitening damage teeth?",
+          "a": "When done under a dentist’s guidance, it is generally safe. Some people may have temporary sensitivity."
+        },
+        {
+          "q": "Do veneers require grinding down my teeth?",
+          "a": "Usually only a small amount of reshaping is needed, depending on the design."
+        }
+      ]
+    },
+    {
+      "type": "related-services",
+      "bg": "field",
+      "title": "Other Services",
+      "button": {
+        "text": "All Services",
+        "url": "/services"
+      },
+      "limit": 4
+    }
+  ],
+  "cta": true
+}

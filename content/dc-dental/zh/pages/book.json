@@ -1,0 +1,91 @@
+{
+  "seo": {
+    "title": "预约就诊 | 法拉盛 贝赛",
+    "description": "在线预约法拉盛实惠牙科或贝赛哈佛牙科，诊所将在一个工作日内致电确认。"
+  },
+  "head": {
+    "title": "预约就诊",
+    "crumbLabel": "预约",
+    "lead": "填写下方表格，诊所将在一个工作日内致电确认。急症请直接来电。",
+    "image": "https://images.unsplash.com/photo-1777331903190-341a3dd0441b?w=1400&q=80&fm=jpg&fit=crop",
+    "alt": "医生与患者交谈",
+    "icon": "cal",
+    "buttons": [
+      {
+        "text": "法拉盛 718-460-6868",
+        "url": "tel:7184606868",
+        "ghost": true,
+        "track": "call_flushing"
+      },
+      {
+        "text": "贝赛 718-281-2222",
+        "url": "tel:7182812222",
+        "ghost": true,
+        "track": "call_bayside"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "booking"
+    }
+  ],
+  "form": {
+    "clinicLabel": "选择诊所",
+    "serviceLabel": "就诊项目",
+    "services": [
+      "种植牙",
+      "LANAP 激光牙周治疗",
+      "洗牙检查",
+      "补牙 / 根管",
+      "牙冠 / 牙桥",
+      "隐形矫正",
+      "牙齿美白 / 贴片",
+      "急诊 / 牙痛",
+      "其他"
+    ],
+    "languageLabel": "希望语言",
+    "languages": [
+      "中文（国语）",
+      "English",
+      "한국어"
+    ],
+    "dateLabel": "希望日期",
+    "timeLabel": "时段",
+    "times": [
+      "上午 9:00 – 12:00",
+      "下午 12:00 – 15:00",
+      "下午 15:00 – 18:00"
+    ],
+    "nameLabel": "姓名",
+    "namePlaceholder": "例：王小明",
+    "phoneLabel": "电话",
+    "phonePlaceholder": "例：718-555-0123",
+    "emailLabel": "电子邮箱",
+    "emailPlaceholder": "例：name@example.com",
+    "insuranceLabel": "保险",
+    "insurance": [
+      "有牙科保险",
+      "No-Fault（车祸 / 工伤）",
+      "自费",
+      "不确定"
+    ],
+    "newLabel": "是否首次就诊",
+    "newOptions": [
+      "首次",
+      "复诊"
+    ],
+    "noteLabel": "症状或需求（选填）",
+    "notePlaceholder": "例：左下缺牙两年，想了解植牙",
+    "submit": "提交预约",
+    "submitting": "提交中…",
+    "consent": "提交即表示同意诊所来电联系，并发送预约确认邮件。",
+    "successTitle": "预约已提交",
+    "successText": "谢谢 {name}！我们已收到您在{clinic}的预约申请（{date} {time}），确认邮件已发送至 {email}。诊所将在一个工作日内致电 {phone} 确认。",
+    "errorText": "提交失败，请稍后再试，或直接致电诊所。",
+    "requiredText": "请填写姓名、电话、电子邮箱与希望日期。",
+    "emailSubject": "预约申请已收到 · {clinic}",
+    "emailIntro": "您好 {name}，\n\n感谢您预约{clinic}。我们已收到以下预约申请，诊所将在一个工作日内致电确认具体时间。急症请直接来电 {phone}。",
+    "emailSignoff": "实惠牙科 · 哈佛牙科"
+  }
+}

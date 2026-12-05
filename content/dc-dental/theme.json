@@ -1,0 +1,40 @@
+{
+  "skin": "signature",
+  "colors": {
+    "primary": { "50": "#F6ECEA", "100": "#EBD3D0", "DEFAULT": "#A51C30", "dark": "#7A1424", "light": "#C9475A" },
+    "secondary": { "50": "#F7EFD6", "DEFAULT": "#C9A227", "dark": "#9A7812", "light": "#E3C770" },
+    "backdrop": { "primary": "#FAF7F2", "secondary": "#F6ECEA" }
+  },
+  "typography": {
+    "display": "3rem",
+    "heading": "2.25rem",
+    "subheading": "1.25rem",
+    "body": "1rem",
+    "small": "0.875rem",
+    "fonts": {
+      "display": "\"Noto Serif SC\", \"Songti SC\", serif",
+      "heading": "\"Noto Serif SC\", \"Songti SC\", serif",
+      "body": "\"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+      "small": "\"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif"
+    },
+    "fontStylesheets": [
+      "https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+    ],
+    "localeFonts": {
+      "ko": {
+        "display": "\"Noto Serif KR\", \"Noto Serif SC\", serif",
+        "body": "\"Noto Sans KR\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", system-ui, sans-serif",
+        "stylesheet": "https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&family=Noto+Sans+KR:wght@400;500;700&display=swap"
+      }
+    }
+  },
+  "signature": {
+    "ink": "#1E1E1E",
+    "mute": "#5c5552",
+    "line": "#e9ddd6",
+    "card": "#ffffff",
+    "copper": "#9a7812",
+    "accentText": "#E3C770",
+    "darkGradient": ["#8C1A2B", "#7A1424", "#6A1020"]
+  }
+}

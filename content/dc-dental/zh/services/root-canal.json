@@ -1,0 +1,110 @@
+{
+  "slug": "root-canal",
+  "order": 4,
+  "icon": "root",
+  "featured": false,
+  "title": "根管治疗",
+  "hubTitle": "根管治疗",
+  "list": [
+    "根管治疗",
+    "根管再治疗",
+    "急症止痛"
+  ],
+  "seo": {
+    "title": "根管治疗 | 法拉盛 贝赛 实惠牙科 哈佛牙科",
+    "description": "当蛀牙或裂纹深达牙神经，引起剧烈牙痛或感染时，根管治疗可清除发炎的牙髓、消毒并封闭根管，尽量保留自己的牙齿。"
+  },
+  "head": {
+    "title": "根管治疗",
+    "lead": "当蛀牙或裂纹深达牙神经，引起剧烈牙痛或感染时，根管治疗可清除发炎的牙髓、消毒并封闭根管，尽量保留自己的牙齿。",
+    "image": "https://images.unsplash.com/photo-1777793389944-f7165259a05c?w=1400&q=80&fm=jpg&fit=crop",
+    "alt": "医生用牙齿模型讲解",
+    "icon": "root",
+    "buttons": [
+      {
+        "text": "预约面诊",
+        "url": "/book",
+        "track": "cta_book_endo"
+      },
+      {
+        "text": "法拉盛 718-460-6868",
+        "url": "tel:7184606868",
+        "ghost": true,
+        "track": "call_flushing"
+      },
+      {
+        "text": "贝赛 718-281-2222",
+        "url": "tel:7182812222",
+        "ghost": true,
+        "track": "call_bayside"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "cards",
+      "title": "服务项目",
+      "cols": 3,
+      "check": true,
+      "items": [
+        {
+          "title": "根管治疗",
+          "text": "清除感染牙髓，清洁、消毒并充填根管。"
+        },
+        {
+          "title": "根管再治疗",
+          "text": "既往根管治疗后再次感染时重新处理。"
+        },
+        {
+          "title": "急症止痛",
+          "text": "剧烈牙痛时优先止痛与控制感染。"
+        }
+      ]
+    },
+    {
+      "type": "when-steps",
+      "bg": "field",
+      "whenTitle": "什么情况需要就诊",
+      "when": [
+        "持续或夜间牙痛",
+        "冷热刺激后疼痛久久不退",
+        "牙龈肿胀或长脓包",
+        "牙齿变暗"
+      ],
+      "stepsTitle": "就诊流程",
+      "steps": [
+        "X 光评估",
+        "局部麻醉",
+        "清理与消毒根管",
+        "充填封闭",
+        "安装牙冠保护"
+      ]
+    },
+    {
+      "type": "faq",
+      "title": "常见问题",
+      "text": "以下为一般性说明，个人情况以医生面诊为准。",
+      "items": [
+        {
+          "q": "根管治疗很痛吗？",
+          "a": "治疗在麻醉下进行，主要目的是解除原本的疼痛。"
+        },
+        {
+          "q": "做完根管为什么要戴牙冠？",
+          "a": "根管治疗后的牙齿较脆，牙冠可降低裂牙风险。"
+        }
+      ]
+    },
+    {
+      "type": "related-services",
+      "bg": "field",
+      "title": "其他服务",
+      "button": {
+        "text": "全部服务",
+        "url": "/services"
+      },
+      "limit": 4
+    }
+  ],
+  "cta": true
+}

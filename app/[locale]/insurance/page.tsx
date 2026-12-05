@@ -8,6 +8,9 @@ import { Badge, Card, CardHeader, CardTitle, CardDescription, CardContent, Icon,
 import CTASection from '@/components/sections/CTASection';
 import HeroSection from '@/components/sections/HeroSection';
 import { HeroVariant } from '@/lib/section-variants';
+import { isSignature } from '@/lib/signature/skin';
+import { signatureMetadata, loadSignaturePage, loadSignatureContext } from '@/lib/signature/data';
+import { SignatureStandard } from '@/components/signature/Pages';
 
 interface InsurancePageData {
   hero: {
@@ -63,6 +66,7 @@ interface InsurancePageProps {
 export async function generateMetadata({ params }: InsurancePageProps): Promise<Metadata> {
   const { locale } = params;
   const siteId = await getRequestSiteId();
+  if (await isSignature(siteId)) return signatureMetadata({ siteId, locale: (params.locale as Locale), slug: 'insurance', path: '/insurance', seo: (await loadSignaturePage(siteId, (params.locale as Locale), 'insurance'))?.seo });
   const content = await loadPageContent<InsurancePageData>('insurance', locale, siteId);
 
   return buildPageMetadata({
@@ -77,6 +81,7 @@ export async function generateMetadata({ params }: InsurancePageProps): Promise<
 export default async function InsurancePage({ params }: InsurancePageProps) {
   const { locale } = params;
   const siteId = await getRequestSiteId();
+  if (await isSignature(siteId)) return <SignatureStandard siteId={siteId} locale={(params.locale as Locale)} page="insurance" />;
   const content = await loadPageContent<InsurancePageData>('insurance', locale, siteId);
 
   // Load insurance list from the insurance directory

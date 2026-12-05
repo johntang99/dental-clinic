@@ -1,0 +1,20 @@
+{
+  "seo": {
+    "title": "牙科服务 | 种植牙 牙周 补牙 根管 矫正 美容",
+    "description": "从洗牙检查到全口重建，一家人的牙齿都可以交给我们。种植牙与激光牙周治疗为本院重点项目。"
+  },
+  "head": {
+    "title": "牙科服务",
+    "lead": "从洗牙检查到全口重建，一家人的牙齿都可以交给我们。种植牙与激光牙周治疗为本院重点项目。",
+    "image": "https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1400&q=80&fm=jpg&fit=crop",
+    "alt": "现代化牙科诊室",
+    "icon": "tooth"
+  },
+  "blocks": [
+    {
+      "type": "services-hub",
+      "tagSuffix": "项目"
+    }
+  ],
+  "cta": true
+}

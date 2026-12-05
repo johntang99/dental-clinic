@@ -1,0 +1,91 @@
+{
+  "seo": {
+    "title": "Book an Appointment | Dentist in Flushing & Bayside",
+    "description": "Book online at DC Dental Flushing or Harvardian Dental Care Bayside. We’ll call you within one business day to confirm."
+  },
+  "head": {
+    "title": "Book an Appointment",
+    "crumbLabel": "Book",
+    "lead": "Fill out the form below and we’ll call you within one business day to confirm. For urgent problems, please call us directly.",
+    "image": "https://images.unsplash.com/photo-1777331903190-341a3dd0441b?w=1400&q=80&fm=jpg&fit=crop",
+    "alt": "Dentist talking with a patient",
+    "icon": "cal",
+    "buttons": [
+      {
+        "text": "Flushing 718-460-6868",
+        "url": "tel:7184606868",
+        "ghost": true,
+        "track": "call_flushing"
+      },
+      {
+        "text": "Bayside 718-281-2222",
+        "url": "tel:7182812222",
+        "ghost": true,
+        "track": "call_bayside"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "booking"
+    }
+  ],
+  "form": {
+    "clinicLabel": "Choose a clinic",
+    "serviceLabel": "Reason for visit",
+    "services": [
+      "Dental implants",
+      "LANAP laser gum therapy",
+      "Cleaning & exam",
+      "Filling / root canal",
+      "Crown / bridge",
+      "Clear aligners",
+      "Whitening / veneers",
+      "Emergency / toothache",
+      "Other"
+    ],
+    "languageLabel": "Preferred language",
+    "languages": [
+      "Chinese (Mandarin)",
+      "English",
+      "한국어"
+    ],
+    "dateLabel": "Preferred date",
+    "timeLabel": "Time",
+    "times": [
+      "Morning 9:00 AM – 12:00 PM",
+      "Afternoon 12:00 – 3:00 PM",
+      "Afternoon 3:00 – 6:00 PM"
+    ],
+    "nameLabel": "Name",
+    "namePlaceholder": "e.g., Jane Smith",
+    "phoneLabel": "Phone",
+    "phonePlaceholder": "e.g., 718-555-0123",
+    "emailLabel": "Email",
+    "emailPlaceholder": "e.g., name@example.com",
+    "insuranceLabel": "Insurance",
+    "insurance": [
+      "I have dental insurance",
+      "No-Fault (car accident / work injury)",
+      "Self-pay",
+      "Not sure"
+    ],
+    "newLabel": "First visit?",
+    "newOptions": [
+      "New patient",
+      "Returning patient"
+    ],
+    "noteLabel": "Symptoms or needs (optional)",
+    "notePlaceholder": "e.g., Missing a lower-left tooth for two years and interested in an implant",
+    "submit": "Request Appointment",
+    "submitting": "Submitting…",
+    "consent": "By submitting, you agree that the clinic may call you and send a confirmation email.",
+    "successTitle": "Request received",
+    "successText": "Thank you, {name}! We’ve received your appointment request at {clinic} ({date} {time}), and a confirmation email has been sent to {email}. We’ll call you at {phone} within one business day to confirm.",
+    "errorText": "Something went wrong. Please try again later or call the clinic directly.",
+    "requiredText": "Please enter your name, phone, email and preferred date.",
+    "emailSubject": "Appointment request received · {clinic}",
+    "emailIntro": "Hello {name},\n\nThank you for choosing {clinic}. We’ve received the appointment request below and will call you within one business day to confirm the time. For urgent problems, please call us directly at {phone}.",
+    "emailSignoff": "DC Dental · Harvardian Dental Care"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "seo": {
+    "title": "About Us | Affordable Dental Care in Flushing & Bayside",
+    "description": "DC Dental and Harvardian Dental Care are led by Dr. Song and three dentists, a comprehensive practice known for dental implants and gum disease care."
+  },
+  "head": {
+    "title": "Expert care, fairly priced",
+    "crumbLabel": "About Us",
+    "lead": "DC Dental and Harvardian Dental Care are led by Dr. Song together with three dentists. We are a comprehensive practice known for dental implants and gum disease treatment, and we believe specialist-level care shouldn’t be available to only a few.",
+    "image": "https://images.unsplash.com/photo-1762625570087-6d98fca29531?w=1400&q=80&fm=jpg&fit=crop",
+    "alt": "Clinic waiting area",
+    "icon": "tooth"
+  },
+  "blocks": [
+    {
+      "type": "cards",
+      "cols": 3,
+      "items": [
+        {
+          "icon": "scan",
+          "title": "Precision over speed",
+          "text": "Dr. Song often reminds younger dentists to respect the fundamentals. The angle and depth of every implant are key to long-term stability."
+        },
+        {
+          "icon": "shield",
+          "title": "Treated by Dr. Song himself",
+          "text": "From evaluation and planning to surgery, Dr. Song stays personally involved and takes responsibility for the result."
+        },
+        {
+          "icon": "card",
+          "title": "Affordable, transparent pricing",
+          "text": "We accept most dental insurance and No-Fault coverage for car accident and work injuries, and explain costs clearly up front."
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "bg": "field",
+      "media": "right",
+      "image": "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=1400&q=80&fm=jpg&fit=crop",
+      "alt": "Dentist reviewing an X-ray",
+      "icon": "scan",
+      "title": "Advanced technology, strict infection control",
+      "info": [
+        {
+          "icon": "laser",
+          "text": "PerioLase laser gum therapy system (LANAP)"
+        },
+        {
+          "icon": "scan",
+          "text": "3D imaging and guided implant surgery"
+        },
+        {
+          "icon": "shield",
+          "text": "Aerosol suction, UV air filtration, one patient per room, and full disinfection after every patient"
+        }
+      ],
+      "note": "Equipment models and clinic photos to be provided by clinic",
+      "minHeight": 380
+    },
+    {
+      "type": "media",
+      "title": "In the News",
+      "article": {
+        "tag": "The Epoch Times · November 2025",
+        "title": "A New York implant case: still solid as new after 25 years",
+        "text": "The story of a 25-year implant follow-up Dr. Song found in his old records, and his views on precision and the trust between dentist and patient.",
+        "url": "https://www.epochtimes.com/b5/25/11/22/n14641194.htm",
+        "linkText": "Read the article →"
+      },
+      "video": {
+        "title": "NTD TV feature · Hosted by Li Muyang",
+        "subtitle": "Video placeholder; link to be provided by clinic",
+        "poster": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/dr-song-hero.jpg",
+        "url": ""
+      }
+    },
+    {
+      "type": "clinics",
+      "bg": "field",
+      "title": "Our Clinics"
+    }
+  ]
+}

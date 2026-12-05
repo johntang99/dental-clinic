@@ -1,0 +1,20 @@
+{
+  "seo": {
+    "title": "Dental Services in Flushing & Bayside | Implants, Gum Care",
+    "description": "From cleanings to full-mouth restoration, care for the whole family in Flushing and Bayside. Dental implants and laser gum therapy are our focus."
+  },
+  "head": {
+    "title": "Dental Services",
+    "lead": "From cleanings and exams to full-mouth restoration, we care for the whole family. Dental implants and laser gum therapy are our specialties.",
+    "image": "https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1400&q=80&fm=jpg&fit=crop",
+    "alt": "Modern dental treatment room",
+    "icon": "tooth"
+  },
+  "blocks": [
+    {
+      "type": "services-hub",
+      "tagSuffix": "Services"
+    }
+  ],
+  "cta": true
+}

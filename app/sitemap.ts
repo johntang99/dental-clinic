@@ -125,6 +125,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         lastModified: localSeoEntry.lastModified,
       });
     }
+
+    // Clinic pages (signature skin): one per site.json location.
+    const siteJson = await fs
+      .readFile(path.join(CONTENT_DIR, site.id, locale, 'site.json'), 'utf-8')
+      .then((raw) => JSON.parse(raw) as { locations?: Array<{ id?: string }> })
+      .catch(() => null);
+    const themeJson = await fs
+      .readFile(path.join(CONTENT_DIR, site.id, 'theme.json'), 'utf-8')
+      .then((raw) => JSON.parse(raw) as { skin?: string })
+      .catch(() => null);
+    if (themeJson?.skin === 'signature') {
+      for (const loc of siteJson?.locations || []) {
+        if (!loc.id) continue;
+        entries.push({ url: new URL(`/${locale}/clinics/${loc.id}`, baseUrl).toString(), lastModified: homeLastModified });
+      }
+    }
   }
 
   return entries;

@@ -1,0 +1,102 @@
+{
+  "seo": {
+    "title": "의료진 | 송준 원장 Dr. Jun S. Song",
+    "description": "송준 원장과 세 명의 치의학 박사가 플러싱과 베이사이드 두 병원에서 진료하며, 중국어 · 영어 · 한국어 상담이 가능합니다."
+  },
+  "head": {
+    "title": "의료진",
+    "lead": "송준 원장과 세 명의 치의학 박사가 플러싱과 베이사이드 두 병원에서 진료하며, 중국어(만다린) · 영어 · 한국어로 상담하실 수 있습니다.",
+    "image": "https://images.unsplash.com/photo-1663755489920-5e09f66d011a?w=1400&q=80&fm=jpg&fit=crop",
+    "alt": "환자를 진찰하는 치과의사",
+    "icon": "tooth"
+  },
+  "blocks": [
+    {
+      "type": "doctor",
+      "photo": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/dr-song-portrait.jpg",
+      "photoAlt": "Dr. Jun S. Song 송준 원장",
+      "tag": "원장 · 임플란트 · 치주질환 치료",
+      "name": "Dr. Jun S. Song 송준 원장",
+      "paragraphs": [
+        {
+          "text": "송준 원장은 1996년 컬럼비아대학교 치과대학을 4년 전액 장학생으로 졸업하고, 1999년 하버드대학교 치과대학에서 3년간 풀타임 치주과 전문 레지던트 수련을 마쳐 치주과 수료증과 구강생물학 석사 학위를 받았습니다. 올해로 임상 28년 차이며 임플란트, 치주질환, LANAP 레이저 치료를 전문으로 합니다."
+        },
+        {
+          "text": "병원 자료에 따르면 송준 원장은 지금까지 1만 개 이상의 임플란트를 식립했으며, 유럽 임플란트 회사의 임상 강사로 활동한 바 있습니다.",
+          "muted": true,
+          "note": "병원 확인 예정"
+        }
+      ],
+      "cert": {
+        "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/harvard-certificate.jpg",
+        "alt": "하버드대학교 치과대학 치주과 수료증, Jun Suk Song, 1996–1999",
+        "tag": "학력 인증",
+        "title": "하버드대학교 치과대학 치주과 수료증",
+        "text": "Harvard University School of Dental Medicine, Research Fellow in Periodontology. 3년 치주과 과정 수료(1996년 7월 1일 ~ 1999년 6월 30일), 수료자 Jun Suk Song."
+      },
+      "card": {
+        "title": "의사 이력 카드 (검색엔진 및 AI 인용용 구조화 정보)",
+        "rows": [
+          {
+            "k": "성명",
+            "v": "Jun S. Song, DDS (송준 원장)",
+            "note": "학위 약칭 확인 예정"
+          },
+          {
+            "k": "직위",
+            "v": "원장, DC Dental 및 Harvardian Dental Care"
+          },
+          {
+            "k": "치의학 학위",
+            "v": "Columbia University College of Dental Medicine, 1996"
+          },
+          {
+            "k": "전문 수련",
+            "v": "Harvard School of Dental Medicine, 치주과, 1999"
+          },
+          {
+            "k": "석사",
+            "v": "구강생물학 (Oral Biology)"
+          },
+          {
+            "k": "학회 회원",
+            "v": "ADA, NYSDA, ICOI, AAP"
+          },
+          {
+            "k": "전문 분야",
+            "v": "임플란트, 전악 임플란트, LANAP 레이저 잇몸 치료, 치주질환"
+          },
+          {
+            "k": "언어",
+            "v": "영어, 한국어",
+            "note": "확인 예정"
+          }
+        ]
+      }
+    },
+    {
+      "type": "team",
+      "bg": "field",
+      "title": "치과 의료진",
+      "text": "각 의사의 약력과 사진은 병원 제공 예정입니다.",
+      "items": [
+        {
+          "name": "Rachel Yang, DDS",
+          "image": "https://images.unsplash.com/photo-1659353888906-adb3e0041693?w=1400&q=80&fm=jpg&fit=crop",
+          "text": "학력, 전문 분야, 언어, 진료 병원 · 추후 제공"
+        },
+        {
+          "name": "Myung S. Moon, DMD",
+          "image": "https://images.unsplash.com/photo-1685022036567-0b91b29276e1?w=1400&q=80&fm=jpg&fit=crop",
+          "text": "학력, 전문 분야, 언어, 진료 병원 · 추후 제공"
+        },
+        {
+          "name": "세 번째 치의학 박사",
+          "image": "https://images.unsplash.com/photo-1634637167547-4c5c99d023ed?w=1400&q=80&fm=jpg&fit=crop",
+          "text": "성함 및 약력 · 병원 제공 예정"
+        }
+      ]
+    }
+  ],
+  "cta": true
+}

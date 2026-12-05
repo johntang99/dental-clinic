@@ -9,6 +9,9 @@ import { getRequestSiteId, loadAllItems, loadItemBySlug, loadPageContent, loadSi
 import { buildPageMetadata, getBaseUrlFromRequest } from '@/lib/seo';
 import { getSiteDisplayName } from '@/lib/siteInfo';
 import { Button, Badge, Icon, Card, CardHeader, CardTitle, CardDescription } from '@/components/ui';
+import { isSignature } from '@/lib/signature/skin';
+import { signatureMetadata, loadSignaturePage, loadSignatureContext } from '@/lib/signature/data';
+import { SignatureArticle } from '@/components/signature/Pages';
 
 interface BlogContentBlock {
   type: 'paragraph' | 'heading' | 'list' | 'quote' | 'image' | 'video';
@@ -73,6 +76,7 @@ function humanizeId(value: string): string {
 export async function generateMetadata({ params }: BlogDetailPageProps): Promise<Metadata> {
   const { locale, slug } = params;
   const siteId = await getRequestSiteId();
+  if (await isSignature(siteId)) return signatureMetadata({ siteId, locale: (params.locale as Locale), slug: `blog/${params.slug}`, path: `/blog/${params.slug}`, seo: await (async () => { const p = (await loadSignatureContext(siteId, params.locale as Locale)).posts.find((x) => x.slug === params.slug); return p ? { title: p.title, description: p.excerpt } : null; })() });
   const post = await loadBlogPost(siteId, slug, locale);
 
   if (!post) {
@@ -99,6 +103,7 @@ export async function generateMetadata({ params }: BlogDetailPageProps): Promise
 export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
   const { locale, slug } = params;
   const siteId = await getRequestSiteId();
+  if (await isSignature(siteId)) return <SignatureArticle siteId={siteId} locale={(params.locale as Locale)} slug={params.slug} />;
   
   // Load post content
   const post = await loadBlogPost(siteId, slug, locale);

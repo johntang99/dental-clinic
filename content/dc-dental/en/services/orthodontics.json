@@ -1,0 +1,105 @@
+{
+  "slug": "orthodontics",
+  "order": 5,
+  "icon": "align",
+  "featured": false,
+  "title": "Orthodontics",
+  "hubTitle": "Orthodontics",
+  "list": [
+    "Clear aligners (Clear Correct)",
+    "Traditional braces"
+  ],
+  "seo": {
+    "title": "Orthodontics in Flushing & Bayside | Clear Aligners, Braces",
+    "description": "Clear aligners (Clear Correct) and traditional braces for crowding, gaps, overbite and bite problems, for a straighter smile that’s easier to clean."
+  },
+  "head": {
+    "title": "Orthodontics",
+    "lead": "Clear aligners (Clear Correct) and traditional braces correct crowding, gaps, protruding teeth and bite problems, for a straighter smile that’s easier to keep clean.",
+    "image": "https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=1400&q=80&fm=jpg&fit=crop",
+    "alt": "Clear aligner trays",
+    "icon": "align",
+    "buttons": [
+      {
+        "text": "Book a Consultation",
+        "url": "/book",
+        "track": "cta_book_ortho"
+      },
+      {
+        "text": "Flushing 718-460-6868",
+        "url": "tel:7184606868",
+        "ghost": true,
+        "track": "call_flushing"
+      },
+      {
+        "text": "Bayside 718-281-2222",
+        "url": "tel:7182812222",
+        "ghost": true,
+        "track": "call_bayside"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "cards",
+      "title": "Our Services",
+      "cols": 2,
+      "check": true,
+      "items": [
+        {
+          "title": "Clear aligners (Clear Correct)",
+          "text": "Clear, removable trays that look discreet and make eating and cleaning easy."
+        },
+        {
+          "title": "Traditional braces",
+          "text": "Suitable for a wide range of cases, including more complex alignment problems."
+        }
+      ]
+    },
+    {
+      "type": "when-steps",
+      "bg": "field",
+      "whenTitle": "When to See Us",
+      "when": [
+        "Crowded or crooked teeth",
+        "Noticeable gaps",
+        "Protruding teeth, deep bite or underbite",
+        "Teeth shifting due to gum disease (gum disease must be controlled first)"
+      ],
+      "stepsTitle": "Your Visit",
+      "steps": [
+        "Consultation & X-rays",
+        "Digital scan or impressions",
+        "Treatment plan",
+        "Regular adjustment visits",
+        "Retainers to maintain results"
+      ]
+    },
+    {
+      "type": "faq",
+      "title": "FAQ",
+      "text": "The following is general information. Your dentist will assess your situation at your visit.",
+      "items": [
+        {
+          "q": "Can adults get orthodontic treatment?",
+          "a": "Yes, as long as your gums are healthy enough. If you have gum disease, it should be treated first."
+        },
+        {
+          "q": "How long do I need to wear clear aligners?",
+          "a": "It depends on your situation. We’ll give you an estimated timeline after your consultation."
+        }
+      ]
+    },
+    {
+      "type": "related-services",
+      "bg": "field",
+      "title": "Other Services",
+      "button": {
+        "text": "All Services",
+        "url": "/services"
+      },
+      "limit": 4
+    }
+  ],
+  "cta": true
+}

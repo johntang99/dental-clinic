@@ -1,0 +1,32 @@
+{
+  "slug": "dr-jun-song",
+  "nameEN": "Jun S. Song, DDS",
+  "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/dr-song-portrait.jpg",
+  "featured": true,
+  "order": 1,
+  "credentials": [
+    {
+      "credential": "DDS, Columbia University College of Dental Medicine (1996)"
+    },
+    {
+      "credential": "Certificate in Periodontology, Harvard School of Dental Medicine (1999)"
+    },
+    {
+      "credential": "MS, Oral Biology"
+    }
+  ],
+  "certifications": [
+    "ADA",
+    "NYSDA",
+    "ICOI",
+    "AAP"
+  ],
+  "name": "Dr. Jun S. Song",
+  "title": "Lead Dentist · Periodontics-trained",
+  "role": "Dental implants · Periodontics · LANAP laser therapy",
+  "bio": "Graduate of Columbia University College of Dental Medicine (1996) with periodontics training at Harvard School of Dental Medicine (1999). In his 28th year of practice, focused on implants, gum disease and LANAP laser therapy.",
+  "languages": [
+    "English",
+    "Korean"
+  ]
+}

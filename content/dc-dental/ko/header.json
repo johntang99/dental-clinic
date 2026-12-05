@@ -1,0 +1,73 @@
+{
+  "logo": {
+    "title": "DC 덴탈 · 하버디언 치과",
+    "subtitle": "DC DENTAL · HARVARDIAN DENTAL CARE",
+    "image": ""
+  },
+  "nav": [
+    {
+      "key": "home",
+      "label": "홈",
+      "url": "/"
+    },
+    {
+      "key": "implants",
+      "label": "임플란트",
+      "url": "/services/dental-implants",
+      "hot": true
+    },
+    {
+      "key": "lanap",
+      "label": "LANAP 레이저 잇몸치료",
+      "url": "/services/lanap",
+      "hot": true
+    },
+    {
+      "key": "services",
+      "label": "진료 안내",
+      "url": "/services"
+    },
+    {
+      "key": "about",
+      "label": "병원 소개",
+      "url": "/about"
+    },
+    {
+      "key": "team",
+      "label": "의료진",
+      "url": "/team"
+    },
+    {
+      "key": "cases",
+      "label": "치료 사례",
+      "url": "/case-studies"
+    },
+    {
+      "key": "knowledge",
+      "label": "치아 건강 정보",
+      "url": "/blog"
+    },
+    {
+      "key": "insurance",
+      "label": "보험 · 결제",
+      "url": "/insurance"
+    },
+    {
+      "key": "booking",
+      "label": "예약",
+      "url": "/book",
+      "book": true
+    }
+  ],
+  "util": {
+    "phonePrefix": {
+      "flushing": "플러싱 DC 덴탈",
+      "bayside": "베이사이드 하버디언 치과"
+    }
+  },
+  "mobileBar": {
+    "flushing": "플러싱",
+    "bayside": "베이사이드",
+    "book": "예약"
+  }
+}

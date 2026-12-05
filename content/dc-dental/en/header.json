@@ -1,0 +1,73 @@
+{
+  "logo": {
+    "title": "DC Dental · Harvardian",
+    "subtitle": "DC DENTAL · HARVARDIAN DENTAL CARE",
+    "image": ""
+  },
+  "nav": [
+    {
+      "key": "home",
+      "label": "Home",
+      "url": "/"
+    },
+    {
+      "key": "implants",
+      "label": "Implants",
+      "url": "/services/dental-implants",
+      "hot": true
+    },
+    {
+      "key": "lanap",
+      "label": "LANAP Laser Gum",
+      "url": "/services/lanap",
+      "hot": true
+    },
+    {
+      "key": "services",
+      "label": "Services",
+      "url": "/services"
+    },
+    {
+      "key": "about",
+      "label": "About",
+      "url": "/about"
+    },
+    {
+      "key": "team",
+      "label": "Our Team",
+      "url": "/team"
+    },
+    {
+      "key": "cases",
+      "label": "Cases",
+      "url": "/case-studies"
+    },
+    {
+      "key": "knowledge",
+      "label": "Dental Tips",
+      "url": "/blog"
+    },
+    {
+      "key": "insurance",
+      "label": "Insurance & Payment",
+      "url": "/insurance"
+    },
+    {
+      "key": "booking",
+      "label": "Book",
+      "url": "/book",
+      "book": true
+    }
+  ],
+  "util": {
+    "phonePrefix": {
+      "flushing": "DC Dental Flushing",
+      "bayside": "Harvardian Dental Care Bayside"
+    }
+  },
+  "mobileBar": {
+    "flushing": "Flushing",
+    "bayside": "Bayside",
+    "book": "Book"
+  }
+}

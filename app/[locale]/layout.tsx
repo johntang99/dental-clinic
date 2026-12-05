@@ -28,6 +28,8 @@ type DoctorContent = {
   certifications?: string[];
 };
 import Header, { type HeaderConfig } from '@/components/layout/Header';
+import SignatureShell from '@/components/signature/Shell';
+import { loadSignatureContext } from '@/lib/signature/data';
 import Footer from '@/components/layout/Footer';
 import { getBaseUrlFromHost, resolveSeoLocalesForPage } from '@/lib/seo';
 import { getSiteDisplayName } from '@/lib/siteInfo';
@@ -239,6 +241,36 @@ export default async function LocaleLayout({
     }
   ` : '';
   
+  const localBusinessSchema = siteInfo
+    ? pruneSchema(
+        buildLocalBusinessSchema({
+          info: siteInfo as SiteInfoForSchema,
+          name: getSiteDisplayName(siteInfo, site.name),
+          url: new URL(`/${locale}`, baseUrl).toString(),
+          logo: headerConfig?.menu?.logo?.image?.src,
+        })
+      )
+    : null;
+
+  // Signature skin: its own shell (top bar, header, footer, mobile bar) driven
+  // by theme.json, instead of the classic Header/Footer. Classic sites skip this.
+  if ((theme as { skin?: string } | null)?.skin === 'signature') {
+    const ctx = await loadSignatureContext(site.id, locale as Locale);
+    return (
+      <>
+        {localBusinessSchema && (
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
+        )}
+        {physicianSchema && (
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pruneSchema(physicianSchema)) }} />
+        )}
+        <SignatureShell ctx={ctx} theme={theme} supportedLocales={activeLocales}>
+          {children}
+        </SignatureShell>
+      </>
+    );
+  }
+
   return (
     <>
       {/* Inject theme CSS variables */}

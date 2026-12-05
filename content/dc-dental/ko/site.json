@@ -1,0 +1,151 @@
+{
+  "id": "dc-dental",
+  "businessName": "DC 덴탈 · 하버디언 치과",
+  "businessNameEN": "DC Dental · Harvardian Dental Care",
+  "tagline": "임플란트 · LANAP 레이저 잇몸 치료 · 플러싱과 베이사이드",
+  "description": "플러싱 DC 덴탈(DC Dental)과 베이사이드 하버디언 치과(Harvardian Dental Care). 송준 원장(Dr. Jun S. Song)이 직접 진료하며 임플란트와 LANAP 레이저 치주질환 치료를 전문으로 합니다.",
+  "phone": "718-460-6868",
+  "phoneEmergency": "718-460-6868",
+  "email": "info@harvardiandental.com",
+  "emailAppointments": "info@harvardiandental.com",
+  "address": "142-10A Roosevelt Ave, P#8",
+  "addressFull": "142-10A Roosevelt Ave, P#8, Flushing, NY 11354",
+  "city": "Flushing",
+  "state": "NY",
+  "zip": "11354",
+  "lat": 40.7602827,
+  "lng": -73.8262636,
+  "addressMapUrl": "https://www.google.com/maps/search/?api=1&query=142-10A+Roosevelt+Ave+Flushing+NY+11354",
+  "hours": {
+    "monday": "9:00 AM - 6:00 PM",
+    "tuesday": "9:00 AM - 6:00 PM",
+    "wednesday": "9:00 AM - 6:00 PM",
+    "thursday": "9:00 AM - 6:00 PM",
+    "friday": "9:00 AM - 6:00 PM",
+    "saturday": "휴무",
+    "sunday": "휴무"
+  },
+  "languages": [
+    {
+      "code": "zh",
+      "label": "中文",
+      "enabled": true
+    },
+    {
+      "code": "en",
+      "label": "English",
+      "enabled": true
+    },
+    {
+      "code": "ko",
+      "label": "한국어",
+      "enabled": true
+    }
+  ],
+  "display": {
+    "defaultLocale": "zh",
+    "showLanguageSwitcher": true
+  },
+  "booking": {
+    "bookingUrl": "/book",
+    "onlineBookingEnabled": true,
+    "callToBook": true
+  },
+  "insurance": {
+    "acceptsInsurance": true,
+    "inNetworkNote": "대부분의 치과 보험과 No-Fault(교통사고·산재 보험)를 받습니다."
+  },
+  "social": {},
+  "credentials": {
+    "specializations": [
+      "임플란트",
+      "전악 임플란트",
+      "LANAP 레이저 잇몸 치료",
+      "치주질환"
+    ]
+  },
+  "locations": [
+    {
+      "id": "flushing",
+      "isPrimary": true,
+      "name": "플러싱 DC 덴탈",
+      "brand": "DC Dental",
+      "area": "플러싱 Flushing",
+      "short": "플러싱",
+      "address": "142-10A Roosevelt Ave, P#8",
+      "city": "Flushing, NY 11354",
+      "addressFull": "142-10A Roosevelt Ave, P#8, Flushing, NY 11354",
+      "phone": "718-460-6868",
+      "phoneRaw": "7184606868",
+      "languagesLabel": "중국어(만다린)",
+      "hours": {
+        "monday": "9:00 AM - 6:00 PM",
+        "tuesday": "9:00 AM - 6:00 PM",
+        "wednesday": "9:00 AM - 6:00 PM",
+        "thursday": "9:00 AM - 6:00 PM",
+        "friday": "9:00 AM - 6:00 PM",
+        "saturday": "휴무",
+        "sunday": "휴무"
+      },
+      "hoursText": "월–금 9:00–18:00 (병원 확인 예정)",
+      "footerHours": "월–금 9:00–18:00",
+      "transit": {
+        "icon": "train",
+        "text": "플러싱 다운타운, 7호선 지하철역에서 도보 약 5분"
+      },
+      "image": "https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1400&q=80&fm=jpg&fit=crop",
+      "mapQuery": "142-10A+Roosevelt+Ave+Flushing+NY+11354",
+      "lat": 40.7602827,
+      "lng": -73.8262636,
+      "intro": "플러싱 다운타운 Roosevelt Ave에 위치해 7호선 지하철로 쉽게 오실 수 있습니다. 중국어(만다린) 상담을 중심으로 임플란트와 레이저 잇몸 치료를 전문으로 하며, 합리적인 비용으로 플러싱 및 인근 지역 주민 여러분을 진료합니다.",
+      "footerTitle": "플러싱 DC Dental",
+      "footerNote": "",
+      "gbpName": "DC Dental 플러싱 DC 덴탈",
+      "pageNote": "송준 원장이 직접 진료합니다.",
+      "langOptionLabel": "중국어",
+      "email": ""
+    },
+    {
+      "id": "bayside",
+      "isPrimary": false,
+      "name": "베이사이드 하버디언 치과",
+      "brand": "Harvardian Dental Care",
+      "area": "베이사이드 Bayside",
+      "short": "베이사이드",
+      "address": "46-01 Bell Blvd",
+      "city": "Bayside, NY 11361",
+      "addressFull": "46-01 Bell Blvd, Bayside, NY 11361",
+      "phone": "718-281-2222",
+      "phoneRaw": "7182812222",
+      "languagesLabel": "중국어 · 영어 · 한국어",
+      "hours": {},
+      "hoursText": "진료 시간 병원 제공 예정",
+      "footerHours": "",
+      "transit": {
+        "icon": "car",
+        "text": "Bell Blvd 중심가, 병원 전용 주차장 완비"
+      },
+      "image": "https://images.unsplash.com/photo-1704455306251-b4634215d98f?w=1400&q=80&fm=jpg&fit=crop",
+      "mapQuery": "46-01+Bell+Blvd+Bayside+NY+11361",
+      "intro": "베이사이드 Bell Blvd에 위치해 한인 및 중국계 커뮤니티와 가깝습니다. 한국어 · 중국어 · 영어로 상담하실 수 있으며 주차장이 있어 롱아일랜드와 퀸즈 동부에서 차로 오시기 편리합니다.",
+      "footerTitle": "베이사이드 Harvardian Dental Care",
+      "footerNote": "(주차 가능)",
+      "gbpName": "Harvardian Dental Care 하버디언 치과",
+      "pageNote": "송준 원장이 직접 진료하며, 한국어 사용 환자분은 한국어로 편하게 상담받으실 수 있습니다.",
+      "langOptionLabel": "한 · 중 · 영",
+      "email": ""
+    }
+  ],
+  "clinicServices": [
+    "임플란트",
+    "전악 임플란트",
+    "LANAP 레이저 잇몸 치료",
+    "스케일링 · 검진",
+    "충치 치료",
+    "신경치료",
+    "크라운 · 브릿지",
+    "투명교정",
+    "미백 · 라미네이트",
+    "No-Fault 외상 치료"
+  ]
+}

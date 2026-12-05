@@ -7,6 +7,7 @@ import { Locale, SiteInfo } from '@/lib/types';
 import CTASection from '@/components/sections/CTASection';
 import HeroSection from '@/components/sections/HeroSection';
 import { HeroVariant } from '@/lib/section-variants';
+import { isSignature } from '@/lib/signature/skin';
  
  import GalleryGrid, { GalleryCategory, GalleryImage } from '@/components/gallery/GalleryGrid';
  import { MapPin, Clock } from 'lucide-react';
@@ -82,6 +83,7 @@ interface PageLayoutConfig {
    const { locale } = params;
  
   const siteId = await getRequestSiteId();
+  if (await isSignature(siteId)) notFound(); // not part of the signature skin
   const content = await loadPageContent<GalleryPageData>('gallery', locale, siteId);
   const layout = await loadPageContent<PageLayoutConfig>('gallery.layout', locale, siteId);
   const contactContent = await loadPageContent<ContactPageData>('contact', locale, siteId);

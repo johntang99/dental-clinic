@@ -1,0 +1,32 @@
+{
+  "slug": "dr-jun-song",
+  "nameEN": "Jun S. Song, DDS",
+  "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/dr-song-portrait.jpg",
+  "featured": true,
+  "order": 1,
+  "credentials": [
+    {
+      "credential": "DDS, Columbia University College of Dental Medicine (1996)"
+    },
+    {
+      "credential": "Certificate in Periodontology, Harvard School of Dental Medicine (1999)"
+    },
+    {
+      "credential": "MS, Oral Biology"
+    }
+  ],
+  "certifications": [
+    "ADA",
+    "NYSDA",
+    "ICOI",
+    "AAP"
+  ],
+  "name": "宋医生 Dr. Jun S. Song",
+  "title": "院长 / 牙周病专科训练医师",
+  "role": "种植牙 · 牙周病 · LANAP 激光牙周治疗",
+  "bio": "哥伦比亚大学牙医学院毕业（1996），哈佛大学牙医学院牙周病专科训练（1999），临床第 28 年，专注种植牙、牙周病与 LANAP 激光治疗。",
+  "languages": [
+    "英语",
+    "韩语"
+  ]
+}

@@ -17,6 +17,9 @@ import CTASection from '@/components/sections/CTASection';
 import CaseStudiesPreviewSection from '@/components/sections/CaseStudiesPreviewSection';
 import SeoHubLinksSection from '@/components/sections/SeoHubLinksSection';
 import { getSiteDisplayName } from '@/lib/siteInfo';
+import { isSignature } from '@/lib/signature/skin';
+import { signatureMetadata, loadSignaturePage, loadSignatureContext } from '@/lib/signature/data';
+import { SignatureHome } from '@/components/signature/Pages';
 
 interface PageProps {
   params: {
@@ -111,6 +114,7 @@ const huOrthodonticsSeoHubDefault = {
 export async function generateMetadata({ params }: PageProps) {
   const { locale } = params;
   const siteId = await getRequestSiteId();
+  if (await isSignature(siteId)) return signatureMetadata({ siteId, locale: (params.locale as Locale), slug: 'home', path: '/', seo: (await loadSignaturePage(siteId, (params.locale as Locale), 'home'))?.seo, absoluteTitle: true });
   const [content, siteInfo] = await Promise.all([
     loadPageContent<HomePageContent>('home', locale, siteId),
     loadSiteInfo(siteId, locale as Locale) as Promise<SiteInfo | null>,
@@ -152,6 +156,7 @@ export default async function HomePage({ params }: PageProps) {
   
   // Load homepage content
   const siteId = await getRequestSiteId();
+  if (await isSignature(siteId)) return <SignatureHome siteId={siteId} locale={(params.locale as Locale)} />;
   const content = await loadPageContent<HomePageContent>('home', locale, siteId);
   const layout = await loadPageContent<PageLayoutConfig>('home.layout', locale, siteId);
   const servicesPageData = await loadPageContent<{ categories?: Array<{ id: string; image?: string }> }>('services', locale, siteId);

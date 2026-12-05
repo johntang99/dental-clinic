@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { getRequestSiteId, loadPageContent } from '@/lib/content';
 import { buildPageMetadata } from '@/lib/seo';
 import type { Locale } from '@/lib/types';
+import { isSignature } from '@/lib/signature/skin';
 
 interface LegalSection {
   heading: string;
@@ -37,6 +38,7 @@ export async function generateMetadata({ params }: LegalPageProps): Promise<Meta
 export default async function PrivacyPage({ params }: LegalPageProps) {
   const { locale } = params;
   const siteId = await getRequestSiteId();
+  if (await isSignature(siteId)) notFound(); // not part of the signature skin
   const content = await loadPageContent<LegalPageData>('privacy', locale, siteId);
 
   if (!content) {

@@ -1,0 +1,350 @@
+{
+  "seo": {
+    "title": "实惠牙科 哈佛牙科 | 法拉盛 贝赛 种植牙 LANAP 激光牙周治疗",
+    "description": "法拉盛实惠牙科 DC Dental 与贝赛哈佛牙科 Harvardian Dental Care，宋医生 Dr. Jun S. Song 主诊，专注种植牙与 LANAP 激光牙周病治疗。"
+  },
+  "hero": {
+    "variant": "photo-rotate",
+    "interval": 6500,
+    "label": "轮播",
+    "slides": [
+      {
+        "id": "a",
+        "tab": "院长",
+        "tone": "light",
+        "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/dr-song-hero.jpg",
+        "imageAlt": "Dr. Jun S. Song 宋医生",
+        "imagePosition": "75% 35%",
+        "caption": {
+          "title": "Dr. Jun S. Song 宋医生",
+          "text": "院长 · 哈佛牙周专科训练"
+        },
+        "kicker": "院长 · Dr. Jun S. Song",
+        "title": "哈佛牙周专科训练",
+        "titleAccent": "宋医生亲自主诊",
+        "titleTail": "种植牙与激光牙周治疗",
+        "lead": "宋医生 Dr. Jun S. Song，哥伦比亚大学牙医学院毕业，\n哈佛大学牙医学院牙周病专科训练，临床第 28 年。\n每一位患者，院长亲自评估与治疗。",
+        "primary": {
+          "text": "在线预约",
+          "url": "/book",
+          "icon": "cal",
+          "track": "cta_book_hero_a"
+        },
+        "secondary": {
+          "text": "718-460-6868",
+          "url": "tel:7184606868",
+          "icon": "phone",
+          "track": "call_flushing"
+        },
+        "creds": [
+          {
+            "value": "1996",
+            "label": "哥伦比亚大学牙医学院\n四年全额奖学金毕业"
+          },
+          {
+            "value": "1999",
+            "label": "哈佛大学牙医学院\n牙周病专科训练"
+          },
+          {
+            "value": "28 年",
+            "label": "亲自临床诊疗\n植牙与牙周病"
+          }
+        ]
+      },
+      {
+        "id": "b",
+        "tab": "两家诊所",
+        "tone": "light",
+        "image": "https://images.unsplash.com/photo-1629909614456-6b1c5c94cecc?w=1400&q=80&fm=jpg&fit=crop",
+        "imageAlt": "诊所候诊区",
+        "imagePosition": "70% 50%",
+        "caption": {
+          "title": "法拉盛 · 贝赛",
+          "text": "示意照片 · 诊所实景照片拍摄后替换"
+        },
+        "kicker": "法拉盛 · 贝赛 · 服务大纽约及长岛",
+        "title": "两家诊所",
+        "titleAccent": "就近看诊",
+        "titleTail": "专业舒适，价格实惠",
+        "lead": "法拉盛 Roosevelt Ave，近 7 号线，国语服务；\n贝赛 Bell Blvd，设停车场，中英韩三语服务。\n接受大部分牙科保险及 No-Fault，费用事先说明。",
+        "primary": {
+          "text": "选择诊所预约",
+          "url": "/book",
+          "icon": "cal",
+          "track": "cta_book_hero_b"
+        },
+        "secondary": {
+          "text": "贝赛 718-281-2222",
+          "url": "tel:7182812222",
+          "icon": "phone",
+          "track": "call_bayside"
+        },
+        "creds": [
+          {
+            "value": "法拉盛",
+            "label": "718-460-6868\n国语服务"
+          },
+          {
+            "value": "贝赛",
+            "label": "718-281-2222\n中 · 英 · 韩"
+          },
+          {
+            "value": "保险",
+            "label": "接受大部分保险\n及 No-Fault"
+          }
+        ]
+      },
+      {
+        "id": "c",
+        "tab": "种植牙 · LANAP",
+        "tone": "dark",
+        "image": "https://images.unsplash.com/photo-1777444270707-850bfe730c10?w=1400&q=80&fm=jpg&fit=crop",
+        "imageAlt": "种植牙结构模型",
+        "imagePosition": "70% 50%",
+        "caption": {
+          "title": "3D 导航植牙",
+          "text": "种植体、基台与牙冠结构示意"
+        },
+        "kicker": "重点项目 · 种植牙 与 LANAP",
+        "title": "3D 导航植牙",
+        "titleAccent": "种得准，用得久",
+        "titleTail": "激光治疗牙周病",
+        "lead": "先评估牙周与骨量，再以 3D 影像规划植体角度与深度；\nLANAP 激光不切开牙龈，帮助保住真牙。\n院长亲手完成的植牙，追踪 25 年依然稳固。",
+        "primary": {
+          "text": "预约植牙面诊",
+          "url": "/book",
+          "icon": "cal",
+          "track": "cta_book_hero_c"
+        },
+        "secondary": {
+          "text": "718-460-6868",
+          "url": "tel:7184606868",
+          "icon": "phone",
+          "track": "call_flushing"
+        },
+        "creds": [
+          {
+            "value": "25 年",
+            "label": "植牙长期追踪\n真实病例"
+          },
+          {
+            "value": "3D",
+            "label": "影像评估\n导航精准植入"
+          },
+          {
+            "value": "LANAP",
+            "label": "激光牙周治疗\n专门训练"
+          }
+        ]
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "stats",
+      "bg": "dark",
+      "items": [
+        {
+          "value": "28",
+          "unit": " 年",
+          "label": "临床经验（2025）"
+        },
+        {
+          "value": "10,000",
+          "unit": "+",
+          "label": "颗植牙经验",
+          "note": "待诊所确认"
+        },
+        {
+          "value": "4",
+          "unit": " 位",
+          "label": "牙医博士共同主持"
+        },
+        {
+          "value": "中·英·韩",
+          "label": "三语就诊服务"
+        }
+      ]
+    },
+    {
+      "type": "programs",
+      "title": "两大特色医疗",
+      "text": "以种植牙与牙周病治疗为核心的专业综合牙科。由牙周专科训练的院长亲自规划，把“种得准”和“养得住”放在第一位。",
+      "items": [
+        {
+          "href": "/services/dental-implants",
+          "image": "https://images.unsplash.com/photo-1593022356769-11f762e25ed9?w=1400&q=80&fm=jpg&fit=crop",
+          "alt": "种植牙模型",
+          "icon": "implant",
+          "tag": "重点项目",
+          "title": "种植牙",
+          "text": "单颗、多颗到全口固定植牙。3D 影像评估与导航规划，精准角度与深度，微创更安心。",
+          "more": "了解种植牙 →"
+        },
+        {
+          "href": "/services/lanap",
+          "image": "https://images.unsplash.com/photo-1588776814546-daab30f310ce?w=1400&q=80&fm=jpg&fit=crop",
+          "alt": "牙医进行治疗",
+          "icon": "laser",
+          "tag": "重点项目",
+          "title": "LANAP 激光牙周病治疗",
+          "text": "PerioLase 激光治疗牙周炎，不需切开牙龈、不缝线，帮助保住自己的牙齿。",
+          "more": "了解激光牙周治疗 →"
+        }
+      ]
+    },
+    {
+      "type": "doctor",
+      "bg": "field",
+      "photo": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/dr-song-portrait.jpg",
+      "photoAlt": "Dr. Jun S. Song 宋医生",
+      "tag": "院长",
+      "name": "Dr. Jun S. Song 宋医生",
+      "lead": "美国牙科界极少数的韩裔牙周专科训练医生。已近花甲之年，仍坚持亲自为患者诊疗。",
+      "cv": [
+        {
+          "k": "1996",
+          "v": "哥伦比亚大学牙医学院毕业，获四年全额奖学金"
+        },
+        {
+          "k": "1999",
+          "v": "哈佛大学牙医学院完成三年牙周病专科住院训练，获牙周病治疗证书及口腔生物学硕士"
+        },
+        {
+          "k": "学会",
+          "v": "ADA 美国牙医协会、NYSDA 纽约州牙医协会、ICOI 国际口腔种植专家学会、AAP 美国牙周病学会会员"
+        },
+        {
+          "k": "技术",
+          "v": "LANAP 激光牙周治疗认证训练；3D 导航植牙"
+        }
+      ],
+      "cert": {
+        "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/harvard-certificate.jpg",
+        "alt": "哈佛大学牙医学院牙周病学证书，Jun Suk Song，1996–1999",
+        "tag": "学历认证",
+        "title": "哈佛大学牙医学院 牙周病学证书",
+        "text": "Harvard University School of Dental Medicine，Research Fellow in Periodontology。完成三年牙周病学课程（1996 年 7 月 1 日至 1999 年 6 月 30 日），证书持有人 Jun Suk Song。"
+      },
+      "quote": {
+        "text": "“牙科是一门技术，但医师与患者之间的信任，却是一门艺术。”",
+        "source": "宋医生，《大纪元》2025 年 11 月报道"
+      },
+      "buttons": [
+        {
+          "text": "认识医疗团队",
+          "url": "/team"
+        },
+        {
+          "text": "诊所理念",
+          "url": "/about",
+          "ghost": true
+        }
+      ]
+    },
+    {
+      "type": "services-grid",
+      "title": "全方位牙科服务",
+      "button": {
+        "text": "全部服务",
+        "url": "/services"
+      },
+      "items": [
+        {
+          "icon": "tooth",
+          "title": "普通牙科",
+          "text": "补牙 · 牙冠 / 牙桥 · 嵌体",
+          "href": "/services/general-dentistry"
+        },
+        {
+          "icon": "root",
+          "title": "根管治疗",
+          "text": "根管治疗 · 根管再治疗 · 急症止痛",
+          "href": "/services/root-canal"
+        },
+        {
+          "icon": "align",
+          "title": "牙齿矫正",
+          "text": "隐形矫正 · 传统钢丝矫正",
+          "href": "/services/orthodontics"
+        },
+        {
+          "icon": "spark",
+          "title": "牙齿美容",
+          "text": "美白 · 瓷贴片 · 微笑设计",
+          "href": "/services/cosmetic-dentistry"
+        },
+        {
+          "icon": "brush",
+          "title": "预防保健",
+          "text": "定期检查 · 洗牙 · X 光检查",
+          "href": "/services/preventive-dentistry"
+        },
+        {
+          "icon": "implant",
+          "title": "全口固定植牙",
+          "text": "全口重建 · 告别活动假牙",
+          "href": "/services/dental-implants"
+        },
+        {
+          "icon": "gum",
+          "title": "拔牙与智齿",
+          "text": "智齿拔除 · 微创拔牙 · 拔牙后修复",
+          "href": "/services/extractions"
+        },
+        {
+          "icon": "shield",
+          "title": "No-Fault 牙齿外伤",
+          "text": "牙齿损伤 · 断牙修复 · 理赔协助",
+          "href": "/services/no-fault-dental-injury"
+        }
+      ]
+    },
+    {
+      "type": "clinics",
+      "bg": "field",
+      "title": "两家诊所，就近就诊",
+      "text": "法拉盛市中心与贝赛 Bell Blvd，同一位院长，同一套标准。"
+    },
+    {
+      "type": "reviews"
+    },
+    {
+      "type": "articles",
+      "bg": "field",
+      "title": "口腔知识",
+      "button": {
+        "text": "更多文章",
+        "url": "/blog"
+      },
+      "limit": 3
+    },
+    {
+      "type": "faq",
+      "title": "常见问题",
+      "text": "关于种植牙、激光牙周治疗与就诊的高频问题。更多问答请见各项目页面。",
+      "button": {
+        "text": "预约面诊",
+        "url": "/book"
+      },
+      "items": [
+        {
+          "q": "宋医生的学历背景是什么？",
+          "a": "宋医生 1996 年毕业于哥伦比亚大学牙医学院（四年全额奖学金），1999 年在哈佛大学牙医学院完成牙周病专科训练，至今临床第 28 年。"
+        },
+        {
+          "q": "两家诊所有什么不同？",
+          "a": "法拉盛实惠牙科位于 Roosevelt Ave，近 7 号线，国语服务；贝赛哈佛牙科位于 Bell Blvd，有停车场，提供中、英、韩三语服务。两家均由宋医生主持。"
+        },
+        {
+          "q": "为什么价格比较实惠？",
+          "a": "我们以合理定价提供专科水准治疗，面诊后提供书面方案与费用明细，并接受大部分牙科保险及 No-Fault 保险。"
+        },
+        {
+          "q": "需要先预约吗？",
+          "a": "建议先电话或在线预约，以便安排合适的医生与时间。牙痛等急症请直接来电。"
+        }
+      ]
+    }
+  ]
+}

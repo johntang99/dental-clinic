@@ -1,0 +1,110 @@
+{
+  "slug": "no-fault-dental-injury",
+  "order": 9,
+  "icon": "shield",
+  "featured": false,
+  "title": "No-Fault 牙齿外伤",
+  "hubTitle": "No-Fault 牙齿外伤",
+  "list": [
+    "牙齿损伤",
+    "断牙修复",
+    "保险申报协助"
+  ],
+  "seo": {
+    "title": "No-Fault 牙齿外伤 | 法拉盛 贝赛 实惠牙科 哈佛牙科",
+    "description": "意外造成的牙齿损伤，可使用 No-Fault 无过失保险治疗。我们协助整理资料与保险申报，让您专心治疗。"
+  },
+  "head": {
+    "title": "No-Fault 牙齿外伤",
+    "lead": "意外造成的牙齿损伤，可使用 No-Fault 无过失保险治疗。我们协助整理资料与保险申报，让您专心治疗。",
+    "image": "https://images.unsplash.com/photo-1777444969135-caf869407707?w=1400&q=80&fm=jpg&fit=crop",
+    "alt": "医生查看牙科 X 光片",
+    "icon": "shield",
+    "buttons": [
+      {
+        "text": "预约面诊",
+        "url": "/book",
+        "track": "cta_book_nofault"
+      },
+      {
+        "text": "法拉盛 718-460-6868",
+        "url": "tel:7184606868",
+        "ghost": true,
+        "track": "call_flushing"
+      },
+      {
+        "text": "贝赛 718-281-2222",
+        "url": "tel:7182812222",
+        "ghost": true,
+        "track": "call_bayside"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "cards",
+      "title": "服务项目",
+      "cols": 3,
+      "check": true,
+      "items": [
+        {
+          "title": "牙齿损伤",
+          "text": "评估牙齿、牙根与周围组织的损伤情况。"
+        },
+        {
+          "title": "断牙修复",
+          "text": "依损伤程度采用补牙、牙冠、根管或植牙修复。"
+        },
+        {
+          "title": "保险申报协助",
+          "text": "协助准备病历、X 光与治疗计划等申报资料。"
+        }
+      ]
+    },
+    {
+      "type": "when-steps",
+      "bg": "field",
+      "whenTitle": "什么情况需要就诊",
+      "when": [
+        "牙齿断裂、缺角",
+        "牙齿松动或移位",
+        "牙齿被撞脱落",
+        "受伤后牙痛或变色"
+      ],
+      "stepsTitle": "就诊流程",
+      "steps": [
+        "尽快就诊检查",
+        "拍片与记录",
+        "制定治疗计划",
+        "协助保险申报",
+        "治疗与复查"
+      ]
+    },
+    {
+      "type": "faq",
+      "title": "常见问题",
+      "text": "以下为一般性说明，个人情况以医生面诊为准。",
+      "items": [
+        {
+          "q": "需要带什么资料？",
+          "a": "请携带事故报告及保险理赔相关资料，前台会协助您办理。"
+        },
+        {
+          "q": "牙齿被撞掉怎么办？",
+          "a": "捡起牙冠部分（勿碰牙根），用牛奶或生理盐水保存，尽快来电就诊。"
+        }
+      ]
+    },
+    {
+      "type": "related-services",
+      "bg": "field",
+      "title": "其他服务",
+      "button": {
+        "text": "全部服务",
+        "url": "/services"
+      },
+      "limit": 4
+    }
+  ],
+  "cta": true
+}

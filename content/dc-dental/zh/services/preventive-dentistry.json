@@ -1,0 +1,113 @@
+{
+  "slug": "preventive-dentistry",
+  "order": 7,
+  "icon": "brush",
+  "featured": false,
+  "title": "预防牙科",
+  "hubTitle": "预防牙科",
+  "list": [
+    "定期检查与洗牙",
+    "X 光检查",
+    "涂氟与窝沟封闭"
+  ],
+  "seo": {
+    "title": "预防牙科 | 法拉盛 贝赛 实惠牙科 哈佛牙科",
+    "description": "定期检查与洗牙，是预防蛀牙与牙周病最简单有效的方法。早发现、早处理，治疗更简单，费用也更低。"
+  },
+  "head": {
+    "title": "预防牙科",
+    "lead": "定期检查与洗牙，是预防蛀牙与牙周病最简单有效的方法。早发现、早处理，治疗更简单，费用也更低。",
+    "image": "https://images.unsplash.com/photo-1681939282781-341ac4f61996?w=1400&q=80&fm=jpg&fit=crop",
+    "alt": "牙医为患者检查牙齿",
+    "icon": "brush",
+    "buttons": [
+      {
+        "text": "预约面诊",
+        "url": "/book",
+        "track": "cta_book_prevent"
+      },
+      {
+        "text": "法拉盛 718-460-6868",
+        "url": "tel:7184606868",
+        "ghost": true,
+        "track": "call_flushing"
+      },
+      {
+        "text": "贝赛 718-281-2222",
+        "url": "tel:7182812222",
+        "ghost": true,
+        "track": "call_bayside"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "cards",
+      "title": "服务项目",
+      "cols": 4,
+      "check": true,
+      "items": [
+        {
+          "title": "定期检查与洗牙",
+          "text": "清除牙结石与牙菌斑，检查蛀牙与牙周状况。"
+        },
+        {
+          "title": "X 光检查",
+          "text": "发现肉眼看不到的蛀牙与骨质变化。"
+        },
+        {
+          "title": "涂氟与窝沟封闭",
+          "text": "加强牙齿抗蛀能力。"
+        },
+        {
+          "title": "牙周维护",
+          "text": "牙周病患者治疗后的定期维护。"
+        }
+      ]
+    },
+    {
+      "type": "when-steps",
+      "bg": "field",
+      "whenTitle": "什么情况需要就诊",
+      "when": [
+        "超过半年没有检查",
+        "刷牙出血",
+        "牙结石明显",
+        "口气重"
+      ],
+      "stepsTitle": "就诊流程",
+      "steps": [
+        "口腔检查",
+        "X 光（视需要）",
+        "洗牙与抛光",
+        "口腔卫生指导"
+      ]
+    },
+    {
+      "type": "faq",
+      "title": "常见问题",
+      "text": "以下为一般性说明，个人情况以医生面诊为准。",
+      "items": [
+        {
+          "q": "多久洗一次牙？",
+          "a": "一般建议每六个月一次；牙周病患者可能需要每三到四个月维护一次。"
+        },
+        {
+          "q": "洗牙会让牙缝变大吗？",
+          "a": "不会。洗牙清除的是牙结石，原本被结石填住的牙缝会显现出来。"
+        }
+      ]
+    },
+    {
+      "type": "related-services",
+      "bg": "field",
+      "title": "其他服务",
+      "button": {
+        "text": "全部服务",
+        "url": "/services"
+      },
+      "limit": 4
+    }
+  ],
+  "cta": true
+}

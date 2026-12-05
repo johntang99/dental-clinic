@@ -9,6 +9,8 @@ import { Button, Badge, Icon, Card, CardHeader, CardTitle, CardDescription, Card
 import ContactForm from '@/components/ContactForm';
 import HeroSection from '@/components/sections/HeroSection';
 import { HeroVariant } from '@/lib/section-variants';
+import { isSignature } from '@/lib/signature/skin';
+import { redirect } from 'next/navigation';
 
 interface ContactPageContent {
   hero: {
@@ -112,6 +114,7 @@ export default async function ContactPage({ params }: ContactPageProps) {
   
   // Load page content
   const siteId = await getRequestSiteId();
+  if (await isSignature(siteId)) redirect(`/${params.locale}/book`);
   const content = await loadPageContent<ContactPageContent>('contact', locale, siteId);
   const layout = await loadPageContent<PageLayoutConfig>('contact.layout', locale, siteId);
 

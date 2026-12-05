@@ -1,0 +1,849 @@
+import type { ReactNode } from 'react';
+import { Fragment } from 'react';
+import { buildFaqSchema, pruneSchema } from '@/lib/structured-data';
+import { localizeUrl, type SignatureContext } from '@/lib/signature/data';
+import type { SgBlock, SgButton, SgLocation, SgPost } from '@/lib/signature/types';
+import { Ic } from './Icons';
+import BookingForm from './BookingForm';
+
+export interface BlockExtras {
+  /** pages/book.json `form` — labels and options for the booking block */
+  form?: Record<string, any>;
+  /** current service slug, excluded from related-services */
+  currentSlug?: string;
+  /** preselected clinic id for the booking form (from ?clinic=) */
+  clinic?: string;
+}
+
+type Ctx = SignatureContext & BlockExtras;
+
+/* ------------------------------------------------------------------ atoms */
+
+export function Note({ text, style }: { text?: string; style?: React.CSSProperties }) {
+  if (!text) return null;
+  return (
+    <span className="ph-note" style={style}>
+      {text}
+    </span>
+  );
+}
+
+export function Btn({ b, locale, className }: { b: SgButton; locale: Ctx['locale']; className?: string }) {
+  return (
+    <a
+      className={[className ?? 'btn', b.ghost ? 'ghost' : ''].filter(Boolean).join(' ')}
+      href={localizeUrl(b.url, locale)}
+      data-track={b.track}
+    >
+      {b.icon && <Ic name={b.icon} />}
+      {b.text}
+    </a>
+  );
+}
+
+export function Ph({
+  image,
+  alt,
+  icon,
+  caption,
+  className = 'ph',
+  style,
+  eager,
+}: {
+  image?: string;
+  alt?: string;
+  icon?: string;
+  caption?: string;
+  className?: string;
+  style?: React.CSSProperties;
+  eager?: boolean;
+}) {
+  return (
+    <figure className={className} data-ic={icon} style={style}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth=".9" aria-hidden="true">
+        <use href={`#i-${icon || 'tooth'}`} />
+      </svg>
+      {image && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={image} alt={alt || ''} loading={eager ? 'eager' : 'lazy'} />
+      )}
+      {caption && <figcaption>{caption}</figcaption>}
+    </figure>
+  );
+}
+
+function Band({ bg, className, children }: { bg?: string; className?: string; children: ReactNode }) {
+  return (
+    <div className={['band', bg, className].filter(Boolean).join(' ')}>
+      <div className="wrap">{children}</div>
+    </div>
+  );
+}
+
+function SecH({ title, text, button, locale }: { title?: string; text?: string; button?: SgButton; locale: Ctx['locale'] }) {
+  if (!title && !text && !button) return null;
+  return (
+    <div className="sec-h">
+      {title && <h2>{title}</h2>}
+      {text && <p className="mute">{text}</p>}
+      {button && <Btn b={{ ...button, ghost: true }} locale={locale} />}
+    </div>
+  );
+}
+
+function Lines({ text }: { text?: string }) {
+  if (!text) return null;
+  const parts = text.split('\n');
+  return (
+    <>
+      {parts.map((p, i) => (
+        <Fragment key={i}>
+          {p}
+          {i < parts.length - 1 && <br />}
+        </Fragment>
+      ))}
+    </>
+  );
+}
+
+/** Chinese copy uses full-width brackets; other languages get plain ones. */
+export function paren(text: string | undefined, locale: string) {
+  if (!text) return '';
+  return locale === 'zh' ? `（${text}）` : ` (${text})`;
+}
+
+function formatMonth(date: string | undefined, locale: string) {
+  if (!date) return '';
+  const d = new Date(`${date}T12:00:00Z`);
+  if (Number.isNaN(d.getTime())) return date;
+  const tag = locale === 'zh' ? 'zh-CN' : locale === 'ko' ? 'ko-KR' : locale;
+  return new Intl.DateTimeFormat(tag, { year: 'numeric', month: 'long', timeZone: 'UTC' }).format(d);
+}
+
+/* --------------------------------------------------------------- molecules */
+
+export function mapsUrl(loc: SgLocation) {
+  return `https://www.google.com/maps/search/?api=1&query=${loc.mapQuery || encodeURIComponent(loc.addressFull || loc.address || '')}`;
+}
+
+export function ClinicCard({ loc, ctx }: { loc: SgLocation; ctx: Ctx }) {
+  const { ui, locale } = ctx;
+  return (
+    <div className="clinic">
+      <Ph image={loc.image} alt={loc.name} icon="pin" caption={loc.area} />
+      <div className="body">
+        <div>
+          <h3 style={{ margin: 0 }}>{loc.name}</h3>
+          {loc.brand && <div className="en">{loc.brand}</div>}
+        </div>
+        <ClinicInfo loc={loc} locale={locale} />
+        <div className="row">
+          <a className="btn" href={localizeUrl(`/clinics/${loc.id}`, locale)}>
+            {ui.clinicDetails}
+          </a>
+          <a className="btn ghost" href={mapsUrl(loc)} target="_blank" rel="noopener" data-track={`map_${loc.id}`}>
+            {ui.navigate}
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function ClinicInfo({ loc, transit = true, locale }: { loc: SgLocation; transit?: boolean; locale: string }) {
+  return (
+    <div className="info">
+      <div>
+        <Ic name="pin" />
+        <span>{loc.addressFull || `${loc.address}, ${loc.city}`}</span>
+      </div>
+      <div>
+        <Ic name="phone" />
+        <span>
+          <a href={`tel:${loc.phoneRaw || loc.phone}`} data-track={`call_${loc.id}`} style={{ textDecoration: 'none' }}>
+            <b>{loc.phone}</b>
+          </a>
+          {paren(loc.languagesLabel, locale)}
+        </span>
+      </div>
+      <div>
+        <Ic name="clock" />
+        <span>{loc.hoursText}</span>
+      </div>
+      {transit && loc.transit?.text && (
+        <div>
+          <Ic name={loc.transit.icon || 'pin'} />
+          <span>{loc.transit.text}</span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function ClinicMini({ loc, ctx }: { loc: SgLocation; ctx: Ctx }) {
+  return (
+    <div className="card">
+      <h3 style={{ margin: 0 }}>{loc.name}</h3>
+      {loc.brand && (
+        <div className="mute" style={{ fontSize: 14 }}>
+          {loc.brand}
+        </div>
+      )}
+      <div style={{ marginTop: 12 }}>
+        <ClinicInfo loc={loc} transit={false} locale={ctx.locale} />
+      </div>
+      <div className="row" style={{ marginTop: 14 }}>
+        <a className="btn ghost" href={mapsUrl(loc)} target="_blank" rel="noopener" data-track={`map_${loc.id}`}>
+          {ctx.ui.mapNavigate}
+        </a>
+      </div>
+    </div>
+  );
+}
+
+export function ArticleCard({ post, ctx }: { post: SgPost; ctx: Ctx }) {
+  return (
+    <a className="card art art-card" href={localizeUrl(`/blog/${post.slug}`, ctx.locale)}>
+      <Ph image={post.image} icon={post.icon || 'book'} />
+      <div>
+        {post.category && <span className="tag">{post.category}</span>}
+        <h3>{post.title}</h3>
+        <p className="mute">{post.excerpt}</p>
+        <small className="mute">
+          {[post.author, formatMonth(post.publishDate, ctx.locale)].filter(Boolean).join(' · ')}
+        </small>
+      </div>
+    </a>
+  );
+}
+
+export function Reviews({ ctx, block }: { ctx: Ctx; block?: SgBlock }) {
+  const r = { ...(ctx.footer.reviews || {}), ...(block || {}) };
+  return (
+    <div className="rev">
+      <div className="stack-txt">
+        {r.tag && (
+          <span className="tag" style={{ alignSelf: 'flex-start' }}>
+            {r.tag}
+          </span>
+        )}
+        <h2>{r.title}</h2>
+        <div className="stars" aria-hidden="true">
+          ★★★★★
+        </div>
+        <p className="mute">{r.text}</p>
+        {r.button && (
+          <a className="btn ghost" href={localizeUrl(r.button.url, ctx.locale)} style={{ alignSelf: 'flex-start' }}>
+            {r.button.text}
+          </a>
+        )}
+      </div>
+      <div className="rev-cards">
+        {[92, 80, 60].map((w, i) => (
+          <div key={i}>
+            <span className="stars" style={{ fontSize: 15 }} aria-hidden="true">
+              ★★★★★
+            </span>
+            <span className="sk" style={{ width: `${w}%` }} />
+            <span className="sk" style={{ width: `${w - 12}%` }} />
+            <span className="sk" style={{ width: `${w - 32}%` }} />
+            <small style={{ display: 'block', marginTop: 12 }}>{r.placeholder}</small>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function CtaBand({ ctx, block }: { ctx: Ctx; block?: SgBlock }) {
+  const c = { ...(ctx.footer.cta || {}), ...(block || {}) };
+  if (!c.title) return null;
+  return (
+    <div className="band cta">
+      <div className="wrap">
+        <div>
+          <h2 style={{ color: '#fff' }}>{c.title}</h2>
+          {c.text && <p style={{ opacity: 0.85, marginTop: 8 }}>{c.text}</p>}
+        </div>
+        <div className="row">
+          {(c.buttons || []).map((b: SgButton, i: number) => (
+            <Btn key={b.url + i} b={{ ...b, ghost: i > 0 }} locale={ctx.locale} />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function FaqList({ items }: { items: Array<{ q: string; a: string }> }) {
+  return (
+    <div>
+      {items.map((f, i) => (
+        <details key={f.q} open={i === 0}>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  );
+}
+
+export function FaqSchema({ items }: { items: Array<{ q: string; a: string }> }) {
+  const schema = buildFaqSchema(items.map((f) => ({ question: f.q, answer: f.a })));
+  if (!schema) return null;
+  return (
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pruneSchema(schema)) }} />
+  );
+}
+
+/* ------------------------------------------------------------------ blocks */
+
+function renderBlock(b: SgBlock, ctx: Ctx, key: number): ReactNode {
+  const { locale, ui } = ctx;
+  switch (b.type) {
+    case 'stats':
+      return (
+        <div key={key} className={`band ${b.bg || 'dark'}`}>
+          <div className="wrap stats">
+            {(b.items || []).map((s: any) => (
+              <div key={s.label}>
+                <b>
+                  {s.value}
+                  {s.unit && <small style={{ fontSize: '.45em' }}>{s.unit}</small>}
+                </b>
+                <span className="mute">
+                  {s.label}
+                  {s.note && <span className="ph-note">{s.note}</span>}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+
+    case 'programs':
+      return (
+        <Band key={key} bg={b.bg}>
+          <SecH title={b.title} text={b.text} locale={locale} />
+          <div className="prog">
+            {(b.items || []).map((p: any) => (
+              <a key={p.href} href={localizeUrl(p.href, locale)}>
+                <Ph image={p.image} alt={p.alt} icon={p.icon} />
+                <div className="body">
+                  {p.tag && <span className="tag">{p.tag}</span>}
+                  <h3>{p.title}</h3>
+                  <p className="mute">{p.text}</p>
+                  <span className="go">{p.more}</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </Band>
+      );
+
+    case 'doctor':
+      return (
+        <div key={key} className={['band', b.bg].filter(Boolean).join(' ')}>
+          <div className="wrap dr">
+            <div className="portrait dr-photo">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {b.photo && <img src={b.photo} alt={b.photoAlt || b.name} loading="lazy" />}
+            </div>
+            <div className="stack-txt">
+              {b.tag && <span className="tag" style={{ alignSelf: 'flex-start' }}>{b.tag}</span>}
+              <h2>{b.name}</h2>
+              {b.lead && <p className="lead">{b.lead}</p>}
+              {(b.paragraphs || []).map((p: any, i: number) => (
+                <p key={i} className={p.muted ? 'mute' : undefined}>
+                  {p.text}
+                  {p.note && <span className="ph-note sk-note">{p.note}</span>}
+                </p>
+              ))}
+              {b.cv?.length > 0 && (
+                <dl className="cv">
+                  {b.cv.map((row: any) => (
+                    <Fragment key={row.k}>
+                      <dt>{row.k}</dt>
+                      <dd>{row.v}</dd>
+                    </Fragment>
+                  ))}
+                </dl>
+              )}
+              {b.cert && (
+                <div className="cert">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={b.cert.image} alt={b.cert.alt || ''} loading="lazy" />
+                  <div>
+                    <span className="tag">{b.cert.tag}</span>
+                    <b>{b.cert.title}</b>
+                    <p className="mute" style={{ fontSize: 14 }}>{b.cert.text}</p>
+                  </div>
+                </div>
+              )}
+              {b.card && (
+                <div className="schema">
+                  <b>{b.card.title}</b>
+                  <dl>
+                    {(b.card.rows || []).map((row: any) => (
+                      <Fragment key={row.k}>
+                        <dt>{row.k}</dt>
+                        <dd>
+                          {row.v}
+                          {row.note && <span className="ph-note sk-note">{row.note}</span>}
+                        </dd>
+                      </Fragment>
+                    ))}
+                  </dl>
+                </div>
+              )}
+              {b.quote && (
+                <blockquote className="quote">
+                  {b.quote.text}
+                  <small>{b.quote.source}</small>
+                </blockquote>
+              )}
+              {b.buttons?.length > 0 && (
+                <div className="row">
+                  {b.buttons.map((btn: SgButton) => (
+                    <Btn key={btn.url} b={btn} locale={locale} />
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      );
+
+    case 'services-grid':
+      return (
+        <Band key={key} bg={b.bg}>
+          <SecH title={b.title} text={b.text} button={b.button} locale={locale} />
+          <div className="g4">
+            {(b.items || []).map((s: any) => (
+              <a key={s.title} className="card svc-card" href={localizeUrl(s.href, locale)}>
+                <Ic name={s.icon} />
+                <h3>{s.title}</h3>
+                <p className="mute">{s.text}</p>
+                <span className="more">{ui.more}</span>
+              </a>
+            ))}
+          </div>
+        </Band>
+      );
+
+    case 'services-hub':
+      return (
+        <Band key={key} bg={b.bg}>
+          <div className="g3">
+            {ctx.services.map((s) => (
+              <a key={s.slug} className="card svc-card svc-full" href={localizeUrl(`/services/${s.slug}`, locale)}>
+                <Ic name={s.icon} />
+                {s.tag && (
+                  <span className="tag" style={{ position: 'absolute', top: 24, right: 24 }}>
+                    {s.tag}
+                    {b.tagSuffix ?? ui.featuredSuffix}
+                  </span>
+                )}
+                <h3>{s.hubTitle || s.title}</h3>
+                {s.list?.length ? (
+                  <ul>
+                    {s.list.map((x) => (
+                      <li key={x}>{x}</li>
+                    ))}
+                  </ul>
+                ) : null}
+                <span className="more">{ui.more}</span>
+              </a>
+            ))}
+          </div>
+        </Band>
+      );
+
+    case 'related-services': {
+      const others = ctx.services
+        .filter((s) => s.slug !== ctx.currentSlug && !s.featured)
+        .slice(0, b.limit || 4);
+      if (!others.length) return null;
+      return (
+        <Band key={key} bg={b.bg}>
+          <SecH title={b.title} button={b.button} locale={locale} />
+          <div className="g4">
+            {others.map((s) => (
+              <a key={s.slug} className="card svc-card" href={localizeUrl(`/services/${s.slug}`, locale)}>
+                <Ic name={s.icon} />
+                <h3>{s.title}</h3>
+                <span className="more">{ui.more}</span>
+              </a>
+            ))}
+          </div>
+        </Band>
+      );
+    }
+
+    case 'clinics':
+      return (
+        <Band key={key} bg={b.bg}>
+          <SecH title={b.title} text={b.text} locale={locale} />
+          <div className="g2">
+            {(ctx.siteInfo.locations || []).map((loc) => (
+              <ClinicCard key={loc.id} loc={loc} ctx={ctx} />
+            ))}
+          </div>
+        </Band>
+      );
+
+    case 'reviews':
+      return (
+        <Band key={key} bg={b.bg}>
+          <Reviews ctx={ctx} block={{ ...b, type: undefined as any, bg: undefined }} />
+        </Band>
+      );
+
+    case 'articles': {
+      const posts = b.limit ? ctx.posts.slice(0, b.limit) : ctx.posts;
+      return (
+        <Band key={key} bg={b.bg}>
+          <SecH title={b.title} button={b.button} locale={locale} />
+          <div className="g3">
+            {posts.map((p) => (
+              <ArticleCard key={p.slug} post={p} ctx={ctx} />
+            ))}
+          </div>
+        </Band>
+      );
+    }
+
+    case 'faq':
+      return (
+        <Band key={key} bg={b.bg}>
+          <FaqSchema items={b.items || []} />
+          <div className="split" style={b.align === 'start' ? { alignItems: 'start' } : undefined}>
+            <div className="stack-txt">
+              <h2>{b.title}</h2>
+              {(b.text || b.note) && (
+                <p className="mute">
+                  {b.text}
+                  {b.note && <span className="ph-note sk-note">{b.note}</span>}
+                </p>
+              )}
+              {b.button && (
+                <a className="btn" href={localizeUrl(b.button.url, locale)} style={{ alignSelf: 'flex-start' }}>
+                  {b.button.text}
+                </a>
+              )}
+            </div>
+            <FaqList items={b.items || []} />
+          </div>
+        </Band>
+      );
+
+    case 'cards': {
+      const cols = b.cols || 3;
+      return (
+        <Band key={key} bg={b.bg}>
+          <SecH title={b.title} text={b.text} locale={locale} />
+          <div className={`g${cols}`}>
+            {(b.items || []).map((c: any) => (
+              <div key={c.title} className="card">
+                <Ic name={b.check ? 'check' : c.icon} />
+                <h3>{c.title}</h3>
+                <p className="mute">{c.text}</p>
+                {c.note && <Note text={c.note} style={{ marginTop: 10 }} />}
+              </div>
+            ))}
+          </div>
+        </Band>
+      );
+    }
+
+    case 'steps':
+      return (
+        <Band key={key} bg={b.bg}>
+          <SecH title={b.title} text={b.text} locale={locale} />
+          <div className="steps">
+            {(b.items || []).map((s: any, i: number) => (
+              <div key={s.title} data-step={ui.step(i + 1)}>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+            ))}
+          </div>
+        </Band>
+      );
+
+    case 'when-steps':
+      return (
+        <Band key={key} bg={b.bg}>
+          <div className="split" style={{ alignItems: 'start' }}>
+            <div className="stack-txt">
+              <h2>{b.whenTitle}</h2>
+              <div className="info" style={{ gap: 12, fontSize: 16 }}>
+                {(b.when || []).map((w: string) => (
+                  <div key={w}>
+                    <Ic name="check" />
+                    <span>{w}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="stack-txt">
+              <h2>{b.stepsTitle}</h2>
+              <ol className="sd-steps">
+                {(b.steps || []).map((s: string) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </Band>
+      );
+
+    case 'split': {
+      const text = (
+        <div className="stack-txt">
+          <h2>{b.title}</h2>
+          {(b.paragraphs || []).map((p: any, i: number) => (
+            <p key={i} className={p.muted ? 'mute' : undefined}>
+              {p.text}
+            </p>
+          ))}
+          {b.checks?.length > 0 && (
+            <div className="info" style={{ gap: 16, fontSize: 16 }}>
+              {b.checks.map((c: any) => (
+                <div key={c.bold + c.text}>
+                  <Ic name="check" />
+                  <span>
+                    <b>{c.bold}</b>
+                    {c.text}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+          {b.info?.length > 0 && (
+            <div className="info" style={{ gap: 14, fontSize: 16 }}>
+              {b.info.map((c: any) => (
+                <div key={c.text}>
+                  <Ic name={c.icon} />
+                  <span>{c.text}</span>
+                </div>
+              ))}
+            </div>
+          )}
+          {b.note && <Note text={b.note} style={{ alignSelf: 'flex-start' }} />}
+        </div>
+      );
+      const media = b.cards?.length ? (
+        <div className="g2" style={{ gap: 14 }}>
+          {b.cards.map((c: any) => (
+            <div key={c.title} className="card">
+              <Ic name={c.icon} />
+              <h3>{c.title}</h3>
+              <p className="mute">{c.text}</p>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <Ph image={b.image} alt={b.alt} icon={b.icon} style={b.minHeight ? { minHeight: b.minHeight } : undefined} />
+      );
+      return (
+        <Band key={key} bg={b.bg}>
+          <div className="split">
+            {b.media === 'left' ? (
+              <>
+                {media}
+                {text}
+              </>
+            ) : (
+              <>
+                {text}
+                {media}
+              </>
+            )}
+          </div>
+        </Band>
+      );
+    }
+
+    case 'table': {
+      const win: number[] = b.win || [];
+      return (
+        <Band key={key} bg={b.bg}>
+          <SecH title={b.title} text={b.text} locale={locale} />
+          <div className="scroll">
+            <table>
+              <thead>
+                <tr>
+                  {(b.head || []).map((h: string, i: number) => (
+                    <th key={i}>{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {(b.rows || []).map((row: any[], r: number) => (
+                  <tr key={r}>
+                    {row.map((cell, i) => (
+                      <td key={i} className={win.includes(i) ? 'win' : undefined}>
+                        {typeof cell === 'string' ? cell : <Note text={cell?.note} />}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Band>
+      );
+    }
+
+    case 'timeline':
+      return (
+        <Band key={key} bg={b.bg || 'dark'}>
+          <div className="sec-h">
+            <div>
+              {b.tag && <span className="tag">{b.tag}</span>}
+              <h2 style={{ marginTop: 12 }}>{b.title}</h2>
+            </div>
+            {b.text && <p className="mute">{b.text}</p>}
+          </div>
+          <div className="tl">
+            {(b.items || []).map((t: any) => (
+              <div key={t.k}>
+                <b>{t.k}</b>
+                <p>{t.text}</p>
+              </div>
+            ))}
+          </div>
+          {b.quote && (
+            <blockquote>
+              {b.quote.text}
+              <small className="mute">{b.quote.source}</small>
+            </blockquote>
+          )}
+        </Band>
+      );
+
+    case 'case-slots':
+      return (
+        <Band key={key} bg={b.bg}>
+          <SecH title={b.title} text={b.text} locale={locale} />
+          <div className="g3">
+            {(b.items || []).map((c: any) => (
+              <div key={c.title} className="card">
+                <div className="g2 case-pair">
+                  <Ph image={c.before} icon={c.icon} caption={ui.before} />
+                  <Ph image={c.after} icon={c.icon} caption={ui.after} />
+                </div>
+                <span className="tag" style={{ marginTop: 14 }}>
+                  {c.tag}
+                </span>
+                <h3>{c.title}</h3>
+                <Note text={c.note} />
+              </div>
+            ))}
+          </div>
+        </Band>
+      );
+
+    case 'media':
+      return (
+        <Band key={key} bg={b.bg}>
+          <SecH title={b.title} locale={locale} />
+          <div className="media">
+            {b.article && (
+              <div className="card stack-txt">
+                <span className="tag" style={{ alignSelf: 'flex-start' }}>{b.article.tag}</span>
+                <h3 style={{ margin: 0 }}>{b.article.title}</h3>
+                <p className="mute">{b.article.text}</p>
+                {b.article.url && (
+                  <a className="more" href={b.article.url} target="_blank" rel="noopener" style={{ color: 'var(--pine)', fontWeight: 700, textDecoration: 'none' }}>
+                    {b.article.linkText}
+                  </a>
+                )}
+              </div>
+            )}
+            {b.video && (
+              <div className="video">
+                {b.video.url ? (
+                  <iframe src={b.video.url} title={b.video.title} allow="encrypted-media; picture-in-picture" allowFullScreen loading="lazy" />
+                ) : (
+                  <>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    {b.video.poster && <img src={b.video.poster} alt="" loading="lazy" />}
+                    <div>
+                      <div className="play" aria-label={ui.play}>
+                        <svg className="ic" style={{ fill: 'currentColor', stroke: 'none' }} viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M8 5l12 7-12 7z" />
+                        </svg>
+                      </div>
+                      <b>{b.video.title}</b>
+                      <br />
+                      <small style={{ opacity: 0.75 }}>{b.video.subtitle}</small>
+                    </div>
+                  </>
+                )}
+              </div>
+            )}
+          </div>
+        </Band>
+      );
+
+    case 'team':
+      return (
+        <Band key={key} bg={b.bg}>
+          <SecH title={b.title} text={b.text} locale={locale} />
+          <div className="g3">
+            {(b.items || []).map((m: any) => (
+              <div key={m.name} className="card team-card">
+                <div className="portrait">
+                  {m.image ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={m.image} alt={m.name} loading="lazy" />
+                  ) : (
+                    <span className="mono" style={{ fontSize: 72 }}>{(m.initial || m.name || '?').slice(0, 1)}</span>
+                  )}
+                </div>
+                <h3>{m.name}</h3>
+                <p className="mute">{m.text}</p>
+              </div>
+            ))}
+          </div>
+        </Band>
+      );
+
+    case 'booking':
+      return (
+        <Band key={key} bg={b.bg}>
+          <div className="split" style={{ alignItems: 'start' }}>
+            <div>
+              <BookingForm
+                locale={locale}
+                form={ctx.form || {}}
+                clinics={(ctx.siteInfo.locations || []).map((l) => ({
+                  id: l.id,
+                  name: l.name,
+                  label: l.langOptionLabel || l.languagesLabel || '',
+                }))}
+                initialClinic={ctx.clinic}
+              />
+            </div>
+            <div className="stack-txt">
+              {(ctx.siteInfo.locations || []).map((loc) => (
+                <ClinicMini key={loc.id} loc={loc} ctx={ctx} />
+              ))}
+            </div>
+          </div>
+        </Band>
+      );
+
+    case 'cta':
+      return <CtaBand key={key} ctx={ctx} block={b} />;
+
+    default:
+      return null;
+  }
+}
+
+export default function Blocks({ blocks, ctx }: { blocks?: SgBlock[]; ctx: Ctx }) {
+  return <>{(blocks || []).map((b, i) => renderBlock(b, ctx, i))}</>;
+}

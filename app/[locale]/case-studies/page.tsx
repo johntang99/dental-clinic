@@ -10,6 +10,9 @@ import { Badge, Card, Icon, Tabs } from '@/components/ui';
 import CTASection from '@/components/sections/CTASection';
 import HeroSection from '@/components/sections/HeroSection';
 import { HeroVariant } from '@/lib/section-variants';
+import { isSignature } from '@/lib/signature/skin';
+import { signatureMetadata, loadSignaturePage, loadSignatureContext } from '@/lib/signature/data';
+import { SignatureStandard } from '@/components/signature/Pages';
 
 interface CaseStudy {
   id: string;
@@ -84,6 +87,7 @@ interface PageLayoutConfig {
 export async function generateMetadata({ params }: CaseStudiesPageProps): Promise<Metadata> {
   const { locale } = params;
   const siteId = await getRequestSiteId();
+  if (await isSignature(siteId)) return signatureMetadata({ siteId, locale: (params.locale as Locale), slug: 'case-studies', path: '/case-studies', seo: (await loadSignaturePage(siteId, (params.locale as Locale), 'case-studies'))?.seo });
   const content = await loadPageContent<CaseStudiesPageData>('case-studies', locale, siteId);
   const layout = await loadPageContent<PageLayoutConfig>('case-studies.layout', locale, siteId);
 
@@ -99,6 +103,7 @@ export async function generateMetadata({ params }: CaseStudiesPageProps): Promis
 export default async function CaseStudiesPage({ params }: CaseStudiesPageProps) {
   const { locale } = params;
   const siteId = await getRequestSiteId();
+  if (await isSignature(siteId)) return <SignatureStandard siteId={siteId} locale={(params.locale as Locale)} page="case-studies" />;
   const content = await loadPageContent<CaseStudiesPageData>('case-studies', locale, siteId);
   const layout = await loadPageContent<PageLayoutConfig>('case-studies.layout', locale, siteId);
 

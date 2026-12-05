@@ -1,0 +1,102 @@
+{
+  "seo": {
+    "title": "Our Team | Dr. Jun S. Song, Implant Dentist in Flushing",
+    "description": "Dr. Song and three dentists care for patients at our Flushing and Bayside clinics, with visits available in Mandarin, English and Korean."
+  },
+  "head": {
+    "title": "Our Team",
+    "lead": "Lead Dentist Dr. Song and three dentists care for patients at our Flushing and Bayside clinics, with visits available in Mandarin, English and Korean.",
+    "image": "https://images.unsplash.com/photo-1663755489920-5e09f66d011a?w=1400&q=80&fm=jpg&fit=crop",
+    "alt": "Dentist examining a patient",
+    "icon": "tooth"
+  },
+  "blocks": [
+    {
+      "type": "doctor",
+      "photo": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/dr-song-portrait.jpg",
+      "photoAlt": "Dr. Jun S. Song",
+      "tag": "Lead Dentist · Implants · Gum Disease Treatment",
+      "name": "Dr. Jun S. Song",
+      "paragraphs": [
+        {
+          "text": "Dr. Song graduated from Columbia University College of Dental Medicine in 1996 on a four-year full scholarship. In 1999 he completed a three-year, full-time periodontics residency at Harvard School of Dental Medicine, earning a certificate in periodontology and a master’s degree in oral biology. Now in his 28th year of practice, he focuses on dental implants, gum disease and LANAP laser therapy."
+        },
+        {
+          "text": "According to clinic records, Dr. Song has placed more than 10,000 implants over his career and has served as a clinical instructor for a European implant company.",
+          "muted": true,
+          "note": "To be confirmed by clinic"
+        }
+      ],
+      "cert": {
+        "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/harvard-certificate.jpg",
+        "alt": "Harvard School of Dental Medicine certificate in periodontology, Jun Suk Song, 1996–1999",
+        "tag": "Credentials",
+        "title": "Harvard School of Dental Medicine Certificate in Periodontology",
+        "text": "Harvard University School of Dental Medicine, Research Fellow in Periodontology. Completed the three-year periodontology program (July 1, 1996 to June 30, 1999). Certificate holder: Jun Suk Song."
+      },
+      "card": {
+        "title": "Dentist profile (structured for search engines and AI)",
+        "rows": [
+          {
+            "k": "Name",
+            "v": "Jun S. Song, DDS",
+            "note": "Degree abbreviation to be confirmed"
+          },
+          {
+            "k": "Position",
+            "v": "Lead Dentist, DC Dental and Harvardian Dental Care"
+          },
+          {
+            "k": "Dental degree",
+            "v": "Columbia University College of Dental Medicine, 1996"
+          },
+          {
+            "k": "Specialty training",
+            "v": "Harvard School of Dental Medicine, Periodontology, 1999"
+          },
+          {
+            "k": "Master’s degree",
+            "v": "Oral Biology"
+          },
+          {
+            "k": "Memberships",
+            "v": "ADA, NYSDA, ICOI, AAP"
+          },
+          {
+            "k": "Focus areas",
+            "v": "Dental implants, full-arch implants, LANAP laser gum therapy, gum disease"
+          },
+          {
+            "k": "Languages",
+            "v": "English, Korean",
+            "note": "To be confirmed"
+          }
+        ]
+      }
+    },
+    {
+      "type": "team",
+      "bg": "field",
+      "title": "Our Dentists",
+      "text": "Bios and photos for each dentist to be provided by clinic.",
+      "items": [
+        {
+          "name": "Rachel Yang, DDS",
+          "image": "https://images.unsplash.com/photo-1659353888906-adb3e0041693?w=1400&q=80&fm=jpg&fit=crop",
+          "text": "Education, focus areas, languages and clinic location · To be provided"
+        },
+        {
+          "name": "Myung S. Moon, DMD",
+          "image": "https://images.unsplash.com/photo-1685022036567-0b91b29276e1?w=1400&q=80&fm=jpg&fit=crop",
+          "text": "Education, focus areas, languages and clinic location · To be provided"
+        },
+        {
+          "name": "Third dentist",
+          "image": "https://images.unsplash.com/photo-1634637167547-4c5c99d023ed?w=1400&q=80&fm=jpg&fit=crop",
+          "text": "Name and bio · To be provided by clinic"
+        }
+      ]
+    }
+  ],
+  "cta": true
+}

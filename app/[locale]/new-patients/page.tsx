@@ -9,6 +9,7 @@ import { Button, Badge, Card, CardHeader, CardTitle, CardDescription, CardConten
 import CTASection from '@/components/sections/CTASection';
 import HeroSection from '@/components/sections/HeroSection';
 import { HeroVariant } from '@/lib/section-variants';
+import { isSignature } from '@/lib/signature/skin';
 
 interface NewPatientsPageData {
   hero: {
@@ -132,6 +133,7 @@ export default async function NewPatientsPage({ params }: NewPatientsPageProps) 
   
   // Load page content
   const siteId = await getRequestSiteId();
+  if (await isSignature(siteId)) notFound(); // not part of the signature skin
   const content = await loadPageContent<NewPatientsPageData>('new-patients', locale, siteId);
   const layout = await loadPageContent<PageLayoutConfig>('new-patients.layout', locale, siteId);
 

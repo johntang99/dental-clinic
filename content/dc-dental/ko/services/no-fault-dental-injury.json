@@ -1,0 +1,110 @@
+{
+  "slug": "no-fault-dental-injury",
+  "order": 9,
+  "icon": "shield",
+  "featured": false,
+  "title": "No-Fault 치아 외상",
+  "hubTitle": "No-Fault 치아 외상",
+  "list": [
+    "치아 손상",
+    "부러진 치아 수복",
+    "보험 청구 지원"
+  ],
+  "seo": {
+    "title": "No-Fault 치아 외상 치료 | 플러싱 · 베이사이드 치과",
+    "description": "사고로 다친 치아는 No-Fault(교통사고·산재 보험)로 치료받으실 수 있습니다. 서류 준비와 보험 청구를 도와드려 치료에만 집중하실 수 있습니다."
+  },
+  "head": {
+    "title": "No-Fault 치아 외상",
+    "lead": "사고로 인한 치아 손상은 No-Fault(교통사고·산재 보험)로 치료받으실 수 있습니다. 서류 준비와 보험 청구를 도와드려 치료에만 집중하실 수 있도록 합니다.",
+    "image": "https://images.unsplash.com/photo-1777444969135-caf869407707?w=1400&q=80&fm=jpg&fit=crop",
+    "alt": "치과 X-ray를 확인하는 의사",
+    "icon": "shield",
+    "buttons": [
+      {
+        "text": "상담 예약",
+        "url": "/book",
+        "track": "cta_book_nofault"
+      },
+      {
+        "text": "플러싱 718-460-6868",
+        "url": "tel:7184606868",
+        "ghost": true,
+        "track": "call_flushing"
+      },
+      {
+        "text": "베이사이드 718-281-2222",
+        "url": "tel:7182812222",
+        "ghost": true,
+        "track": "call_bayside"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "cards",
+      "title": "진료 항목",
+      "cols": 3,
+      "check": true,
+      "items": [
+        {
+          "title": "치아 손상",
+          "text": "치아, 치아 뿌리, 주변 조직의 손상 정도를 평가합니다."
+        },
+        {
+          "title": "부러진 치아 수복",
+          "text": "손상 정도에 따라 충전, 크라운, 신경치료 또는 임플란트로 수복합니다."
+        },
+        {
+          "title": "보험 청구 지원",
+          "text": "진료 기록, X-ray, 치료 계획 등 청구 서류 준비를 도와드립니다."
+        }
+      ]
+    },
+    {
+      "type": "when-steps",
+      "bg": "field",
+      "whenTitle": "이럴 때 내원하세요",
+      "when": [
+        "치아가 부러지거나 깨짐",
+        "치아가 흔들리거나 위치가 바뀜",
+        "충격으로 치아가 빠짐",
+        "다친 후 치통이나 변색이 생김"
+      ],
+      "stepsTitle": "진료 과정",
+      "steps": [
+        "가능한 한 빨리 내원 검진",
+        "X-ray 촬영 및 기록",
+        "치료 계획 수립",
+        "보험 청구 지원",
+        "치료 및 재검진"
+      ]
+    },
+    {
+      "type": "faq",
+      "title": "자주 묻는 질문",
+      "text": "아래 내용은 일반적인 안내이며, 개인별 상황은 의사의 진료 결과에 따릅니다.",
+      "items": [
+        {
+          "q": "어떤 서류를 가져가야 하나요?",
+          "a": "사고 보고서와 보험 청구 관련 서류를 가져오시면 프런트 데스크에서 처리를 도와드립니다."
+        },
+        {
+          "q": "충격으로 치아가 빠졌다면 어떻게 하나요?",
+          "a": "치아의 머리 부분을 잡고(뿌리는 만지지 마세요) 우유나 생리식염수에 담가 보관한 뒤, 최대한 빨리 전화하고 내원해 주세요."
+        }
+      ]
+    },
+    {
+      "type": "related-services",
+      "bg": "field",
+      "title": "다른 진료",
+      "button": {
+        "text": "전체 진료 보기",
+        "url": "/services"
+      },
+      "limit": 4
+    }
+  ],
+  "cta": true
+}

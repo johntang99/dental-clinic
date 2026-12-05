@@ -5,15 +5,23 @@ import { BookingLookup } from '@/components/booking/BookingLookup';
 import { getRequestSiteId } from '@/lib/content';
 import { buildPageMetadata } from '@/lib/seo';
 import { Locale } from '@/lib/types';
+import { isSignature } from '@/lib/signature/skin';
+import { loadSignaturePage, signatureMetadata } from '@/lib/signature/data';
+import { SignatureStandard } from '@/components/signature/Pages';
 
 interface BookingPageProps {
   params: {
     locale: Locale;
   };
+  searchParams?: { clinic?: string };
 }
 
 export async function generateMetadata({ params }: BookingPageProps): Promise<Metadata> {
   const siteId = await getRequestSiteId();
+  if (await isSignature(siteId)) {
+    const page = await loadSignaturePage(siteId, params.locale, 'book');
+    return signatureMetadata({ siteId, locale: params.locale, slug: 'book', path: '/book', seo: page?.seo });
+  }
   return buildPageMetadata({
     siteId,
     locale: params.locale,
@@ -26,8 +34,12 @@ export async function generateMetadata({ params }: BookingPageProps): Promise<Me
   });
 }
 
-export default function BookingPage({ params }: BookingPageProps) {
+export default async function BookingPage({ params, searchParams }: BookingPageProps) {
   const { locale } = params;
+  const siteId = await getRequestSiteId();
+  if (await isSignature(siteId)) {
+    return <SignatureStandard siteId={siteId} locale={locale} page="book" extras={{ clinic: searchParams?.clinic }} />;
+  }
 
   return (
     <main className="bg-gray-50">

@@ -14,6 +14,9 @@ import CTASection from '@/components/sections/CTASection';
 import HeroSection from '@/components/sections/HeroSection';
 import { HeroVariant } from '@/lib/section-variants';
 import { CheckCircle2, MapPin, Clock } from 'lucide-react';
+import { isSignature } from '@/lib/signature/skin';
+import { signatureMetadata, loadSignaturePage, loadSignatureContext } from '@/lib/signature/data';
+import { SignatureStandard } from '@/components/signature/Pages';
 
 interface AboutPageData {
   hero: {
@@ -173,6 +176,7 @@ function isSparseAboutContent(content: AboutPageData | null): boolean {
 export async function generateMetadata({ params }: AboutPageProps): Promise<Metadata> {
   const { locale } = params;
   const siteId = await getRequestSiteId();
+  if (await isSignature(siteId)) return signatureMetadata({ siteId, locale: (params.locale as Locale), slug: 'about', path: '/about', seo: (await loadSignaturePage(siteId, (params.locale as Locale), 'about'))?.seo });
   const content = await loadPageContent<AboutPageData>('about', locale, siteId);
   const title = content?.hero?.title;
   const description = content?.hero?.description || content?.hero?.subtitle;
@@ -191,6 +195,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
   
   // Load page content
   const siteId = await getRequestSiteId();
+  if (await isSignature(siteId)) return <SignatureStandard siteId={siteId} locale={(params.locale as Locale)} page="about" />;
   let content = await loadPageContent<AboutPageData>('about', locale, siteId);
   if (isSparseAboutContent(content)) {
     try {

@@ -10,6 +10,7 @@ import { Locale } from '@/lib/types';
 import { Button, Badge, Card, CardHeader, CardTitle, CardDescription, CardContent, Icon, Tabs } from '@/components/ui';
 import CTASection from '@/components/sections/CTASection';
 import { Shield, Heart, Sparkles } from 'lucide-react';
+import { isSignature } from '@/lib/signature/skin';
 
 interface ConditionsPageData {
   layoutVariant?: 'categories-tabs' | 'category-detail-alternating';
@@ -111,6 +112,7 @@ export default async function ConditionsPage({ params }: ConditionsPageProps) {
   
   // Load page content
   const siteId = await getRequestSiteId();
+  if (await isSignature(siteId)) notFound(); // not part of the signature skin
   const content = await loadPageContent<ConditionsPageData>('conditions', locale, siteId);
   const layout = await loadPageContent<PageLayoutConfig>('conditions.layout', locale, siteId);
   const blogPosts = await loadAllItems<BlogListItem>(siteId, locale, 'blog');
