@@ -62,7 +62,17 @@ export interface SgFooter {
   quickLinks?: { title?: string; links?: Array<{ text: string; url: string }> };
   legal?: { left?: string; right?: string };
   cta?: { title?: string; text?: string; buttons?: SgButton[] };
-  reviews?: { tag?: string; title?: string; text?: string; button?: SgButton; placeholder?: string };
+  reviews?: {
+    tag?: string;
+    title?: string;
+    text?: string;
+    button?: SgButton;
+    placeholder?: string;
+    /** sample or synced reviews; when present they replace the placeholder cards */
+    items?: Array<{ name: string; text: string; rating?: number; service?: string; clinic?: string; date?: string }>;
+    interval?: number;
+    sampleNote?: string;
+  };
 }
 
 export interface SgPageHead {

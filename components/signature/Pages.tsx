@@ -296,7 +296,7 @@ export async function SignatureClinic({ siteId, locale, id }: { siteId: string; 
       </div>
       <div className="band">
         <div className="wrap">
-          <Reviews ctx={ctx} />
+          <Reviews ctx={ctx} clinic={loc.short} />
         </div>
       </div>
       <CtaBand ctx={ctx} />

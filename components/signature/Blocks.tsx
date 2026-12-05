@@ -5,6 +5,7 @@ import { localizeUrl, type SignatureContext } from '@/lib/signature/data';
 import type { SgBlock, SgButton, SgLocation, SgPost } from '@/lib/signature/types';
 import { Ic } from './Icons';
 import BookingForm from './BookingForm';
+import ReviewsCarousel from './ReviewsCarousel';
 
 export interface BlockExtras {
   /** pages/book.json `form` — labels and options for the booking block */
@@ -217,8 +218,13 @@ export function ArticleCard({ post, ctx }: { post: SgPost; ctx: Ctx }) {
   );
 }
 
-export function Reviews({ ctx, block }: { ctx: Ctx; block?: SgBlock }) {
+export function Reviews({ ctx, block, clinic }: { ctx: Ctx; block?: SgBlock; clinic?: string }) {
   const r = { ...(ctx.footer.reviews || {}), ...(block || {}) };
+  // On a clinic page show that clinic's reviews (when there are enough of them).
+  if (clinic && Array.isArray(r.items)) {
+    const own = r.items.filter((it: { clinic?: string }) => it.clinic === clinic);
+    if (own.length >= 3) r.items = own;
+  }
   return (
     <div className="rev">
       <div className="stack-txt">
@@ -238,19 +244,26 @@ export function Reviews({ ctx, block }: { ctx: Ctx; block?: SgBlock }) {
           </a>
         )}
       </div>
-      <div className="rev-cards">
-        {[92, 80, 60].map((w, i) => (
-          <div key={i}>
-            <span className="stars" style={{ fontSize: 15 }} aria-hidden="true">
-              ★★★★★
-            </span>
-            <span className="sk" style={{ width: `${w}%` }} />
-            <span className="sk" style={{ width: `${w - 12}%` }} />
-            <span className="sk" style={{ width: `${w - 32}%` }} />
-            <small style={{ display: 'block', marginTop: 12 }}>{r.placeholder}</small>
-          </div>
-        ))}
-      </div>
+      {Array.isArray(r.items) && r.items.length > 0 ? (
+        <div className="rev-right">
+          <ReviewsCarousel items={r.items} interval={r.interval} label={r.title} />
+          {r.sampleNote && <small className="rev-note">{r.sampleNote}</small>}
+        </div>
+      ) : (
+        <div className="rev-cards">
+          {[92, 80, 60].map((w, i) => (
+            <div key={i}>
+              <span className="stars" style={{ fontSize: 15 }} aria-hidden="true">
+                ★★★★★
+              </span>
+              <span className="sk" style={{ width: `${w}%` }} />
+              <span className="sk" style={{ width: `${w - 12}%` }} />
+              <span className="sk" style={{ width: `${w - 32}%` }} />
+              <small style={{ display: 'block', marginTop: 12 }}>{r.placeholder}</small>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

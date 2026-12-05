@@ -191,9 +191,17 @@ export function BookingsManager({ sites, selectedSiteId }: BookingsManagerProps)
 
   const calendarEvents = useMemo(() => {
     return bookings.map((booking) => {
-      const start = `${booking.date}T${booking.time}`;
-      const duration = booking.durationMinutes || 60;
-      const startDate = new Date(start);
+      // Slot bookings store "HH:MM"; booking requests store a time window such
+      // as "上午 9:00 – 12:00" / "9:00 AM – 12:00 PM". Use the first time in the
+      // text (shifted for afternoon markers), or an all-day event if none.
+      const details = ((booking as { details?: Record<string, unknown> }).details || {}) as Record<string, unknown>;
+      const match = String(booking.time || '').match(/(\d{1,2}):(\d{2})/);
+      let hour = match ? Number(match[1]) : NaN;
+      if (match && hour < 12 && /下午|晚上|오후|pm/i.test(String(booking.time)) && !/上午|오전|am/i.test(String(booking.time))) hour += 12;
+      const hasTime = match && hour >= 0 && hour < 24;
+      const start = hasTime ? `${booking.date}T${String(hour).padStart(2, '0')}:${match![2]}` : booking.date;
+      const duration = booking.durationMinutes || (details.kind === 'request' ? 180 : 60);
+      const startDate = new Date(hasTime ? start : `${booking.date}T09:00`);
       const endDate = new Date(startDate.getTime() + duration * 60000);
       const statusColor =
         booking.status === 'cancelled'
@@ -204,9 +212,9 @@ export function BookingsManager({ sites, selectedSiteId }: BookingsManagerProps)
       const serviceName = serviceNameById.get(booking.serviceId) || booking.serviceId;
       return {
         id: booking.id,
-        title: `${booking.name} · ${serviceName}`,
+        title: `${booking.name} · ${serviceName}${details.clinicName ? ` · ${details.clinicName}` : ''}`,
         start,
-        end: endDate.toISOString(),
+        ...(hasTime ? { end: endDate.toISOString() } : { allDay: true }),
         backgroundColor: statusColor,
         borderColor: statusColor,
         extendedProps: {

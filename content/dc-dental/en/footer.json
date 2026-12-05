@@ -63,6 +63,90 @@
       "text": "Share your experience",
       "url": "/book"
     },
-    "placeholder": "Real reviews load here"
+    "placeholder": "Real reviews load here",
+    "items": [
+      {
+        "name": "Mr. Chen",
+        "service": "Dental implants",
+        "clinic": "Flushing",
+        "rating": 5,
+        "date": "2026-11-28",
+        "text": "I had two missing back teeth for years. Dr. Song checked my gums first, then planned the implants and walked me through the 3D scan. I can finally chew on both sides again."
+      },
+      {
+        "name": "Ms. Li",
+        "service": "LANAP laser gum therapy",
+        "clinic": "Flushing",
+        "rating": 5,
+        "date": "2026-11-21",
+        "text": "My gums bled and a tooth felt loose — I thought it would have to come out. After the laser treatment I was back at work the next day, and my follow-up showed the gums healing well."
+      },
+      {
+        "name": "Grace K.",
+        "service": "Cleaning & exam",
+        "clinic": "Bayside",
+        "rating": 5,
+        "date": "2026-11-15",
+        "text": "Parking at the Bayside office is easy, and the front desk and dentist both speak Korean. My mom was calm at her very first dental visit."
+      },
+      {
+        "name": "Mrs. Wang",
+        "service": "Full-arch implants",
+        "clinic": "Flushing",
+        "rating": 5,
+        "date": "2026-11-09",
+        "text": "I wore loose dentures for ten years. With full-arch implants I can eat and talk normally again — my kids say my smile looks better than ever."
+      },
+      {
+        "name": "Mr. Zhang",
+        "service": "Root canal",
+        "clinic": "Bayside",
+        "rating": 5,
+        "date": "2026-11-02",
+        "text": "A toothache kept me up all night. They saw me the next day, the root canal was nearly painless, and the cost was explained up front."
+      },
+      {
+        "name": "Ms. Liu",
+        "service": "Clear aligners",
+        "clinic": "Flushing",
+        "rating": 5,
+        "date": "2026-10-26",
+        "text": "The aligners are easy to wear, the dentist checks my progress carefully at every visit, and the gaps between my teeth are clearly closing."
+      },
+      {
+        "name": "Mr. Park",
+        "service": "Crown",
+        "clinic": "Bayside",
+        "rating": 5,
+        "date": "2026-10-19",
+        "text": "I could explain everything in Korean, and my new crown matches the teeth next to it so well you can hardly tell."
+      },
+      {
+        "name": "Mr. Zhou",
+        "service": "No-Fault dental injury",
+        "clinic": "Flushing",
+        "rating": 5,
+        "date": "2026-10-12",
+        "text": "I broke a front tooth in a car accident. The front desk handled the No-Fault paperwork so I could just focus on treatment."
+      },
+      {
+        "name": "Ms. Huang",
+        "service": "Wisdom tooth removal",
+        "clinic": "Bayside",
+        "rating": 5,
+        "date": "2026-10-05",
+        "text": "My wisdom tooth kept getting infected. It came out with a gentle technique, the swelling was much milder than I expected, and the aftercare instructions were very clear."
+      },
+      {
+        "name": "Mr. Zhao",
+        "service": "Insurance consultation",
+        "clinic": "Flushing",
+        "rating": 5,
+        "date": "2026-09-28",
+        "text": "They checked my insurance benefits before my visit, so I knew exactly what I would pay. The prices really are affordable."
+      }
+    ],
+    "sampleNote": "Sample reviews for website testing; real reviews will sync from BAAM Review at launch.",
+    "interval": 4000
   }
 }

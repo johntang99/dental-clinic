@@ -40,6 +40,7 @@ import {
 } from '@/components/admin/panels/CaseStudiesItemPanel';
 import { CaseStudiesPanel } from '@/components/admin/panels/CaseStudiesPanel';
 import { PostsPanel } from '@/components/admin/panels/PostsPanel';
+import { SignatureFieldsForm } from '@/components/admin/panels/SignatureFieldsForm';
 import { SECTION_VARIANT_OPTIONS, SITE_SETTINGS_PATHS } from '@/components/admin/utils/editorConstants';
 import { getPathValue, toTitleCase } from '@/components/admin/utils/editorHelpers';
 
@@ -94,6 +95,31 @@ export function ContentEditor({
   const [activeTab, setActiveTab] = useState<'form' | 'json'>('form');
   const [showImagePicker, setShowImagePicker] = useState(false);
   const [imageFieldPath, setImageFieldPath] = useState<string[] | null>(null);
+  // Signature-skin sites (theme.json "skin": "signature") get the generic
+  // field form instead of the classic per-page panels.
+  const [isSignatureSite, setIsSignatureSite] = useState(false);
+  useEffect(() => {
+    let cancelled = false;
+    setIsSignatureSite(false);
+    if (!siteId) return;
+    (async () => {
+      for (const loc of ['en', 'zh', 'ko', 'es']) {
+        try {
+          const res = await fetch(`/api/admin/content/file?siteId=${siteId}&locale=${loc}&path=theme.json`);
+          if (!res.ok) continue;
+          const payload = await res.json();
+          const theme = JSON.parse(payload.content || '{}');
+          if (!cancelled) setIsSignatureSite(theme?.skin === 'signature');
+          return;
+        } catch {
+          // try next locale
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [siteId]);
   const [markdownPreview, setMarkdownPreview] = useState<Record<string, boolean>>({});
   const [seoPopulating, setSeoPopulating] = useState(false);
   const [importing, setImporting] = useState(false);
@@ -2398,7 +2424,7 @@ export function ContentEditor({
             <div className="text-sm text-gray-500">Loading…</div>
           ) : (
             <div className="space-y-2">
-              {isServicesItemsMode && activeFile ? (
+              {isServicesItemsMode && activeFile && !isSignatureSite ? (
                 <ServicesModuleList
                   servicesPageFile={servicesPageFile}
                   servicesLayoutFile={servicesLayoutFile}
@@ -2489,7 +2515,7 @@ export function ContentEditor({
                     <div className="text-xs opacity-70">{file.path}</div>
                     {fileFilter === 'blog' && file.publishDate && (
                       <div className="text-[11px] text-gray-500 mt-1">
-                        {new Date(file.publishDate).toLocaleDateString(
+                        {new Date(/^\d{4}-\d{2}-\d{2}$/.test(file.publishDate) ? `${file.publishDate}T12:00:00` : file.publishDate).toLocaleDateString(
                           locale === 'zh' ? 'zh-CN' : 'en-US',
                           { year: 'numeric', month: 'short', day: 'numeric' }
                         )}
@@ -2674,6 +2700,15 @@ export function ContentEditor({
                   Invalid JSON. Switch to JSON tab to fix.
                 </div>
               )}
+
+              {isSignatureSite && formData ? (
+                <SignatureFieldsForm
+                  data={formData}
+                  onChange={updateFormValue}
+                  openImagePicker={openImagePicker}
+                />
+              ) : (
+              <>
 
               {isSeoFile && formData && (
                 <SeoPanel
@@ -2980,6 +3015,8 @@ export function ContentEditor({
                 <div className="text-sm text-gray-500">
                   No schema panels available for this file yet. Use the JSON tab.
                 </div>
+              )}
+              </>
               )}
             </div>
           ) : (isServiceCategorySelected && selectedServiceCategory) ||

@@ -361,3 +361,20 @@
 .sg form.bk .seg input{width:auto;min-height:0;padding:0;border:0;flex:none}
 .sg .fh-txt .btn.fh-ghost{background:transparent;color:#fff;border-color:#ffffff99}
 .sg .fh-txt.tone-light .btn.fh-ghost{color:var(--pine);border-color:var(--pine)}
+/* reviews carousel */
+.sg .rev-right{min-width:0;display:flex;flex-direction:column;gap:10px}
+.sg .rev-viewport{overflow:hidden;--per:3;--gap:12px}
+.sg .rev-track{display:flex;gap:var(--gap);transform:translateX(calc(var(--i) * -1 * (100% + var(--gap)) / var(--per)));transition:transform .6s ease}
+.sg .rev-card{flex:0 0 calc((100% - (var(--per) - 1) * var(--gap)) / var(--per));margin:0;border-radius:14px;background:var(--field);padding:16px;font-size:14px;color:var(--mute);min-height:190px;display:flex;flex-direction:column;gap:8px}
+.sg .rev-card .stars{font-size:15px}
+.sg .rev-card blockquote{margin:0;color:var(--ink);line-height:1.65;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.sg .rev-card figcaption{margin-top:auto;font-size:13px}
+.sg .rev-card figcaption b{color:var(--ink)}
+.sg .rev-card figcaption small{display:block;color:var(--mute);margin-top:2px}
+.sg .rev-dots{display:flex;gap:6px;justify-content:center;margin-top:6px}
+.sg .rev-dots span{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.sg .rev-dots span.on{background:var(--pine);width:18px;border-radius:3px}
+.sg .rev-note{font-size:12px;color:var(--mute);text-align:center}
+@media(max-width:1100px){.sg .rev-viewport{--per:2}}
+@media(max-width:640px){.sg .rev-viewport{--per:1}}
+@media(prefers-reduced-motion:reduce){.sg .rev-track{transition:none}}
