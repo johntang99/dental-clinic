@@ -125,6 +125,11 @@ async function sendEmails({
     return;
   }
   const resend = new Resend(apiKey);
+  // RESEND_FROM is shared by every site ("Name <address>"). Keep its verified
+  // address but show the clinic the patient booked as the sender name.
+  const address = from.match(/<([^>]+)>/)?.[1] || from.trim();
+  const senderName = (clinic.brand || clinic.name || '').replace(/["<>]/g, '').trim();
+  const sender = senderName ? `${senderName} <${address}>` : from;
   const d = booking.details as Record<string, string>;
   const values = { name: booking.name, clinic: clinic.name, phone: clinic.phone || '', date: booking.date, time: d.timeWindow };
   const rows: Array<[string | undefined, string | undefined]> = [
@@ -148,14 +153,14 @@ async function sendEmails({
   const subject = fill(form.emailSubject, values) || `Booking request · ${clinic.name}`;
 
   try {
-    await resend.emails.send({ from, to: booking.email, subject, text: patientText });
+    await resend.emails.send({ from: sender, to: booking.email, subject, text: patientText });
   } catch (error) {
     console.warn('Booking request patient email failed:', error);
   }
   if (adminRecipients.length) {
     try {
       await resend.emails.send({
-        from,
+        from: sender,
         to: adminRecipients,
         reply_to: booking.email,
         subject: `[New booking request] ${clinic.name} · ${booking.date} ${d.timeWindow || ''} · ${booking.name}`,
