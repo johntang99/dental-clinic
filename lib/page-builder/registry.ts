@@ -50,6 +50,19 @@ const HERO_VARIANTS: VariantDef[] = [
   v('smile-draw', '微笑动画', 'Smile animation', '微笑线条动画 + 漂浮元素', 'Animated smile line with floating shapes'),
 ];
 
+// Service catalog ("all services" section) — components/sections/ServiceCatalog.tsx.
+// Shared by classic services pages and the signature services-hub block.
+const CATALOG_VARIANTS = [
+  v('icon-cards', '图标卡片', 'Icon cards', '图标 + 名称 + 项目要点，三列', 'Icon, name and bullet points, 3 columns'),
+  v('photo-cards', '照片卡片', 'Photo cards', '每项一张照片卡片', 'One photo card per service'),
+  v('compact-list', '简洁列表', 'Compact list', '两列清单，适合项目很多', 'Two-column list, good for many services'),
+  v('alternating', '图文交替', 'Alternating rows', '大图与文字左右交替', 'Large photo and text, alternating sides'),
+  v('featured', '重点 + 其他', 'Featured + rest', '重点项目大卡片，其余小方块', 'Featured services large, the rest as tiles'),
+  v('category-detail', '分类图文详情', 'Category detail', '按分类：分类介绍 + 每项详细说明', 'By category: intro + detailed rows'),
+  v('category-tabs', '分类标签页', 'Category tabs', '按分类切换标签', 'Tabs by category'),
+  v('accordion', '折叠列表', 'Accordion', '点击展开每项说明', 'Click a service to expand'),
+];
+
 export const SECTION_TYPES: Record<string, SectionTypeDef> = {
   // ── classic sections ────────────────────────────────────────────────
   hero: { label: { zh: '首屏大图', en: 'Hero' }, desc: { zh: '页面最上方的大标题和图片', en: 'Top of the page: headline and photo' }, variants: HERO_VARIANTS, defaultVariant: 'split-photo-right' },
@@ -158,7 +171,12 @@ export const SECTION_TYPES: Record<string, SectionTypeDef> = {
     variants: [v('categories-tabs', '分类标签页', 'Category tabs'), v('category-detail-alternating', '分类图文交替', 'Alternating categories')],
     defaultVariant: 'categories-tabs',
   },
-  servicesList: { label: { zh: '服务列表', en: 'Services list' }, desc: { zh: '按分类展示全部服务', en: 'All services by category' } },
+  servicesList: {
+    label: { zh: '服务列表', en: 'Services list' },
+    desc: { zh: '全部服务项目，可选多种排版', en: 'All services, several layouts' },
+    variants: CATALOG_VARIANTS,
+    defaultVariant: 'category-detail',
+  },
   faq: { label: { zh: '常见问题', en: 'FAQ' } },
   generic: { label: { zh: '内容', en: 'Content' } },
   seo: { label: { zh: 'SEO 搜索设置', en: 'SEO' }, desc: { zh: '搜索结果里显示的标题和描述', en: 'Title and description shown in search results' } },
@@ -171,7 +189,12 @@ export const SECTION_TYPES: Record<string, SectionTypeDef> = {
   programs: { label: { zh: '特色项目', en: 'Featured programs' } },
   doctor: { label: { zh: '医生介绍', en: 'Doctor' } },
   'services-grid': { label: { zh: '服务网格', en: 'Services grid' } },
-  'services-hub': { label: { zh: '服务总览', en: 'Services hub' } },
+  'services-hub': {
+    label: { zh: '服务总览', en: 'Services hub' },
+    desc: { zh: '全部服务项目（内容来自各服务页），可选多种排版', en: 'All services (from the service pages), several layouts' },
+    variants: CATALOG_VARIANTS,
+    defaultVariant: 'icon-cards',
+  },
   'related-services': { label: { zh: '其他服务', en: 'Related services' } },
   clinics: { label: { zh: '诊所卡片', en: 'Clinics' } },
   reviews: { label: { zh: '患者评价', en: 'Reviews' }, desc: { zh: '评价内容在网站设置-页脚', en: 'Review items live in footer settings' } },
@@ -260,7 +283,7 @@ export const CLASSIC_PAGES: Record<string, ClassicPageDef> = {
     sections: [
       s('hero', 'hero', ['hero'], 'auto'),
       s('overview', 'intro', ['overview'], 'auto'),
-      s('services', 'servicesList', ['servicesList', 'categories', 'trustBar']),
+      s('services', 'servicesList', ['servicesList', 'categories', 'trustBar'], [['servicesList', 'variant']]),
       s('faq', 'faq', ['faq']),
       s('relatedReading', 'generic', ['relatedReading']),
       s('cta', 'cta', ['cta'], 'auto'),

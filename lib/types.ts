@@ -560,16 +560,8 @@ export interface ServicesPage {
     subtitle?: string;
   };
   servicesList?: {
-    variant?:
-      | 'grid-cards'
-      | 'grid-cards-2x'
-      | 'grid-cards-3x'
-      | 'featured-large'
-      | 'list-horizontal'
-      | 'accordion'
-      | 'tabs'
-      | 'detail-alternating'
-      | 'detail-image-right';
+    /** ServiceCatalog variant (components/sections/ServiceCatalog.tsx) */
+    variant?: string;
     title?: string;
     subtitle?: string;
     badge?: string;

@@ -52,3 +52,16 @@ layout effect) so the preview can find them.
   drafts in memory.
 - Preview: `?__preview_site=<id>&__draft=1` → middleware sets `x-preview-draft` → `loadContent`
   returns the admin's own draft for that file (same session/site checks as the preview switch).
+
+## Services section variants (shared)
+`components/sections/ServiceCatalog.tsx` (+ `styles/service-catalog.css`) renders the "all services"
+section for every site and skin. Callers map their own data to `CatalogItem` / `CatalogCategory`:
+- classic services page: `servicesList.items` + `categories` + service detail files; variant in
+  `servicesList.variant` (default `category-detail`, the original Hu Lin look).
+- signature `services-hub` block: the site's service files (`hubTitle`, `list`, `head.image/lead`,
+  `tag`, `featured`); variant in the block's `variant` (default `icon-cards`, the original DC look).
+
+Variants: `icon-cards`, `photo-cards`, `compact-list`, `alternating`, `featured` (flagged services,
+else the first two), `category-detail`, `category-tabs`, `accordion` (the category ones fall back to a
+flat list when a site has no categories). Colours follow the skin's CSS variables.
+Signature blocks whose type has variants get a variant picker automatically (`blocks[i].variant`).

@@ -166,6 +166,7 @@ export function signatureSections(content: any): BuilderSection[] {
       removable: true,
       anchor: `block-${i}`,
       paths: [['blocks', String(i)]],
+      variantPaths: SECTION_TYPES[b?.type]?.variants ? [['blocks', String(i), 'variant']] : undefined,
       blockIndex: i,
     });
   });

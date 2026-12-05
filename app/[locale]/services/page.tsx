@@ -1,9 +1,6 @@
 import { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
 import { getRequestSiteId, loadAllItems, loadPageContent } from '@/lib/content';
 import { buildFaqSchema } from '@/lib/structured-data';
 import { buildPageMetadata } from '@/lib/seo';
@@ -11,6 +8,7 @@ import { ServicesPage, Locale } from '@/lib/types';
 import { Badge, Card, CardHeader, CardTitle, CardDescription, CardContent, Icon, Accordion } from '@/components/ui';
 import CTASection from '@/components/sections/CTASection';
 import ServicesSection from '@/components/sections/ServicesSection';
+import ServiceCatalog, { catalogLabels, isCatalogVariant } from '@/components/sections/ServiceCatalog';
 import HeroSection from '@/components/sections/HeroSection';
 import { HeroVariant } from '@/lib/section-variants';
 import { Award, Users, Shield } from 'lucide-react';
@@ -43,14 +41,6 @@ const trustIconMap = {
   Users,
   Shield,
 } as const;
-
-function normalizeMarkdown(text: string) {
-  return text
-    .replace(/\r\n/g, '\n')
-    .replace(/\|\s+\|(?=(?:-+:?|:?-+|[A-Za-z0-9"']))/g, '|\n|')
-    .replace(/([^\n])\n-\s+/g, '$1\n\n- ')
-    .replace(/([^\n])\n\*\s+/g, '$1\n\n- ');
-}
 
 export async function generateMetadata({ params }: ServicesPageProps): Promise<Metadata> {
   const { locale } = params;
@@ -129,16 +119,11 @@ export default async function ServicesPageComponent({ params }: ServicesPageProp
     };
   });
   const categories = (content as any).categories || [];
-  const layoutVariant = (content as any).layoutVariant || 'category-detail-alternating';
   const sortedCategories = [...categories].sort((a: any, b: any) => {
     const aOrder = Number.isFinite(Number(a.order)) ? Number(a.order) : Number.MAX_SAFE_INTEGER;
     const bOrder = Number.isFinite(Number(b.order)) ? Number(b.order) : Number.MAX_SAFE_INTEGER;
     return aOrder - bOrder;
   });
-  const servicesByCategory = sortedCategories.map((category: any) => ({
-    ...category,
-    services: services.filter((s: any) => s.category === category.id),
-  }));
   const blogBySlug = new Map(blogPosts.map((post) => [post.slug, post]));
   const preferredSlugs = content.relatedReading?.preferredSlugs || [];
   const preferredPosts = preferredSlugs
@@ -262,7 +247,7 @@ export default async function ServicesPageComponent({ params }: ServicesPageProp
       )}
 
       {/* Services by Category */}
-      {isEnabled('services') && categories.length > 0 && services.length > 0 && (
+      {isEnabled('services') && services.length > 0 && (
         <div style={sectionStyle('services')} data-section="services">
           {/* Section Header */}
           <section className="pt-16 lg:pt-24 pb-8 bg-white">
@@ -281,184 +266,39 @@ export default async function ServicesPageComponent({ params }: ServicesPageProp
             </div>
           </section>
 
-          {/* Category Sections with alternating backgrounds */}
-          {servicesByCategory
-            .filter((categoryGroup: any) => categoryGroup.services.length > 0)
-            .map((categoryGroup: any, categoryIndex: number) => {
-              const categoryImage =
-                categoryGroup.image ||
-                categoryGroup.services.find((s: any) => Boolean(s.image))?.image;
-              const imageOnRight = categoryIndex % 2 === 0;
-              const isEven = categoryIndex % 2 === 0;
-
-              return (
-                <section
-                  key={categoryGroup.id}
-                  id={categoryGroup.id}
-                  className={`py-16 lg:py-20 scroll-mt-20 ${
-                    isEven
-                      ? 'bg-white'
-                      : 'bg-gradient-to-b from-gray-100 to-gray-200/60'
-                  }`}
-                >
-                  <div className="container mx-auto px-4">
-                    <div className="max-w-6xl mx-auto">
-                      {/* Category Header — image + description zig-zag */}
-                      <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center mb-12">
-                        <div className={imageOnRight ? 'lg:order-1' : 'lg:order-2'}>
-                          <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-semibold text-primary uppercase tracking-wider mb-5">
-                            <Icon name={categoryGroup.icon as any} size="sm" />
-                            <span>{categoryGroup.name}</span>
-                          </div>
-                          <h3 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-3">
-                            {categoryGroup.name}
-                          </h3>
-                          {categoryGroup.subtitle && (
-                            <p className="text-base font-medium text-primary/80 mb-4">
-                              {categoryGroup.subtitle}
-                            </p>
-                          )}
-                          <div className="prose prose-sm max-w-none text-gray-600 leading-relaxed">
-                            <ReactMarkdown
-                              remarkPlugins={[remarkGfm]}
-                              components={{
-                                ul: (props) => <ul className="list-disc pl-5" {...props} />,
-                                ol: (props) => <ol className="list-decimal pl-5" {...props} />,
-                              }}
-                            >
-                              {normalizeMarkdown(String(categoryGroup.description || ''))}
-                            </ReactMarkdown>
-                          </div>
-                        </div>
-                        <div className={imageOnRight ? 'lg:order-2' : 'lg:order-1'}>
-                          {categoryImage ? (
-                            <div className="rounded-2xl overflow-hidden shadow-lg ring-1 ring-black/5">
-                              <Image
-                                src={categoryImage}
-                                alt={categoryGroup.name}
-                                width={1200}
-                                height={780}
-                                className="w-full h-auto object-cover"
-                              />
-                            </div>
-                          ) : (
-                            <div className="rounded-2xl overflow-hidden border border-gray-200 bg-gradient-to-br from-gray-50 to-white aspect-[16/10] flex items-center justify-center">
-                              <Icon name={categoryGroup.icon as any} className="text-primary" />
-                            </div>
-                          )}
-                        </div>
-                      </div>
-
-                      {/* Service Cards */}
-                      <div className="grid gap-4">
-                        {categoryGroup.services.map((service: any) => {
-                          const benefits = Array.isArray(service.benefits) ? service.benefits : [];
-                          const whatToExpect = typeof service.whatToExpect === 'string' ? service.whatToExpect : '';
-                          const hasBenefits = benefits.length > 0;
-                          const hasWhatToExpect = whatToExpect.length > 0;
-                          const hasDetails = hasBenefits || hasWhatToExpect;
-                          const cardBg = isEven
-                            ? 'bg-gray-50/70 border-gray-100 hover:bg-white'
-                            : 'bg-white border-gray-100';
-
-                          return (
-                            <div
-                              key={service.id}
-                              className={`${cardBg} border rounded-xl p-6 shadow-sm hover:shadow-lg hover:border-primary/20 transition-all duration-300`}
-                            >
-                              <div className={`grid ${hasDetails ? 'lg:grid-cols-3' : ''} gap-6`}>
-                                {/* Column 1: Title & Description */}
-                                <div className="lg:col-span-1">
-                                  <div className="flex items-center gap-3 mb-3">
-                                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-                                      <Icon name={service.icon as any} className="text-primary" size="sm" />
-                                    </div>
-                                    <Link href={`/${locale}${service.link}`} className="group">
-                                      <h4 className="text-lg font-bold text-gray-900 group-hover:text-primary transition-colors">
-                                        {service.title}
-                                      </h4>
-                                    </Link>
-                                  </div>
-                                  {service.image ? (
-                                    <div className="flex gap-3">
-                                      <div className="w-24 h-24 rounded-lg overflow-hidden flex-shrink-0 ring-1 ring-black/5">
-                                        <Image
-                                          src={service.image}
-                                          alt={service.title}
-                                          width={96}
-                                          height={96}
-                                          className="w-full h-full object-cover"
-                                        />
-                                      </div>
-                                      <p className="text-gray-600 text-sm leading-relaxed">
-                                        {service.shortDescription}
-                                      </p>
-                                    </div>
-                                  ) : (
-                                    <p className="text-gray-600 text-sm leading-relaxed">
-                                      {service.shortDescription}
-                                    </p>
-                                  )}
-                                </div>
-
-                                {/* Column 2: Key Benefits */}
-                                {hasBenefits && (
-                                  <div className="lg:border-l lg:border-gray-200 lg:pl-6">
-                                    <h5 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">
-                                      {locale === 'en' ? 'Key Benefits' : '主要优势'}
-                                    </h5>
-                                    <div className="space-y-2">
-                                      {benefits.slice(0, 4).map((benefit: string, idx: number) => (
-                                        <div key={idx} className="flex items-start gap-2">
-                                          <Icon name="Check" className="text-primary mt-0.5 flex-shrink-0" size="sm" />
-                                          <span className="text-sm text-gray-700">{benefit}</span>
-                                        </div>
-                                      ))}
-                                    </div>
-                                  </div>
-                                )}
-
-                                {/* Column 3: What to Expect + CTA */}
-                                {hasWhatToExpect && (
-                                  <div className="lg:border-l lg:border-gray-200 lg:pl-6 flex flex-col">
-                                    <h5 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">
-                                      {locale === 'en' ? 'What to Expect' : '服务简介'}
-                                    </h5>
-                                    <p className="text-sm text-gray-600 leading-relaxed mb-4 line-clamp-3 flex-1">
-                                      {whatToExpect}
-                                    </p>
-                                    <Link
-                                      href={`/${locale}${service.link}`}
-                                      className="inline-flex items-center gap-1 text-primary font-semibold text-sm hover:text-primary-dark transition-colors group"
-                                    >
-                                      <span>{locale === 'en' ? 'Learn More' : '了解更多'}</span>
-                                      <Icon name="ChevronRight" size="sm" className="group-hover:translate-x-0.5 transition-transform" />
-                                    </Link>
-                                  </div>
-                                )}
-
-                                {/* Fallback link when no details */}
-                                {!hasDetails && (
-                                  <div className="flex items-center">
-                                    <Link
-                                      href={`/${locale}${service.link}`}
-                                      className="inline-flex items-center gap-1 text-primary font-semibold text-sm hover:text-primary-dark transition-colors group"
-                                    >
-                                      <span>{locale === 'en' ? 'Learn More' : '了解更多'}</span>
-                                      <Icon name="ChevronRight" size="sm" className="group-hover:translate-x-0.5 transition-transform" />
-                                    </Link>
-                                  </div>
-                                )}
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  </div>
-                </section>
-              );
-            })}
+          <section className="pb-16 lg:pb-24 bg-white">
+            <div className="container mx-auto px-4">
+              <div className="max-w-6xl mx-auto">
+                <ServiceCatalog
+                  variant={isCatalogVariant(servicesList?.variant) ? servicesList.variant : 'category-detail'}
+                  labels={catalogLabels(locale)}
+                  categories={sortedCategories.map((c: any) => ({
+                    id: c.id,
+                    name: c.name,
+                    subtitle: c.subtitle,
+                    description: c.description ? String(c.description) : undefined,
+                    image: c.image,
+                    icon: c.icon ? <Icon name={c.icon as any} size="sm" /> : undefined,
+                  }))}
+                  items={services
+                    .filter((sv: any) => !categories.length || categories.some((c: any) => c.id === sv.category))
+                    .map((sv: any) => ({
+                      key: sv.id || sv.title,
+                      title: sv.title,
+                      href: `/${locale}${sv.link}`,
+                      icon: sv.icon ? <Icon name={sv.icon as any} size="sm" /> : undefined,
+                      image: sv.image,
+                      description: sv.shortDescription,
+                      bullets: Array.isArray(sv.benefits) ? sv.benefits.slice(0, 4) : undefined,
+                      detail: typeof sv.whatToExpect === 'string' ? sv.whatToExpect : undefined,
+                      tag: sv.tag,
+                      featured: Boolean(sv.featured),
+                      category: sv.category,
+                    }))}
+                />
+              </div>
+            </div>
+          </section>
         </div>
       )}
 

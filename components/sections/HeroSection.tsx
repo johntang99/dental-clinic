@@ -254,7 +254,7 @@ export default function HeroSection({
     case 'photo-background':
       return (
         <>
-          <section className={cn('relative min-h-[600px] md:min-h-[700px] pb-16', className)}>
+          <section className={cn('relative min-h-[600px] md:min-h-[700px] pb-16 overflow-x-clip', className)}>
             {/* Background Image */}
             {(image || useGalleryBackground) && (
               <>

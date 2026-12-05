@@ -102,6 +102,22 @@ const THUMBS: Record<string, Shape[]> = {
   'categoriesLayout:category-detail-alternating': [['i', 8, 6, 46, 28], ['t', 60, 10, 52, 18], ['t', 8, 44, 52, 18], ['i', 66, 40, 46, 28]],
 };
 
+// service catalog — same pictures for the classic services list and the signature hub
+const CATALOG_THUMBS: Record<string, Shape[]> = {
+  'icon-cards': [...title, ...[0, 1, 2].flatMap((i) => [['c', 8 + i * 36, 22, 32, 46], ['b', 12 + i * 36, 26, 6, 6], ['t', 12 + i * 36, 36, 22, 3], ['t', 12 + i * 36, 42, 18, 14]] as Shape[])],
+  'photo-cards': [...title, ...imgCards(3, 22, 48)],
+  'compact-list': [...title, ...[0, 1, 2, 3].flatMap((r) => [0, 1].flatMap((c) => [['b', 8 + c * 54, 24 + r * 12, 6, 6], ['t', 18 + c * 54, 25 + r * 12, 36, 3], ['c', 8 + c * 54, 33 + r * 12, 50, 0.5]] as Shape[]))],
+  alternating: [['i', 8, 6, 46, 28], ['h', 62, 10, 34, 4], ['t', 62, 17, 48, 10], ['b', 62, 29, 18, 5], ['h', 8, 46, 34, 4], ['t', 8, 53, 48, 10], ['b', 8, 65, 18, 5], ['i', 66, 42, 46, 28]],
+  featured: [...title, ['c', 8, 22, 51, 32], ['i', 10, 24, 47, 18], ['c', 61, 22, 51, 32], ['i', 63, 24, 47, 18], ...cards(4, 58, 12)],
+  'category-detail': [['i', 64, 4, 48, 26], ['h', 8, 8, 40, 5], ['t', 8, 16, 48, 12], ['c', 8, 36, 104, 16], ['t', 12, 41, 28, 6], ['t', 46, 41, 28, 6], ['t', 80, 41, 28, 6], ['c', 8, 55, 104, 16], ['t', 12, 60, 28, 6], ['t', 46, 60, 28, 6], ['t', 80, 60, 28, 6]],
+  'category-tabs': [...title, ['b', 22, 22, 22, 6], ['c', 49, 22, 22, 6], ['c', 76, 22, 22, 6], ...cards(3, 34, 34)],
+  accordion: [...title, ['c', 16, 22, 88, 9], ['c', 16, 33, 88, 22], ['t', 22, 39, 60, 10], ['c', 16, 57, 88, 9], ['c', 16, 68, 88, 6]],
+};
+for (const [variant, shapes] of Object.entries(CATALOG_THUMBS)) {
+  THUMBS[`servicesList:${variant}`] = shapes;
+  THUMBS[`services-hub:${variant}`] = shapes;
+}
+
 const GENERIC: Shape[] = [...title, ['t', 16, 24, 88, 40]];
 
 export function hasThumb(type: string, variant: string) {

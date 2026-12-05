@@ -6,6 +6,7 @@ import type { SgBlock, SgButton, SgLocation, SgPost } from '@/lib/signature/type
 import { Ic } from './Icons';
 import BookingForm from './BookingForm';
 import ReviewsCarousel from './ReviewsCarousel';
+import ServiceCatalog, { catalogLabels, isCatalogVariant, type CatalogItem } from '@/components/sections/ServiceCatalog';
 
 export interface BlockExtras {
   /** pages/book.json `form` — labels and options for the booking block */
@@ -444,33 +445,30 @@ function renderBlock(b: SgBlock, ctx: Ctx, key: number): ReactNode {
         </Band>
       );
 
-    case 'services-hub':
+    case 'services-hub': {
+      const variant = isCatalogVariant(b.variant) ? b.variant : 'icon-cards';
+      const items: CatalogItem[] = ctx.services.map((s) => ({
+        key: s.slug,
+        title: s.hubTitle || s.title,
+        href: localizeUrl(`/services/${s.slug}`, locale),
+        icon: <Ic name={s.icon} />,
+        image: s.head?.image,
+        description: s.head?.lead,
+        bullets: s.list,
+        tag: s.tag ? `${s.tag}${b.tagSuffix ?? ui.featuredSuffix}` : undefined,
+        featured: Boolean(s.featured),
+      }));
       return (
         <Band key={key} bg={b.bg}>
-          <div className="g3">
-            {ctx.services.map((s) => (
-              <a key={s.slug} className="card svc-card svc-full" href={localizeUrl(`/services/${s.slug}`, locale)}>
-                <Ic name={s.icon} />
-                {s.tag && (
-                  <span className="tag" style={{ position: 'absolute', top: 24, right: 24 }}>
-                    {s.tag}
-                    {b.tagSuffix ?? ui.featuredSuffix}
-                  </span>
-                )}
-                <h3>{s.hubTitle || s.title}</h3>
-                {s.list?.length ? (
-                  <ul>
-                    {s.list.map((x) => (
-                      <li key={x}>{x}</li>
-                    ))}
-                  </ul>
-                ) : null}
-                <span className="more">{ui.more}</span>
-              </a>
-            ))}
-          </div>
+          <SecH title={b.title} text={b.text} locale={locale} />
+          <ServiceCatalog
+            variant={variant}
+            items={items}
+            labels={{ ...catalogLabels(locale), more: ui.more.replace(/\s*→\s*$/, '') }}
+          />
         </Band>
       );
+    }
 
     case 'related-services': {
       const others = ctx.services
