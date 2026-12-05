@@ -9,7 +9,7 @@ import { Badge, Card, CardHeader, CardTitle, CardDescription, CardContent, Icon,
 import CTASection from '@/components/sections/CTASection';
 import ServicesSection from '@/components/sections/ServicesSection';
 import ServiceCatalog, { catalogLabels, isCatalogVariant } from '@/components/sections/ServiceCatalog';
-import HeroSection from '@/components/sections/HeroSection';
+import HeroSection from '@/components/sections/Hero';
 import { HeroVariant } from '@/lib/section-variants';
 import { Award, Users, Shield } from 'lucide-react';
 import { isSignature } from '@/lib/signature/skin';

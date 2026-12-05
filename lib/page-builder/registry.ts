@@ -40,6 +40,7 @@ const v = (id: string, zh: string, en: string, dzh?: string, den?: string): Vari
 });
 
 const HERO_VARIANTS: VariantDef[] = [
+  v('photo-rotate', '照片轮播', 'Photo slideshow', '整屏照片轮流切换，每张可配不同文字', 'Full-bleed photos that rotate, each with its own text'),
   v('centered', '居中大图', 'Centered', '文字居中，背景图片', 'Centered text over a background'),
   v('split-photo-right', '左文右图', 'Split · photo right', '左边文字，右边照片', 'Text left, photo right'),
   v('split-photo-left', '左图右文', 'Split · photo left', '左边照片，右边文字', 'Photo left, text right'),
@@ -141,7 +142,7 @@ export const SECTION_TYPES: Record<string, SectionTypeDef> = {
     defaultVariant: 'cards',
   },
   cta: {
-    label: { zh: '预约号召栏', en: 'Call to action' },
+    label: { zh: '预约栏', en: 'Booking bar' },
     variants: [
       v('centered', '居中', 'Centered'),
       v('split', '图文分栏', 'Split'),
@@ -187,9 +188,8 @@ export const SECTION_TYPES: Record<string, SectionTypeDef> = {
   seo: { label: { zh: 'SEO 搜索设置', en: 'SEO' }, desc: { zh: '搜索结果里显示的标题和描述', en: 'Title and description shown in search results' } },
 
   // ── signature blocks (DC-style pages; more variants arrive in Phase 3) ──
-  'sg-hero': { label: { zh: '首屏轮播', en: 'Hero slideshow' }, desc: { zh: '全屏照片轮播，每张配文字', en: 'Full-bleed rotating photos with text' }, variants: [v('photo-rotate', '照片轮播', 'Photo rotate')], defaultVariant: 'photo-rotate' },
   'sg-head': { label: { zh: '页面标题区', en: 'Page header' }, desc: { zh: '页面顶部标题、导语和按钮', en: 'Page title, lead and buttons' } },
-  'sg-cta': { label: { zh: '预约栏', en: 'Booking bar' }, desc: { zh: '页面底部预约号召（内容在网站设置-页脚）', en: 'Booking call to action (text set in footer settings)' } },
+  'sg-cta': { label: { zh: '预约栏', en: 'Booking bar' }, desc: { zh: '页面底部预约号召（文字在网站设置-页脚，所有页面共用）', en: 'Booking call to action (text set once in footer settings)' } },
   stats: { label: { zh: '数据栏', en: 'Stats' } },
   programs: { label: { zh: '特色项目', en: 'Featured programs' } },
   doctor: { label: { zh: '医生介绍', en: 'Doctor' } },

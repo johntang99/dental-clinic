@@ -5,7 +5,7 @@ import { getRequestSiteId, loadPageContent, loadSiteInfo } from '@/lib/content';
 import { buildPageMetadata } from '@/lib/seo';
 import { Locale, SiteInfo } from '@/lib/types';
 import CTASection from '@/components/sections/CTASection';
-import HeroSection from '@/components/sections/HeroSection';
+import HeroSection from '@/components/sections/Hero';
 import { HeroVariant } from '@/lib/section-variants';
 import { isSignature } from '@/lib/signature/skin';
  

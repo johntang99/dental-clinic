@@ -11,7 +11,7 @@ import { getSiteDisplayName, toTelLink } from '@/lib/siteInfo';
 import { resolveMediaUrl } from '@/lib/media-url';
 import { Button, Badge, Card, CardHeader, CardTitle, CardDescription, CardContent, Icon } from '@/components/ui';
 import CTASection from '@/components/sections/CTASection';
-import HeroSection from '@/components/sections/HeroSection';
+import HeroSection from '@/components/sections/Hero';
 import { HeroVariant } from '@/lib/section-variants';
 import { CheckCircle2, MapPin, Clock } from 'lucide-react';
 import { isSignature } from '@/lib/signature/skin';

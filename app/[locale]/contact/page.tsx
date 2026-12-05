@@ -7,7 +7,7 @@ import { buildPageMetadata } from '@/lib/seo';
 import { Locale } from '@/lib/types';
 import { Button, Badge, Icon, Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui';
 import ContactForm from '@/components/ContactForm';
-import HeroSection from '@/components/sections/HeroSection';
+import HeroSection from '@/components/sections/Hero';
 import { HeroVariant } from '@/lib/section-variants';
 import { isSignature } from '@/lib/signature/skin';
 import { redirect } from 'next/navigation';

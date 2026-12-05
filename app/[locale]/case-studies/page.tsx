@@ -8,7 +8,7 @@ import { buildPageMetadata } from '@/lib/seo';
 import { Locale } from '@/lib/types';
 import { Badge, Card, Icon, Tabs } from '@/components/ui';
 import CTASection from '@/components/sections/CTASection';
-import HeroSection from '@/components/sections/HeroSection';
+import HeroSection from '@/components/sections/Hero';
 import { HeroVariant } from '@/lib/section-variants';
 import { isSignature } from '@/lib/signature/skin';
 import { signatureMetadata, loadSignaturePage, loadSignatureContext } from '@/lib/signature/data';

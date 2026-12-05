@@ -269,6 +269,8 @@ export default async function LocaleLayout({
         {physicianSchema && (
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pruneSchema(physicianSchema)) }} />
         )}
+        {/* Theme colours for shared section layouts (e.g. hero layouts other than the slideshow) */}
+        {theme && <style dangerouslySetInnerHTML={{ __html: themeStyle }} />}
         <SignatureShell ctx={ctx} theme={theme} supportedLocales={activeLocales}>
           {children}
         </SignatureShell>

@@ -73,3 +73,19 @@ The same variants are used by:
 - classic home `services` (`ServicesSection`): a shared variant renders ServiceCatalog; the older
   values (`grid-cards-3x`, `detail-alternating`…) still render their original design. The picker
   lists an older style (marked 旧版) only while the section still uses it (`VariantDef.legacy`).
+
+## Hero layouts (shared)
+`components/sections/Hero.tsx` is the hero for every site and page model; one list of 11 layouts
+(`HERO_VARIANTS`): `photo-rotate` (slideshow, `components/signature/HeroRotate.tsx`) plus the 10
+`HeroSection` layouts. Content shape is converted when a site picks a layout from the other family:
+- signature `hero.slides[]` → first slide's text, every slide's photo (`classicFromSlides`).
+- classic flat fields → one slide per photo (`image` + `gallery`), same text (`slidesFromClassic`).
+
+On signature sites the HeroSection layouts sit in `.hx`, which the skin's element rules skip
+(`:where(:not(.hx *))` in `styles/signature.css`); the theme's `--primary`… variables are injected
+for them. On classic sites the slideshow sits in `.fhx` (`styles/hero-rotate.css`).
+
+## Booking bar
+Signature pages list 预约栏 on every page (pinned bottom); hiding it removes `cta` from the page,
+showing it (eye icon or 添加 Add) sets `cta: true`. Its text is in footer settings, shared by all pages.
+Classic pages use their `cta` section (per-page text, 4 layouts).

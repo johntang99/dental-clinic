@@ -150,7 +150,7 @@ export function classicLayoutFrom(sections: BuilderSection[], previous: LayoutFi
 export function signatureSections(content: any): BuilderSection[] {
   const out: BuilderSection[] = [...seoSection(content)];
   if (content?.hero) {
-    out.push({ key: 'hero', type: 'sg-hero', hidden: false, movable: false, hideable: false, removable: false, anchor: 'hero', paths: [['hero']], variantPaths: [['hero', 'variant']], pinned: 'top' });
+    out.push({ key: 'hero', type: 'hero', hidden: false, movable: false, hideable: false, removable: false, anchor: 'hero', paths: [['hero']], variantPaths: [['hero', 'variant']], pinned: 'top' });
   }
   if (content?.head) {
     out.push({ key: 'head', type: 'sg-head', hidden: false, movable: false, hideable: false, removable: false, anchor: 'head', paths: [['head']], pinned: 'top' });
@@ -170,9 +170,9 @@ export function signatureSections(content: any): BuilderSection[] {
       blockIndex: i,
     });
   });
-  if (content?.cta) {
-    out.push({ key: 'cta', type: 'sg-cta', hidden: false, movable: false, hideable: false, removable: false, anchor: 'cta', paths: [['cta']], pinned: 'bottom' });
-  }
+  // Booking bar: always listed so it can be switched on for any page; its text
+  // lives in footer settings (shared by every page), the page only says yes/no.
+  out.push({ key: 'cta', type: 'sg-cta', hidden: !content?.cta, movable: false, hideable: true, removable: false, anchor: 'cta', paths: [['cta']], pinned: 'bottom' });
   const known = new Set(['seo', 'hero', 'head', 'blocks', 'cta']);
   for (const k of Object.keys(content || {})) {
     if (!known.has(k)) out.push({ ...genericFor(k), pinned: 'bottom' });
@@ -194,6 +194,14 @@ export function setBlockHidden(content: any, index: number, hidden: boolean) {
   else delete b.hidden;
   blocks[index] = b;
   return { ...content, blocks };
+}
+
+/** Signature booking bar on/off (page.cta). */
+export function setCtaShown(content: any, shown: boolean) {
+  const next = { ...content };
+  if (shown) next.cta = true;
+  else delete next.cta;
+  return next;
 }
 
 export function removeBlock(content: any, index: number) {

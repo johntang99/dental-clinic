@@ -1,0 +1,79 @@
+/* Hero "photo-rotate" (components/signature/HeroRotate.tsx) outside the signature
+   skin. Signature sites style it from signature.css (.sg); classic sites wrap it
+   in .fhx, which maps the classic theme colours onto the same tokens.
+   Rules below are copied from signature.css with .sg -> .fhx. */
+.fhx{--pine:var(--primary,#1f6f5c);--pine-deep:var(--primary-dark,#14503f);--gold:var(--secondary,#c9a227);
+  --cu:var(--secondary-dark,#9a7812);--accent-text:var(--secondary-light,#e3c770);--ink:#1f2937;--mute:#4b5563;
+  --line:#e5e7eb;--onp:#fff;--font-display-sg:var(--font-display,inherit)}
+.fhx,.fhx *{box-sizing:border-box}
+.fhx p{margin:0}
+.fhx .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.fhx .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:1.5px solid var(--pine);background:var(--pine);color:var(--onp);font-weight:700;text-decoration:none;cursor:pointer;font-size:16px;white-space:nowrap}
+.fhx .btn svg,.fhx .ic{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.fhx .fh-h,.fhx .creds b,.fhx .fh-cap b{font-family:var(--font-display-sg)}
+.fhx .fh-h{color:inherit;margin-top:0}
+.fhx .creds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:6px}
+.fhx .creds div{padding:14px 12px 14px 0}
+.fhx .creds div+div{padding-left:14px;border-left:1px solid var(--line)}
+.fhx .creds b{display:block;font-family:"Noto Serif SC",serif;font-size:clamp(22px,2.4vw,30px);color:var(--ink);line-height:1.2}
+.fhx .creds span{font-size:13px;color:var(--mute);line-height:1.4;display:block}
+.fhx .fh{position:relative;overflow:hidden;display:grid;align-items:center;min-height:max(640px,min(calc(100svh - 118px),940px));color:#fff;background-color:#24181a;transition:color 1.2s ease,background-color 1.2s ease}
+.fhx .fh[data-tone=light]{color:var(--ink);background-color:#f7f4f1}
+.fhx .fh-bg{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.fhx .fh-bg.on{opacity:1}
+.fhx .fh-bg>img,.fhx .fh-bg>svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.fhx .fh-bg::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none}
+.fhx .fh-bg.tone-light{background:#f7f4f1}
+.fhx .fh-bg.tone-light::after{background:linear-gradient(90deg,#f6f8f8d9 0%,#f6f8f8b3 38%,#f6f8f800 56%);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);-webkit-mask-image:linear-gradient(90deg,#000 0,#000 44%,transparent 57%);mask-image:linear-gradient(90deg,#000 0,#000 44%,transparent 57%)}
+.fhx .fh-bg.tone-dark{background:#24181a}
+.fhx .fh-bg.tone-dark::after{background:linear-gradient(90deg,#24181af0 0%,#24181ab0 36%,#24181a00 58%)}
+.fhx .fh-cap{position:absolute;right:max(5vw,16px);bottom:26px;z-index:2;font-size:13px;color:#e8ddd5;text-align:right;line-height:1.5;background:#0000004d;padding:6px 14px;border-radius:12px}
+.fhx .fh-cap b{display:block;font-size:17px;color:#fff}
+.fhx .fh-bg.tone-light .fh-cap{color:var(--mute);background:#ffffffc8}
+.fhx .fh-bg.tone-light .fh-cap b{color:var(--ink)}
+.fhx .fh-in{position:relative;z-index:2;width:100%;max-width:1240px;margin:0 auto;padding-block:72px 110px;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.fhx .fh-slides{display:grid}
+.fhx .fh-txt{grid-area:1/1;max-width:520px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .9s ease,transform .9s ease,visibility 0s linear .9s}
+.fhx .fh-txt.on{opacity:1;visibility:visible;transform:none;transition:opacity .9s ease .35s,transform .9s ease .35s,visibility 0s}
+.fhx .fh-txt>.kick{margin-bottom:22px;font-weight:700;font-size:15px;color:var(--accent-text)}
+.fhx .fh-txt>.fh-h{margin-bottom:26px;font-size:clamp(30px,3.3vw,46px);line-height:1.38;font-weight:900;letter-spacing:.01em}
+.fhx .fh-txt .fh-h span{display:block;margin-block:2px;color:var(--accent-text)}
+.fhx .fh-txt>.fh-lead{margin-bottom:34px;font-size:16.5px;line-height:1.9;color:#ece4e1;max-width:30em}
+.fhx .fh-txt>.row{margin-bottom:44px}
+.fhx .fh-btn{background:#fff;color:#1E1E1E;border-color:#fff}
+.fhx .fh-ghost{background:transparent;color:#fff;border-color:#ffffff99}
+.fhx .fh-creds{border-top:1px solid color-mix(in srgb,var(--gold) 70%,transparent);border-bottom:0;margin-top:0;max-width:460px}
+.fhx .fh-creds div{padding-top:16px;padding-bottom:0}
+.fhx .fh-creds div+div{border-color:#ffffff38}
+.fhx .fh-creds b{color:#fff;font-size:clamp(20px,1.8vw,24px);font-weight:700}
+.fhx .fh-creds span{color:#e2d8d4;font-size:12.5px;margin-top:4px;opacity:.85;white-space:pre-line}
+.fhx .fh-txt.tone-light>.kick{color:var(--cu)}
+.fhx .fh-txt.tone-light .fh-h span{color:var(--pine)}
+.fhx .fh-txt.tone-light>.fh-lead{color:#3f5558}
+.fhx .fh-txt.tone-light .fh-btn{background:var(--pine);color:#fff;border-color:var(--pine)}
+.fhx .fh-txt.tone-light .fh-ghost{color:var(--pine);border-color:var(--pine)}
+.fhx .fh-txt.tone-light .fh-creds div+div{border-color:color-mix(in srgb,var(--ink) 19%,transparent)}
+.fhx .fh-txt.tone-light .fh-creds b{color:var(--ink)}
+.fhx .fh-txt.tone-light .fh-creds span{color:var(--mute)}
+.fhx .fh-txt.tone-light .fh-creds div:nth-child(2) b{color:var(--cu)}
+.fhx .fh-sw{position:absolute;z-index:3;left:max(5vw,16px);bottom:22px;display:flex;align-items:center;gap:4px;flex-wrap:wrap;background:color-mix(in srgb,var(--ink) 80%,transparent);backdrop-filter:blur(8px);padding:4px;border-radius:999px;font-size:13px;color:#e9dcd8}
+.fhx .fh-sw span{padding:0 8px 0 10px}
+.fhx .fh-sw button{position:relative;overflow:hidden;border:0;background:none;color:#e9dcd8;font:inherit;padding:5px 12px;border-radius:999px;cursor:pointer;min-height:32px}
+.fhx .fh-sw button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:700}
+.fhx .fh-sw button[aria-pressed=true]::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;background:var(--pine);transform-origin:left;animation:fhxbar var(--dur,6.5s) linear forwards}
+.fhx .fh.paused .fh-sw button::after{animation-play-state:paused}
+@keyframes fhxbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.fhx .fh-bg,.fhx .fh,.fhx .fh-txt{transition:none!important;transform:none}.fhx .fh-sw button::after{display:none}}
+@media(max-width:860px){
+ .fhx .fh{align-items:end;min-height:0}
+ .fhx .fh-in{padding-top:min(104vw,460px);padding-bottom:84px}
+ .fhx .fh-bg>img{inset:0 0 auto 0;height:min(112vw,480px);-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 72%,transparent 100%)}
+ .fhx .fh-bg>svg{height:min(110vw,500px);bottom:auto;-webkit-mask-image:none;mask-image:none}
+ .fhx .fh-cap{display:none}
+ .fhx .fh-bg.tone-light::after{-webkit-backdrop-filter:none;backdrop-filter:none;-webkit-mask-image:none;mask-image:none;background:linear-gradient(180deg,#f7f4f100 0,#f7f4f100 min(80vw,360px),#f7f4f1 min(108vw,470px))}
+ .fhx .fh-bg.tone-dark::after{background:linear-gradient(180deg,#24181a00 0,#24181a00 min(76vw,350px),#24181a min(104vw,470px))}
+ .fhx .fh-sw{left:16px;right:16px;justify-content:center;bottom:16px}
+ .fhx .fh-sw span{display:none}}
+@media(max-width:600px){.fhx .fh-lead br{display:none}}
+.fhx .fh-txt .btn.fh-ghost{background:transparent;color:#fff;border-color:#ffffff99}
+.fhx .fh-txt.tone-light .btn.fh-ghost{color:var(--pine);border-color:var(--pine)}

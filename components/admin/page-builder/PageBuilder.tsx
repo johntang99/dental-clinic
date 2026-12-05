@@ -12,6 +12,7 @@ import {
   classicLayoutFrom,
   getAt,
   insertBlock,
+  setCtaShown,
   moveBlock,
   removeBlock,
   sectionsFor,
@@ -199,6 +200,10 @@ export default function PageBuilder({
   const toggleHidden = (sec: BuilderSection) => {
     if (model === 'signature' && sec.blockIndex !== undefined) {
       setContent(setBlockHidden(content, sec.blockIndex, !sec.hidden));
+      return;
+    }
+    if (model === 'signature' && sec.key === 'cta') {
+      setContent(setCtaShown(content, sec.hidden));
       return;
     }
     const movable = sections.filter((s) => s.movable).map((s) => (s.key === sec.key ? { ...s, hidden: !s.hidden } : s));
@@ -426,6 +431,7 @@ export default function PageBuilder({
     ? (getAt(content, current.variantPaths[0]) as string) || ''
     : '';
   const hiddenClassic = model === 'classic' ? sections.filter((s) => s.movable && s.hidden) : [];
+  const ctaOff = model === 'signature' ? sections.find((s) => s.key === 'cta' && s.hidden) : undefined;
 
   return (
     <div className="-mx-6 -my-6 flex h-[calc(100vh-64px)] flex-col bg-gray-50">
@@ -763,6 +769,23 @@ export default function PageBuilder({
                   新版块会复制本网站已有的同类版块作为起点，插入到当前选中版块之后。New sections start as a copy of one already on this site and go after the selected section.
                 </p>
                 <div className="grid gap-2 sm:grid-cols-2">
+                  {ctaOff && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        toggleHidden(ctaOff);
+                        setSelected('cta');
+                        setShowLibrary(false);
+                      }}
+                      className="flex items-center gap-3 rounded-lg border border-gray-200 p-2 text-left hover:border-blue-400"
+                    >
+                      <VariantThumb type="sg-cta" className="w-24 shrink-0 rounded" />
+                      <span>
+                        <span className="block text-sm font-medium">{SECTION_TYPES['sg-cta'].label.zh}</span>
+                        <span className="block text-xs text-gray-400">{SECTION_TYPES['sg-cta'].label.en} · 放在页面底部 Goes at the bottom</span>
+                      </span>
+                    </button>
+                  )}
                   {libraryItems.map(({ from, block }) => (
                     <button
                       key={block.type}

@@ -6,7 +6,8 @@ import { loadSignatureContext, loadSignaturePage, localizeUrl, type SignatureCon
 import type { SgPageHead, SgPage } from '@/lib/signature/types';
 import type { Locale } from '@/lib/types';
 import Blocks, { Btn, CtaBand, FaqSchema, Ph, Reviews, mapsUrl, type BlockExtras } from './Blocks';
-import HeroRotate, { type HeroSlide } from './HeroRotate';
+import type { HeroSlide } from './HeroRotate';
+import Hero from '@/components/sections/Hero';
 import MapSvg from './MapSvg';
 import { Ic } from './Icons';
 
@@ -62,10 +63,25 @@ export async function SignatureHome({ siteId, locale }: { siteId: string; locale
     <>
       {slides.length > 0 && (
         <div data-section="hero" style={{ display: 'contents' }}>
-          <HeroRotate slides={slides} interval={hero.interval} label={hero.label} switcherLabel={ctx.ui.carousel} />
+          <Hero
+            skin="signature"
+            variant={hero.variant || 'photo-rotate'}
+            slides={slides}
+            interval={hero.interval}
+            rotateLabel={hero.label}
+            switcherLabel={ctx.ui.carousel}
+            tagline=""
+            description=""
+            priority
+          />
         </div>
       )}
       <Blocks blocks={page.blocks} ctx={ctx} />
+      {page.cta && (
+        <div data-section="cta" style={{ display: 'contents' }}>
+          <CtaBand ctx={ctx} />
+        </div>
+      )}
     </>
   );
 }

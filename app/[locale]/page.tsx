@@ -4,7 +4,8 @@ import { type Locale } from '@/lib/i18n';
 import { getRequestSiteId, loadPageContent, loadSiteInfo, loadContent, loadAllItems } from '@/lib/content';
 import { buildPageMetadata } from '@/lib/seo';
 import type { SiteInfo, BlogPost } from '@/lib/types';
-import HeroSection, { CredentialsSection } from '@/components/sections/HeroSection';
+import { CredentialsSection } from '@/components/sections/HeroSection';
+import Hero from '@/components/sections/Hero';
 import TestimonialsSection from '@/components/sections/TestimonialsSection';
 import HowItWorksSection from '@/components/sections/HowItWorksSection';
 import ConditionsSection from '@/components/sections/ConditionsSection';
@@ -211,7 +212,7 @@ export default async function HomePage({ params }: PageProps) {
     switch (sectionId) {
       case 'hero':
         return (
-          <HeroSection
+          <Hero
             variant={hero.variant}
             businessName={heroBusinessName}
             tagline={hero.tagline}

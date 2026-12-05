@@ -33,7 +33,7 @@ const THUMBS: Record<string, Shape[]> = {
   'hero:gallery-background': [['p', 0, 0, 120, 76], ['x', 10, 26, 54, 6], ['b', 10, 40, 26, 7], ['o', 50, 66, 20, 4]],
   'hero:gallery-screenwide-top': [['i', 0, 0, 120, 40], ['o', 50, 34, 20, 4], ['h', 8, 46, 60, 5], ['t', 8, 54, 70, 8]],
   'hero:smile-draw': [['h', 8, 20, 46, 6], ['t', 8, 30, 46, 12], ['b', 8, 48, 22, 7], ['c', 66, 16, 44, 44]],
-  'sg-hero:photo-rotate': [['p', 0, 0, 120, 76], ['x', 10, 22, 50, 6], ['x', 10, 32, 40, 3], ['b', 10, 42, 24, 7], ['o', 10, 64, 40, 4]],
+  'hero:photo-rotate': [['p', 0, 0, 120, 76], ['x', 10, 22, 50, 6], ['x', 10, 32, 40, 3], ['b', 10, 42, 24, 7], ['o', 10, 64, 40, 4]],
   // testimonials / reviews
   'testimonials:carousel': [...title, ...cards(3, 24, 38), ['o', 50, 67, 20, 4]],
   'testimonials:grid': [...title, ...cards(3, 22, 22), ...cards(3, 48, 22)],
