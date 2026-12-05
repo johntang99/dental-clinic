@@ -236,7 +236,7 @@ export default async function ServicesPageComponent({ params }: ServicesPageProp
 
       {/* Overview Section */}
       {isEnabled('overview') && (
-        <section className="py-16 lg:py-24 bg-white" style={sectionStyle('overview')}>
+        <section className="py-16 lg:py-24 bg-white" style={sectionStyle('overview')} data-section="overview\">
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto">
             <p className="text-lg text-gray-700 leading-relaxed mb-12">
@@ -263,7 +263,7 @@ export default async function ServicesPageComponent({ params }: ServicesPageProp
 
       {/* Services by Category */}
       {isEnabled('services') && categories.length > 0 && services.length > 0 && (
-        <div style={sectionStyle('services')}>
+        <div style={sectionStyle('services')} data-section="services\">
           {/* Section Header */}
           <section className="pt-16 lg:pt-24 pb-8 bg-white">
             <div className="container mx-auto px-4">
@@ -464,7 +464,7 @@ export default async function ServicesPageComponent({ params }: ServicesPageProp
 
       {/* FAQ Section */}
       {isEnabled('faq') && (
-        <section className="py-16 lg:py-24 bg-white" style={sectionStyle('faq')}>
+        <section className="py-16 lg:py-24 bg-white" style={sectionStyle('faq')} data-section="faq\">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto">
             <div className="text-center mb-12">
@@ -492,7 +492,7 @@ export default async function ServicesPageComponent({ params }: ServicesPageProp
       {isEnabled('relatedReading') && relatedPosts.length > 0 && (
         <section
           className="py-16 lg:py-24 bg-gradient-to-br from-backdrop-secondary to-white"
-          style={sectionStyle('relatedReading')}
+          style={sectionStyle('relatedReading')} data-section="relatedReading\"
         >
           <div className="container mx-auto px-4">
             <div className="max-w-6xl mx-auto">
@@ -544,7 +544,7 @@ export default async function ServicesPageComponent({ params }: ServicesPageProp
 
       {/* CTA Section */}
       {isEnabled('cta') && (
-        <div style={sectionStyle('cta')}>
+        <div style={sectionStyle('cta')} data-section="cta\">
           <CTASection
             title={cta.title}
             subtitle={cta.subtitle}

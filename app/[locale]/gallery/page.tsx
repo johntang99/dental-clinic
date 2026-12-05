@@ -122,7 +122,7 @@ interface PageLayoutConfig {
       {isEnabled('galleryGrid') && (
         <section
           className="py-16 px-4 bg-gradient-to-b from-white to-gray-50"
-          style={sectionStyle('galleryGrid')}
+          style={sectionStyle('galleryGrid')} data-section="galleryGrid\"
         >
          <div className="container mx-auto max-w-7xl">
            <div className="text-center mb-8">
@@ -139,7 +139,7 @@ interface PageLayoutConfig {
  
        {/* Visit Information */}
       {isEnabled('visitInfo') && (
-        <section className="py-20 px-4 bg-gray-50" style={sectionStyle('visitInfo')}>
+        <section className="py-20 px-4 bg-gray-50" style={sectionStyle('visitInfo')} data-section="visitInfo\">
          <div className="container mx-auto max-w-5xl">
            <div className="text-center mb-12">
              <h2 className="text-heading font-bold text-gray-900 mb-4">
@@ -239,7 +239,7 @@ interface PageLayoutConfig {
  
        {/* CTA Section */}
       {isEnabled('cta') && (
-        <div style={sectionStyle('cta')}>
+        <div style={sectionStyle('cta')} data-section="cta\">
           <CTASection
             title={cta.title}
             subtitle={cta.description}

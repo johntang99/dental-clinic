@@ -1,0 +1,698 @@
+'use client';
+
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { SignatureFieldsForm, labelFor } from '@/components/admin/panels/SignatureFieldsForm';
+import { ImagePickerModal } from '@/components/admin/ImagePickerModal';
+import VariantThumb from './VariantThumb';
+import { PAGE_LABELS, SECTION_TYPES, pagePath } from '@/lib/page-builder/registry';
+import {
+  type BuilderSection,
+  type LayoutFile,
+  type PageModel,
+  classicLayoutFrom,
+  getAt,
+  insertBlock,
+  moveBlock,
+  removeBlock,
+  sectionsFor,
+  setAt,
+  setBlockHidden,
+} from '@/lib/page-builder/model';
+
+interface SiteOption {
+  id: string;
+  name: string;
+  defaultLocale?: string;
+  supportedLocales?: string[];
+}
+
+type Device = 'desktop' | 'tablet' | 'phone';
+const DEVICE_WIDTH: Record<Device, number> = { desktop: 1280, tablet: 820, phone: 390 };
+const DEVICE_LABEL: Record<Device, string> = { desktop: '电脑 Desktop', tablet: '平板 Tablet', phone: '手机 Phone' };
+const LOCALE_LABEL: Record<string, string> = { zh: '中文', en: 'English', ko: '한국어', es: 'Español' };
+const PAGE_ORDER = ['home', 'about', 'services', 'team', 'case-studies', 'blog', 'insurance', 'pricing', 'new-patients', 'contact', 'book', 'gallery', 'conditions'];
+
+async function fetchJsonFile(siteId: string, locale: string, path: string): Promise<any | null> {
+  const res = await fetch(`/api/admin/content/file?siteId=${encodeURIComponent(siteId)}&locale=${locale}&path=${encodeURIComponent(path)}`);
+  if (!res.ok) return null;
+  const payload = await res.json();
+  try {
+    return payload?.content ? JSON.parse(payload.content) : null;
+  } catch {
+    return null;
+  }
+}
+
+async function saveJsonFile(siteId: string, locale: string, path: string, data: unknown) {
+  const res = await fetch('/api/admin/content/file', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ siteId, locale, path, content: JSON.stringify(data, null, 2) }),
+  });
+  if (!res.ok) {
+    const payload = await res.json().catch(() => ({}));
+    throw new Error(payload?.message || `Save failed (${res.status})`);
+  }
+}
+
+const pageLabel = (slug: string) => {
+  const l = PAGE_LABELS[slug];
+  return l ? `${l.zh} ${l.en}` : slug;
+};
+
+export default function PageBuilder({
+  sites,
+  initialSiteId,
+  initialLocale,
+  initialPage,
+}: {
+  sites: SiteOption[];
+  initialSiteId: string;
+  initialLocale: string;
+  initialPage?: string;
+}) {
+  const [siteId, setSiteId] = useState(initialSiteId);
+  const site = sites.find((s) => s.id === siteId);
+  const siteLocales = site?.supportedLocales?.length ? site.supportedLocales : [site?.defaultLocale || 'en'];
+  const [locale, setLocale] = useState(siteLocales.includes(initialLocale) ? initialLocale : siteLocales[0]);
+  const [model, setModel] = useState<PageModel>('classic');
+  const [pages, setPages] = useState<string[]>([]);
+  const [slug, setSlug] = useState(initialPage || 'home');
+  const [content, setContent] = useState<any>(null);
+  const [layout, setLayout] = useState<LayoutFile | null>(null);
+  const [savedContent, setSavedContent] = useState('');
+  const [savedLayout, setSavedLayout] = useState('');
+  const [selected, setSelected] = useState<string>('');
+  const [device, setDevice] = useState<Device>('desktop');
+  const [status, setStatus] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [previewNonce, setPreviewNonce] = useState(0);
+  const [showLibrary, setShowLibrary] = useState(false);
+  const [libraryItems, setLibraryItems] = useState<Array<{ from: string; block: any }> | null>(null);
+  const [confirmRemove, setConfirmRemove] = useState<string>('');
+  const [imagePath, setImagePath] = useState<string[] | null>(null);
+
+  const dirtyContent = content !== null && JSON.stringify(content) !== savedContent;
+  const dirtyLayout = model === 'classic' && layout !== null && JSON.stringify(layout) !== savedLayout;
+  const dirty = dirtyContent || dirtyLayout;
+
+  // keep the URL shareable (site / language / page)
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    url.searchParams.set('siteId', siteId);
+    url.searchParams.set('locale', locale);
+    url.searchParams.set('page', slug);
+    window.history.replaceState(null, '', url.toString());
+  }, [siteId, locale, slug]);
+
+  useEffect(() => {
+    const warn = (e: BeforeUnloadEvent) => {
+      if (dirty) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    };
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [dirty]);
+
+  // site → model (theme skin) + page list
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const theme = await fetchJsonFile(siteId, locale, 'theme.json');
+      const res = await fetch(`/api/admin/content/files?siteId=${encodeURIComponent(siteId)}&locale=${locale}`);
+      const payload = res.ok ? await res.json() : { files: [] };
+      if (cancelled) return;
+      const found: string[] = (payload.files || [])
+        .map((f: { path: string }) => f.path)
+        .filter((p: string) => /^pages\/[^/]+\.json$/.test(p) && !p.endsWith('.layout.json'))
+        .map((p: string) => p.slice(6, -5));
+      const unique = Array.from(new Set(found)).sort((a, b) => {
+        const ia = PAGE_ORDER.indexOf(a);
+        const ib = PAGE_ORDER.indexOf(b);
+        return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b);
+      });
+      setModel(theme?.skin === 'signature' ? 'signature' : 'classic');
+      setPages(unique);
+      setSlug((cur) => (unique.includes(cur) ? cur : unique[0] || 'home'));
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [siteId, locale]);
+
+  // page → content (+ layout)
+  const loadPage = useCallback(async () => {
+    setStatus('');
+    setContent(null);
+    setLibraryItems(null);
+    const [c, l] = await Promise.all([
+      fetchJsonFile(siteId, locale, `pages/${slug}.json`),
+      model === 'classic' ? fetchJsonFile(siteId, locale, `pages/${slug}.layout.json`) : Promise.resolve(null),
+    ]);
+    setContent(c || {});
+    setSavedContent(JSON.stringify(c || {}));
+    setLayout(l);
+    setSavedLayout(JSON.stringify(l));
+  }, [siteId, locale, slug, model]);
+
+  useEffect(() => {
+    if (pages.includes(slug)) loadPage();
+  }, [pages, slug, loadPage]);
+
+  const sections = useMemo(
+    () => (content ? sectionsFor(model, slug, content, layout) : []),
+    [model, slug, content, layout]
+  );
+  useEffect(() => {
+    if (!sections.find((s) => s.key === selected)) {
+      setSelected(sections.find((s) => s.key !== 'seo')?.key || sections[0]?.key || '');
+    }
+  }, [sections, selected]);
+  const current = sections.find((s) => s.key === selected) || null;
+
+  const guardSwitch = (fn: () => void) => {
+    if (dirty && !window.confirm('有未保存的修改，确定离开？ You have unsaved changes — leave anyway?')) return;
+    fn();
+  };
+
+  // ── edits ────────────────────────────────────────────────────────────
+  const writeLayout = (next: BuilderSection[]) => setLayout(classicLayoutFrom(next, layout));
+
+  const move = (sec: BuilderSection, dir: -1 | 1) => {
+    if (model === 'signature' && sec.blockIndex !== undefined) {
+      const to = sec.blockIndex + dir;
+      if (to < 0 || to >= (content.blocks || []).length) return;
+      setContent(moveBlock(content, sec.blockIndex, to));
+      setSelected(`block-${to}`);
+      return;
+    }
+    const movable = sections.filter((s) => s.movable);
+    const i = movable.findIndex((s) => s.key === sec.key);
+    const j = i + dir;
+    if (j < 0 || j >= movable.length) return;
+    const next = [...movable];
+    [next[i], next[j]] = [next[j], next[i]];
+    writeLayout(next);
+  };
+
+  const toggleHidden = (sec: BuilderSection) => {
+    if (model === 'signature' && sec.blockIndex !== undefined) {
+      setContent(setBlockHidden(content, sec.blockIndex, !sec.hidden));
+      return;
+    }
+    const movable = sections.filter((s) => s.movable).map((s) => (s.key === sec.key ? { ...s, hidden: !s.hidden } : s));
+    writeLayout(movable);
+  };
+
+  const remove = (sec: BuilderSection) => {
+    if (sec.blockIndex === undefined) return;
+    setContent(removeBlock(content, sec.blockIndex));
+    setConfirmRemove('');
+  };
+
+  const setVariant = (sec: BuilderSection, variant: string) => {
+    let next = content;
+    for (const p of sec.variantPaths || []) {
+      if (getAt(next, p.slice(0, -1)) === undefined && p.length > 1) continue;
+      next = setAt(next, p, variant);
+    }
+    setContent(next);
+  };
+
+  const updateField = (base: string[], path: string[], value: unknown) => {
+    setContent((prev: any) => setAt(prev, [...base, ...path], value));
+  };
+
+  const openLibrary = async () => {
+    setShowLibrary(true);
+    if (model !== 'signature' || libraryItems) return;
+    // Starting points = one example of each block type used on this site.
+    const found = new Map<string, { from: string; block: any }>();
+    for (const p of pages) {
+      const c = p === slug ? content : await fetchJsonFile(siteId, locale, `pages/${p}.json`);
+      for (const b of c?.blocks || []) {
+        if (b?.type && !found.has(b.type)) found.set(b.type, { from: p, block: b });
+      }
+    }
+    setLibraryItems(Array.from(found.values()));
+  };
+
+  const addBlock = (block: any) => {
+    const at = current?.blockIndex !== undefined ? current.blockIndex + 1 : (content.blocks || []).length;
+    setContent(insertBlock(content, block, at));
+    setSelected(`block-${at}`);
+    setShowLibrary(false);
+  };
+
+  const save = async () => {
+    setBusy(true);
+    setStatus('保存中… Saving…');
+    try {
+      if (dirtyContent) await saveJsonFile(siteId, locale, `pages/${slug}.json`, content);
+      if (dirtyLayout && layout) await saveJsonFile(siteId, locale, `pages/${slug}.layout.json`, layout);
+      setSavedContent(JSON.stringify(content));
+      setSavedLayout(JSON.stringify(layout));
+      setPreviewNonce((n) => n + 1);
+      setStatus('已保存，预览已更新 Saved — preview updated');
+    } catch (e: any) {
+      setStatus(`保存失败 Save failed: ${e?.message || e}`);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const discard = () => {
+    setContent(JSON.parse(savedContent || '{}'));
+    setLayout(savedLayout ? JSON.parse(savedLayout) : null);
+    setStatus('已撤销未保存的修改 Changes discarded');
+  };
+
+  // ── preview ──────────────────────────────────────────────────────────
+  const previewSrc = `/${locale}${pagePath(slug)}?__preview_site=${encodeURIComponent(siteId)}&__pv=${previewNonce}`;
+  const frameRef = useRef<HTMLIFrameElement>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const [boxWidth, setBoxWidth] = useState(600);
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setBoxWidth(el.clientWidth));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const frameWidth = DEVICE_WIDTH[device];
+  const scale = Math.min(1, boxWidth / frameWidth);
+
+  const focusPreview = useCallback(
+    (anchor?: string, smooth = true) => {
+      const doc = frameRef.current?.contentDocument;
+      if (!doc) return;
+      doc.querySelectorAll('[data-pb-focus]').forEach((el) => {
+        (el as HTMLElement).style.outline = '';
+        el.removeAttribute('data-pb-focus');
+      });
+      if (!anchor) return;
+      const wrap = doc.querySelector(`[data-section="${anchor}"]`);
+      const target = (wrap?.firstElementChild as HTMLElement | null) || null;
+      if (!target) return;
+      target.setAttribute('data-pb-focus', '1');
+      target.style.outline = '3px solid #2563eb';
+      target.style.outlineOffset = '-3px';
+      target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    },
+    []
+  );
+
+  const onFrameLoad = () => {
+    const doc = frameRef.current?.contentDocument;
+    if (!doc) return;
+    // Preview is for looking: links and forms inside it do nothing.
+    doc.addEventListener(
+      'click',
+      (e) => {
+        if ((e.target as HTMLElement)?.closest?.('a,button[type="submit"]')) e.preventDefault();
+      },
+      true
+    );
+    doc.addEventListener('submit', (e) => e.preventDefault(), true);
+    focusPreview(current?.anchor, false);
+    // images/fonts shift the layout while loading — settle on the section again
+    window.setTimeout(() => focusPreview(anchorRef.current, false), 900);
+  };
+
+  const anchorRef = useRef<string | undefined>(undefined);
+  anchorRef.current = current?.anchor;
+
+  useEffect(() => {
+    focusPreview(current?.anchor);
+  }, [current?.anchor, focusPreview]);
+
+  // new device width reflows the page: scroll back to the selected section
+  useEffect(() => {
+    const t = window.setTimeout(() => focusPreview(anchorRef.current, false), 400);
+    return () => window.clearTimeout(t);
+  }, [device, boxWidth, focusPreview]);
+
+  // ── render ───────────────────────────────────────────────────────────
+  const typeDef = current ? SECTION_TYPES[current.type] : undefined;
+  const currentVariant = current?.variantPaths
+    ? (getAt(content, current.variantPaths[0]) as string) || ''
+    : '';
+  const hiddenClassic = model === 'classic' ? sections.filter((s) => s.movable && s.hidden) : [];
+
+  return (
+    <div className="-mx-6 -my-6 flex h-[calc(100vh-64px)] flex-col bg-gray-50">
+      {/* top bar */}
+      <div className="flex flex-wrap items-center gap-2 border-b border-gray-200 bg-white px-4 py-2.5">
+        <select
+          aria-label="网站 Site"
+          className="rounded-md border border-gray-200 px-2 py-1.5 text-sm"
+          value={siteId}
+          onChange={(e) =>
+            guardSwitch(() => {
+              const next = sites.find((s) => s.id === e.target.value);
+              setSiteId(e.target.value);
+              const locs = next?.supportedLocales?.length ? next.supportedLocales : [next?.defaultLocale || 'en'];
+              setLocale(locs.includes(locale) ? locale : next?.defaultLocale || locs[0]);
+            })
+          }
+        >
+          {sites.map((s) => (
+            <option key={s.id} value={s.id}>
+              {s.name}
+            </option>
+          ))}
+        </select>
+        <div className="flex rounded-md border border-gray-200 bg-gray-50 p-0.5">
+          {siteLocales.map((l) => (
+            <button
+              key={l}
+              type="button"
+              onClick={() => guardSwitch(() => setLocale(l))}
+              className={`rounded px-2.5 py-1 text-xs ${l === locale ? 'bg-white font-semibold text-gray-900 shadow-sm' : 'text-gray-500'}`}
+            >
+              {LOCALE_LABEL[l] || l}
+            </button>
+          ))}
+        </div>
+        <select
+          aria-label="页面 Page"
+          className="rounded-md border border-gray-200 px-2 py-1.5 text-sm"
+          value={slug}
+          onChange={(e) => guardSwitch(() => setSlug(e.target.value))}
+        >
+          {pages.map((p) => (
+            <option key={p} value={p}>
+              {pageLabel(p)}
+            </option>
+          ))}
+        </select>
+        <span className="ml-1 rounded bg-gray-100 px-2 py-0.5 text-[11px] text-gray-500">
+          {model === 'signature' ? '区块式页面 Block page' : '版块式页面 Section page'}
+        </span>
+        <div className="ml-auto flex items-center gap-2">
+          {status && <span className="text-xs text-gray-500">{status}</span>}
+          {dirty && <span className="rounded bg-amber-50 px-2 py-0.5 text-xs text-amber-700">未保存 Unsaved</span>}
+          <a
+            href={`/${locale}${pagePath(slug)}?__preview_site=${encodeURIComponent(siteId)}`}
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-md border border-gray-200 px-3 py-1.5 text-xs text-gray-700 hover:bg-gray-50"
+          >
+            新窗口打开 Open ↗
+          </a>
+          <button
+            type="button"
+            disabled={!dirty || busy}
+            onClick={discard}
+            className="rounded-md border border-gray-200 px-3 py-1.5 text-xs text-gray-700 disabled:opacity-40"
+          >
+            撤销 Discard
+          </button>
+          <button
+            type="button"
+            disabled={!dirty || busy}
+            onClick={save}
+            className="rounded-md bg-blue-600 px-4 py-1.5 text-xs font-semibold text-white disabled:opacity-40"
+          >
+            保存 Save
+          </button>
+        </div>
+      </div>
+
+      <div className="grid min-h-0 flex-1 grid-cols-1 xl:grid-cols-[260px_minmax(360px,1fr)_minmax(440px,1.15fr)]">
+        {/* sections */}
+        <aside className="min-h-0 overflow-y-auto border-r border-gray-200 bg-white p-3">
+          <div className="mb-2 flex items-center justify-between">
+            <div className="text-xs font-semibold uppercase tracking-wide text-gray-500">版块 Sections</div>
+            <button
+              type="button"
+              onClick={openLibrary}
+              className="rounded-md bg-blue-50 px-2 py-1 text-xs font-semibold text-blue-700 hover:bg-blue-100"
+            >
+              + 添加 Add
+            </button>
+          </div>
+          {!content && <div className="py-6 text-center text-xs text-gray-400">加载中… Loading…</div>}
+          <ul className="space-y-1">
+            {sections.map((sec) => {
+              const def = SECTION_TYPES[sec.type];
+              const active = sec.key === selected;
+              return (
+                <li key={sec.key}>
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setSelected(sec.key)}
+                    onKeyDown={(e) => e.key === 'Enter' && setSelected(sec.key)}
+                    className={`group flex items-center gap-2 rounded-lg border px-2 py-1.5 text-sm ${
+                      active ? 'border-blue-500 bg-blue-50' : 'border-transparent hover:bg-gray-50'
+                    } ${sec.hidden ? 'opacity-50' : ''}`}
+                  >
+                    <span className="w-4 text-center text-[11px] text-gray-400">{sec.pinned ? '📌' : sec.movable ? '⋮⋮' : ''}</span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate font-medium text-gray-800">{def?.label.zh || sec.type}</span>
+                      <span className="block truncate text-[11px] text-gray-400">
+                        {sec.hidden ? '已隐藏 Hidden' : sec.subtitle || def?.label.en}
+                      </span>
+                    </span>
+                    {sec.movable && (
+                      <span className="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100">
+                        <button type="button" title="上移 Move up" className="rounded px-1 text-gray-500 hover:bg-white" onClick={(e) => { e.stopPropagation(); move(sec, -1); }}>↑</button>
+                        <button type="button" title="下移 Move down" className="rounded px-1 text-gray-500 hover:bg-white" onClick={(e) => { e.stopPropagation(); move(sec, 1); }}>↓</button>
+                      </span>
+                    )}
+                    {sec.hideable && (
+                      <button
+                        type="button"
+                        title={sec.hidden ? '显示 Show' : '隐藏 Hide'}
+                        className="rounded px-1 text-xs text-gray-500 hover:bg-white"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          toggleHidden(sec);
+                        }}
+                      >
+                        {sec.hidden ? '🙈' : '👁'}
+                      </button>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          {model === 'classic' && sections.some((s) => s.movable) && !layout && (
+            <p className="mt-3 text-[11px] leading-relaxed text-gray-400">
+              调整顺序或隐藏版块后保存，会为此页面创建版块布局文件。Reordering or hiding creates this page&apos;s layout file on save.
+            </p>
+          )}
+          {model === 'classic' && !sections.some((s) => s.movable) && content && (
+            <p className="mt-3 text-[11px] leading-relaxed text-gray-400">此页面版块顺序由模板固定。This page&apos;s section order is fixed by its template.</p>
+          )}
+        </aside>
+
+        {/* editor */}
+        <section className="min-h-0 overflow-y-auto p-4">
+          {current && typeDef !== undefined ? (
+            <div className="space-y-4">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <h2 className="text-lg font-semibold text-gray-900">
+                    {typeDef.label.zh} <span className="text-sm font-normal text-gray-400">{typeDef.label.en}</span>
+                  </h2>
+                  {typeDef.desc && <p className="text-xs text-gray-500">{typeDef.desc.zh} · {typeDef.desc.en}</p>}
+                  {current.hidden && (
+                    <p className="mt-1 text-xs text-amber-700">此版块已隐藏，网站上不显示。This section is hidden on the site.</p>
+                  )}
+                </div>
+                {current.removable && (
+                  confirmRemove === current.key ? (
+                    <span className="flex shrink-0 items-center gap-1">
+                      <button type="button" onClick={() => remove(current)} className="rounded-md bg-red-600 px-2 py-1 text-xs text-white">确认删除 Delete</button>
+                      <button type="button" onClick={() => setConfirmRemove('')} className="rounded-md border border-gray-200 px-2 py-1 text-xs">取消</button>
+                    </span>
+                  ) : (
+                    <button type="button" onClick={() => setConfirmRemove(current.key)} className="shrink-0 rounded-md border border-gray-200 px-2 py-1 text-xs text-gray-500 hover:text-red-600">
+                      删除版块 Remove
+                    </button>
+                  )
+                )}
+              </div>
+
+              {typeDef.variants && current.variantPaths && (
+                <div className="rounded-xl border border-gray-200 bg-white p-3">
+                  <div className="mb-2 text-xs font-semibold text-gray-600">版式 Layout style</div>
+                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                    {typeDef.variants.map((vr) => {
+                      const on = (currentVariant || typeDef.defaultVariant) === vr.id;
+                      return (
+                        <button
+                          key={vr.id}
+                          type="button"
+                          onClick={() => setVariant(current, vr.id)}
+                          title={vr.desc ? `${vr.desc.zh} · ${vr.desc.en}` : undefined}
+                          className={`rounded-lg border p-1.5 text-left transition ${
+                            on ? 'border-blue-500 ring-2 ring-blue-200' : 'border-gray-200 hover:border-gray-300'
+                          }`}
+                        >
+                          <VariantThumb type={current.type} variant={vr.id} className="w-full rounded" />
+                          <span className="mt-1 block text-[11px] font-medium text-gray-800">{vr.label.zh}</span>
+                          <span className="block text-[10px] text-gray-400">
+                            {vr.label.en}
+                            {!currentVariant && vr.id === typeDef.defaultVariant ? ' · 默认' : ''}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              <div className="rounded-xl border border-gray-200 bg-white p-3">
+                {current.paths.map((p) => {
+                  const parent = p.slice(0, -1);
+                  const last = p[p.length - 1];
+                  const value = getAt(content, p);
+                  if (value === undefined) return null;
+                  const data = Array.isArray(value) || typeof value !== 'object' ? { [last]: value } : value;
+                  const base = Array.isArray(value) || typeof value !== 'object' ? parent : p;
+                  return (
+                    <div key={p.join('.')} className="mb-3 last:mb-0">
+                      {current.paths.length > 1 && <div className="mb-1 text-xs font-semibold text-gray-500">{p.map(labelFor).join(' › ')}</div>}
+                      <SignatureFieldsForm
+                        compact
+                        data={data}
+                        onChange={(path, val) => updateField(base, path, val)}
+                        openImagePicker={(path) => setImagePath([...base, ...path])}
+                      />
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ) : (
+            <div className="py-16 text-center text-sm text-gray-400">选择左侧版块开始编辑 Pick a section to edit</div>
+          )}
+        </section>
+
+        {/* preview */}
+        <section className="flex min-h-[480px] flex-col border-l border-gray-200 bg-gray-100">
+          <div className="flex items-center gap-1 border-b border-gray-200 bg-white px-3 py-2">
+            <span className="mr-auto text-xs font-semibold text-gray-500">预览 Preview</span>
+            {(Object.keys(DEVICE_WIDTH) as Device[]).map((d) => (
+              <button
+                key={d}
+                type="button"
+                onClick={() => setDevice(d)}
+                className={`rounded px-2 py-1 text-[11px] ${d === device ? 'bg-gray-900 text-white' : 'text-gray-600 hover:bg-gray-100'}`}
+              >
+                {DEVICE_LABEL[d]}
+              </button>
+            ))}
+            <button type="button" onClick={() => setPreviewNonce((n) => n + 1)} title="刷新 Reload" className="rounded px-2 py-1 text-[11px] text-gray-600 hover:bg-gray-100">
+              ↻
+            </button>
+          </div>
+          {dirty && (
+            <div className="bg-amber-50 px-3 py-1.5 text-[11px] text-amber-800">
+              预览显示已保存的版本，保存后更新。Preview shows the saved version — save to update.
+            </div>
+          )}
+          <div ref={boxRef} className="relative min-h-0 flex-1 overflow-hidden">
+            <div
+              style={{
+                width: frameWidth,
+                height: `${100 / scale}%`,
+                transform: `scale(${scale})`,
+                transformOrigin: 'top left',
+                marginLeft: Math.max(0, (boxWidth - frameWidth * scale) / 2),
+              }}
+            >
+              <iframe
+                key={`${siteId}-${locale}-${slug}-${previewNonce}`}
+                ref={frameRef}
+                src={previewSrc}
+                title="预览 Preview"
+                onLoad={onFrameLoad}
+                className="h-full w-full border-0 bg-white"
+              />
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {showLibrary && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4" onClick={() => setShowLibrary(false)}>
+          <div className="max-h-[80vh] w-full max-w-2xl overflow-y-auto rounded-xl bg-white p-5 shadow-xl" onClick={(e) => e.stopPropagation()}>
+            <div className="mb-3 flex items-center justify-between">
+              <h3 className="text-base font-semibold">添加版块 Add a section</h3>
+              <button type="button" onClick={() => setShowLibrary(false)} className="text-gray-400 hover:text-gray-700">✕</button>
+            </div>
+            {model === 'classic' ? (
+              hiddenClassic.length ? (
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {hiddenClassic.map((sec) => (
+                    <button
+                      key={sec.key}
+                      type="button"
+                      onClick={() => {
+                        toggleHidden(sec);
+                        setSelected(sec.key);
+                        setShowLibrary(false);
+                      }}
+                      className="flex items-center gap-3 rounded-lg border border-gray-200 p-2 text-left hover:border-blue-400"
+                    >
+                      <VariantThumb type={sec.type} variant={(sec.variantPaths && (getAt(content, sec.variantPaths[0]) as string)) || SECTION_TYPES[sec.type]?.defaultVariant} className="w-24 shrink-0 rounded" />
+                      <span>
+                        <span className="block text-sm font-medium">{SECTION_TYPES[sec.type]?.label.zh}</span>
+                        <span className="block text-xs text-gray-400">{SECTION_TYPES[sec.type]?.label.en} · 已有内容，重新显示</span>
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-sm text-gray-500">此页面所有版块都已显示。All of this page&apos;s sections are already shown.</p>
+              )
+            ) : libraryItems === null ? (
+              <p className="text-sm text-gray-400">加载中… Loading…</p>
+            ) : (
+              <>
+                <p className="mb-3 text-xs text-gray-500">
+                  新版块会复制本网站已有的同类版块作为起点，插入到当前选中版块之后。New sections start as a copy of one already on this site and go after the selected section.
+                </p>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {libraryItems.map(({ from, block }) => (
+                    <button
+                      key={block.type}
+                      type="button"
+                      onClick={() => addBlock(block)}
+                      className="flex items-center gap-3 rounded-lg border border-gray-200 p-2 text-left hover:border-blue-400"
+                    >
+                      <VariantThumb type={block.type} className="w-24 shrink-0 rounded" />
+                      <span>
+                        <span className="block text-sm font-medium">{SECTION_TYPES[block.type]?.label.zh || block.type}</span>
+                        <span className="block text-xs text-gray-400">
+                          {SECTION_TYPES[block.type]?.label.en || ''} · 来自 {pageLabel(from)}
+                        </span>
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      )}
+
+      <ImagePickerModal
+        open={imagePath !== null}
+        siteId={siteId}
+        onClose={() => setImagePath(null)}
+        onSelect={(url) => {
+          if (imagePath) setContent((prev: any) => setAt(prev, imagePath, url));
+          setImagePath(null);
+        }}
+      />
+    </div>
+  );
+}

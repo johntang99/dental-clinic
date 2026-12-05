@@ -173,7 +173,7 @@ export default async function ContactPage({ params }: ContactPageProps) {
 
       {/* Introduction */}
       {isEnabled('introduction') && (
-        <section className="py-12 bg-white" style={sectionStyle('introduction')}>
+        <section className="py-12 bg-white" style={sectionStyle('introduction')} data-section="introduction\">
         <div className="container mx-auto px-4">
           <div className={`max-w-4xl mx-auto ${introVariant === 'left' ? 'text-left' : 'text-center'}`}>
             <p className="text-lg text-gray-700">
@@ -188,7 +188,7 @@ export default async function ContactPage({ params }: ContactPageProps) {
       {isEnabled('emergency') && emergency.visible && (
         <section
           className="py-6 bg-red-50 border-y border-red-100"
-          style={sectionStyle('emergency')}
+          style={sectionStyle('emergency')} data-section="emergency\"
         >
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto flex items-start gap-4">
@@ -208,7 +208,7 @@ export default async function ContactPage({ params }: ContactPageProps) {
       {isEnabled('contactMethods') && (
         <section
           className="py-16 lg:py-24 bg-gradient-to-br from-backdrop-secondary to-white"
-          style={sectionStyle('contactMethods')}
+          style={sectionStyle('contactMethods')} data-section="contactMethods\"
         >
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
@@ -275,7 +275,7 @@ export default async function ContactPage({ params }: ContactPageProps) {
 
       {/* Contact Form & Map */}
       {isEnabled('formMap') && (
-        <section className="py-16 lg:py-24 bg-white" style={sectionStyle('formMap')}>
+        <section className="py-16 lg:py-24 bg-white" style={sectionStyle('formMap')} data-section="formMap\">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
             <div className="grid lg:grid-cols-2 gap-12">
@@ -352,7 +352,7 @@ export default async function ContactPage({ params }: ContactPageProps) {
       {isEnabled('cta') && (
         <section
           className="py-16 px-4 bg-gradient-to-br from-[var(--primary)] to-[var(--primary-dark)]"
-          style={sectionStyle('cta')}
+          style={sectionStyle('cta')} data-section="cta\"
         >
         <div className="container mx-auto max-w-4xl text-center text-white">
           <h2 className="text-heading text-white mb-4">

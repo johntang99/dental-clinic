@@ -1,7 +1,8 @@
 'use client';
 
 /**
- * Form editor for signature-skin content (theme.json "skin": "signature").
+ * Generic field form — used for signature-skin content and by the page builder
+ * (components/admin/page-builder) for every site.
  *
  * Signature pages are built from flexible blocks, so instead of one panel per
  * page this walks the JSON and renders every value as a labelled field:
@@ -16,6 +17,8 @@ interface Props {
   data: Record<string, any>;
   onChange: (path: Path, value: any) => void;
   openImagePicker: (path: Path) => void;
+  /** page builder: no intro banner */
+  compact?: boolean;
 }
 
 const LABELS: Record<string, string> = {
@@ -48,6 +51,112 @@ const LABELS: Record<string, string> = {
   crown: '牙冠', abutment: '基台', implant: '植体', gum: '牙龈', bone: '牙槽骨', relatedTitle: '相关服务标题',
   faqTitle: '问答标题', backText: '返回链接文字', disclaimer: '免责声明', colors: '颜色 Colors', typography: '字体 Typography',
   signature: '签名皮肤设置 Signature settings', fonts: '字体 Fonts',
+  // classic-page fields
+  link: '链接 Link',
+  shortDescription: '简短描述 Short description',
+  number: '数字 Number',
+  backgroundImage: '背景图片 Background image',
+  primaryCta: '主按钮 Primary button',
+  secondaryCta: '次按钮 Secondary button',
+  condition: '问题/项目 Condition',
+  required: '必填 Required',
+  badge: '徽标文字 Badge',
+  summary: '摘要 Summary',
+  afterImage: '术后图片 After',
+  beforeImage: '术前图片 Before',
+  day: '星期 Day',
+  time: '时间 Time',
+  isOpen: '营业 Open',
+  introduction: '介绍 Introduction',
+  importance: '重要性 Importance',
+  sections: '段落 Sections',
+  role: '职位 Role',
+  item: '项目 Item',
+  location: '地点 Location',
+  categories: '分类 Categories',
+  details: '详情 Details',
+  duration: '时长 Duration',
+  moreLink: '更多链接 More link',
+  action: '操作 Action',
+  year: '年份 Year',
+  credential: '资历 Credential',
+  institution: '机构 Institution',
+  pages: '页面 Pages',
+  fileUrl: '文件链接 File URL',
+  directions: '路线 Directions',
+  ctaUrl: '按钮链接 Button link',
+  ctaText: '按钮文字 Button text',
+  faqs: '常见问题 FAQ',
+  stats: '数据 Stats',
+  caseStudies: '案例 Case studies',
+  message: '消息 Message',
+  visible: '显示 Visible',
+  features: '特点 Features',
+  services: '服务 Services',
+  benefit: '好处 Benefit',
+  tips: '提示 Tips',
+  whatToBring: '需携带 What to bring',
+  images: '图片 Images',
+  mapEmbedUrl: '地图嵌入链接 Map embed URL',
+  testimonials: '评价 Testimonials',
+  languages: '语言 Languages',
+  overview: '概览 Overview',
+  benefits: '好处 Benefits',
+  trustBar: '信任栏 Trust bar',
+  servicesList: '服务列表 Services list',
+  insurance: '保险 Insurance',
+  pricing: '价格 Pricing',
+  highlight: '亮点 Highlight',
+  whatToExpect: '就诊流程 What to expect',
+  preparation: '准备事项 Preparation',
+  downloadForms: '下载表格 Forms',
+  forms: '表格 Forms',
+  statistics: '数据统计 Statistics',
+  map: '地图 Map',
+  showMap: '显示地图 Show map',
+  embedUrl: '嵌入链接 Embed URL',
+  fields: '字段 Fields',
+  options: '选项 Options',
+  schedule: '时间表 Schedule',
+  emergency: '急诊 Emergency',
+  contactMethods: '联系方式 Contact methods',
+  gallery: '图片轮播 Gallery',
+  photoOverlayOpacity: '照片遮罩深浅 Overlay (0–1)',
+  photoContentPosition: '文字位置 Text position',
+  clinic: '诊所 Clinic',
+  journey: '经历 Journey',
+  story: '故事 Story',
+  profile: '简介 Profile',
+  bio: '简介 Bio',
+  philosophy: '理念 Philosophy',
+  principles: '原则 Principles',
+  credentials: '资历 Credentials',
+  affiliations: '协会 Affiliations',
+  organizations: '机构 Organizations',
+  specializations: '专长 Specializations',
+  areas: '领域 Areas',
+  blog: '文章 Blog',
+  posts: '文章 Posts',
+  trustBadges: '信任标志 Trust badges',
+  floatingTags: '漂浮标签 Floating tags',
+  topBar: '顶部徽标 Top badge',
+  body: '正文 Body',
+  badgeText: '徽标文字 Badge',
+  seoHub: '本地专题链接 Local SEO links',
+  whyChooseUs: '选择我们的理由 Why choose us',
+  howItWorks: '就诊流程 How it works',
+  values: '价值观 Values',
+  continuingEducation: '进修 Continuing education',
+  submitButton: '提交按钮 Submit button',
+  successMessage: '成功提示 Success message',
+  errorMessage: '错误提示 Error message',
+  viewAllText: '查看全部文字 View-all text',
+  viewAllLink: '查看全部链接 View-all link',
+  quoteAuthor: '引言作者',
+  metaTitle: 'SEO 标题 Meta title',
+  metaDescription: 'SEO 描述 Meta description',
+  ogImage: '分享图片 Share image',
+  keywords: '关键词 Keywords',
 };
 
 const BLOCK_LABELS: Record<string, string> = {
@@ -64,11 +173,11 @@ const TECH_KEYS = new Set([
   'reviewedBy', 'published', 'code', 'flag', 'enabled', 'scope',
 ]);
 
-const IMAGE_KEYS = new Set(['image', 'photo', 'poster', 'before', 'after', 'ogImage', 'src', 'logoImageUrl']);
+const IMAGE_KEYS = new Set(['image', 'photo', 'poster', 'before', 'after', 'ogImage', 'src', 'logoImageUrl', 'backgroundImage', 'beforeImage', 'afterImage', 'avatar', 'coverImage', 'featuredImage', 'thumbnail', 'heroImage']);
 const LONG_KEYS = new Set(['lead', 'text', 'intro', 'a', 'answer', 'excerpt', 'description', 'contentMarkdown', 'v', 'pageNote', 'successText', 'emailIntro']);
 const ITEM_TITLE_KEYS = ['title', 'name', 'q', 'question', 'label', 'tab', 'k', 'text', 'value', 'slug', 'id'];
 
-const labelFor = (key: string) =>
+export const labelFor = (key: string) =>
   LABELS[key] ?? key.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[-_]/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
 
 function itemTitle(item: any, index: number, parentKey?: string) {
@@ -267,13 +376,13 @@ function Node({ k, value, path, depth, ...rest }: { k: string; value: any; path:
   return <Scalar k={k} value={value} path={path} {...rest} />;
 }
 
-export function SignatureFieldsForm({ data, onChange, openImagePicker }: Props) {
+export function SignatureFieldsForm({ data, onChange, openImagePicker, compact }: Props) {
   return (
     <div className="space-y-4">
-      <p className="rounded-md bg-emerald-50 px-3 py-2 text-xs text-emerald-800">
+      {!compact && <p className="rounded-md bg-emerald-50 px-3 py-2 text-xs text-emerald-800">
         签名皮肤内容编辑：修改下方任意文字、图片或列表后点击 Save。区块可展开、排序、复制或删除。
         Edit any text, photo or list below, then Save. Blocks can be expanded, reordered, duplicated or removed.
-      </p>
+      </p>}
       {Object.entries(data).map(([key, v]) =>
         v && typeof v === 'object' ? (
           <details key={key} className="rounded-lg border border-gray-200 bg-white" open={key !== 'seo'}>

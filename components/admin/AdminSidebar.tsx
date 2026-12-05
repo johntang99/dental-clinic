@@ -14,6 +14,7 @@ const navigation: Array<{
   { name: 'Site Settings', href: '/admin/site-settings', iconKey: 'slidersHorizontal', group: 'site' },
   { name: 'Booking', href: '/admin/bookings', iconKey: 'calendar', group: 'site' },
   { name: 'Booking Settings', href: '/admin/booking-settings', iconKey: 'slidersHorizontal', group: 'site' },
+  { name: 'Page Builder 页面编辑', href: '/admin/pages', iconKey: 'layoutGrid', group: 'site' },
   { name: 'Content', href: '/admin/content', iconKey: 'fileText', group: 'site' },
   { name: 'Services', href: '/admin/services', iconKey: 'fileText', group: 'site' },
   { name: 'SEO Pages', href: '/admin/seo-pages', iconKey: 'fileText', group: 'site' },

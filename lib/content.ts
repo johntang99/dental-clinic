@@ -1,3 +1,4 @@
+import { cache } from 'react';
 // ============================================
 // CONTENT LOADING UTILITIES
 // ============================================
@@ -32,8 +33,30 @@ async function getLocalDefaultSiteId(): Promise<string | null> {
   }
 }
 
+/**
+ * Page-builder preview: the admin iframe asks for another site via
+ * ?__preview_site= (forwarded by middleware as x-preview-site). Only honoured
+ * for a valid admin session that may access that site.
+ */
+const resolvePreviewSiteId = cache(async (): Promise<string | null> => {
+  try {
+    const requested = headers().get('x-preview-site');
+    if (!requested) return null;
+    const { getSession } = await import('@/lib/admin/auth');
+    const { canAccessSite } = await import('@/lib/admin/permissions');
+    const session = await getSession();
+    if (!session || !canAccessSite(session.user, requested)) return null;
+    const { getSiteById } = await import('@/lib/sites');
+    return (await getSiteById(requested)) ? requested : null;
+  } catch {
+    return null;
+  }
+});
+
 async function resolveSiteId(siteId?: string): Promise<string> {
   if (siteId) return siteId;
+  const previewSiteId = await resolvePreviewSiteId();
+  if (previewSiteId) return previewSiteId;
   try {
     const host = headers().get('host');
     const normalizedHost = (host || '').toLowerCase();

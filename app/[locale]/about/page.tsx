@@ -345,7 +345,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
 
       {/* Profile Section */}
       {isEnabled('profile') && (
-        <section className="py-16 lg:py-24 bg-white" style={sectionStyle('profile')}>
+        <section className="py-16 lg:py-24 bg-white" style={sectionStyle('profile')} data-section="profile\">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
             <div className={profileVariant === 'stacked' ? 'space-y-10' : 'grid lg:grid-cols-5 gap-12 items-start'}>
@@ -411,7 +411,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
       {isEnabled('credentials') && (
         <section
           className="py-16 lg:py-24 bg-gradient-to-br from-backdrop-secondary to-white"
-          style={sectionStyle('credentials')}
+          style={sectionStyle('credentials')} data-section="credentials\"
         >
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto">
@@ -459,7 +459,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
 
       {/* Specializations */}
       {isEnabled('specializations') && (
-        <section className="py-16 lg:py-24 bg-white" style={sectionStyle('specializations')}>
+        <section className="py-16 lg:py-24 bg-white" style={sectionStyle('specializations')} data-section="specializations\">
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-12">
@@ -502,7 +502,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
       {isEnabled('philosophy') && (
         <section
           className="py-16 lg:py-24 bg-gradient-to-br from-primary/5 to-backdrop-primary"
-          style={sectionStyle('philosophy')}
+          style={sectionStyle('philosophy')} data-section="philosophy\"
         >
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto">
@@ -545,7 +545,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
 
       {/* Journey Story */}
       {isEnabled('journey') && (
-        <section className="py-16 lg:py-24 bg-white" style={sectionStyle('journey')}>
+        <section className="py-16 lg:py-24 bg-white" style={sectionStyle('journey')} data-section="journey\">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
@@ -571,7 +571,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
       {isEnabled('affiliationsEducation') && (
         <section
           className="py-16 lg:py-24 bg-gradient-to-br from-backdrop-secondary to-white"
-          style={sectionStyle('affiliationsEducation')}
+          style={sectionStyle('affiliationsEducation')} data-section="affiliationsEducation\"
         >
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto">
@@ -623,7 +623,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
 
       {/* About the Business */}
       {isEnabled('clinic') && (
-        <section className="py-20 px-4 bg-gray-50" style={sectionStyle('clinic')}>
+        <section className="py-20 px-4 bg-gray-50" style={sectionStyle('clinic')} data-section="clinic\">
         <div className="container mx-auto max-w-6xl">
           <h2 className="text-heading font-bold text-gray-900 mb-8 text-center">{businessSection.title}</h2>
 
@@ -709,7 +709,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
 
       {/* CTA Section */}
       {isEnabled('cta') && (
-        <div style={sectionStyle('cta')}>
+        <div style={sectionStyle('cta')} data-section="cta\">
           <CTASection
             title={cta.title}
             subtitle={cta.description}

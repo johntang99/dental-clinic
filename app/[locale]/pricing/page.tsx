@@ -214,7 +214,7 @@ export default async function PricingPage({ params }: PricingPageProps) {
       )}
 
       {isEnabled('individualTreatments') && (
-        <section className="pt-10 md:pt-14 pb-16 px-4" style={sectionStyle('individualTreatments')}>
+        <section className="pt-10 md:pt-14 pb-16 px-4" style={sectionStyle('individualTreatments')} data-section="individualTreatments\">
         <div className="container mx-auto max-w-6xl">
           <h2 className="text-heading font-bold text-center mb-2">
             {individualTreatments.title}
@@ -255,7 +255,7 @@ export default async function PricingPage({ params }: PricingPageProps) {
       )}
 
       {isEnabled('packages') && (
-        <section className="pb-16 px-4" style={sectionStyle('packages')}>
+        <section className="pb-16 px-4" style={sectionStyle('packages')} data-section="packages\">
         <div className="container mx-auto max-w-5xl">
           <h2 className="text-heading font-bold text-center mb-2">
             {packages.title}
@@ -315,7 +315,7 @@ export default async function PricingPage({ params }: PricingPageProps) {
       )}
 
       {isEnabled('insurance') && (
-        <section className="pb-16 px-4" style={sectionStyle('insurance')}>
+        <section className="pb-16 px-4" style={sectionStyle('insurance')} data-section="insurance\">
         <div className="container mx-auto max-w-4xl">
           <h2 className="text-heading font-bold text-center mb-8">
             {insurance.title}
@@ -382,7 +382,7 @@ export default async function PricingPage({ params }: PricingPageProps) {
       )}
 
       {isEnabled('policies') && policies && (
-        <section className="pb-16 px-4" style={sectionStyle('policies')}>
+        <section className="pb-16 px-4" style={sectionStyle('policies')} data-section="policies\">
           <div className="container mx-auto max-w-4xl">
             <h2 className="text-heading font-bold text-center mb-8">
               {policies.title}
@@ -426,7 +426,7 @@ export default async function PricingPage({ params }: PricingPageProps) {
       )}
 
       {isEnabled('faq') && (
-        <section className="pb-20 px-4" style={sectionStyle('faq')}>
+        <section className="pb-20 px-4" style={sectionStyle('faq')} data-section="faq\">
         <div className="container mx-auto max-w-4xl">
           <h2 className="text-heading font-bold text-center mb-8">
             {faq.title}
@@ -454,7 +454,7 @@ export default async function PricingPage({ params }: PricingPageProps) {
         </section>
       )}
       {isEnabled('cta') && cta && (
-        <div style={sectionStyle('cta')}>
+        <div style={sectionStyle('cta')} data-section="cta\">
           <CTASection
             title={cta.title}
             subtitle={cta.description}

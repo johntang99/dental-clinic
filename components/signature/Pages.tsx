@@ -61,7 +61,9 @@ export async function SignatureHome({ siteId, locale }: { siteId: string; locale
   return (
     <>
       {slides.length > 0 && (
-        <HeroRotate slides={slides} interval={hero.interval} label={hero.label} switcherLabel={ctx.ui.carousel} />
+        <div data-section="hero" style={{ display: 'contents' }}>
+          <HeroRotate slides={slides} interval={hero.interval} label={hero.label} switcherLabel={ctx.ui.carousel} />
+        </div>
       )}
       <Blocks blocks={page.blocks} ctx={ctx} />
     </>
@@ -86,9 +88,17 @@ export async function SignatureStandard({
   const full = { ...ctx, ...(extras || {}), form: extras?.form ?? page.form };
   return (
     <>
-      {page.head && <PageHead head={page.head} ctx={ctx} crumbs={crumbsFor(ctx, page.head)} />}
+      {page.head && (
+        <div data-section="head" style={{ display: 'contents' }}>
+          <PageHead head={page.head} ctx={ctx} crumbs={crumbsFor(ctx, page.head)} />
+        </div>
+      )}
       <Blocks blocks={page.blocks} ctx={full} />
-      {page.cta && <CtaBand ctx={ctx} />}
+      {page.cta && (
+        <div data-section="cta" style={{ display: 'contents' }}>
+          <CtaBand ctx={ctx} />
+        </div>
+      )}
     </>
   );
 }

@@ -286,6 +286,23 @@ export async function middleware(request: NextRequest) {
   );
 
   if (pathnameHasLocale) {
+    // Admin page-builder preview: /zh?__preview_site=<siteId> renders another
+    // site on this domain. Middleware only forwards the request; the page
+    // server (lib/content resolveSiteId) honours it only for a logged-in
+    // admin with access to that site. Any client-sent header is dropped.
+    const previewSite = request.nextUrl.searchParams.get('__preview_site');
+    const forwarded = new Headers(request.headers);
+    forwarded.delete('x-preview-site');
+    if (previewSite && /^[a-z0-9-]{1,64}$/.test(previewSite)) {
+      forwarded.set('x-preview-site', previewSite);
+      const res = NextResponse.next({ request: { headers: forwarded } });
+      res.headers.set('Cache-Control', 'private, no-store');
+      res.headers.set('X-Robots-Tag', 'noindex, nofollow');
+      return res;
+    }
+    if (request.headers.has('x-preview-site')) {
+      return NextResponse.next({ request: { headers: forwarded } });
+    }
     return NextResponse.next();
   }
 

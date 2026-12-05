@@ -198,7 +198,7 @@ export default async function HomePage({ params }: PageProps) {
   ];
   const layoutSections =
     layout?.sections?.map((section) => section.id).filter(Boolean) || defaultSections;
-  if (content.seoHub && !layoutSections.includes('seoHub')) {
+  if (!layout?.sections?.length && content.seoHub && !layoutSections.includes('seoHub')) {
     const servicesIndex = layoutSections.indexOf('services');
     if (servicesIndex >= 0) {
       layoutSections.splice(servicesIndex + 1, 0, 'seoHub');
@@ -304,7 +304,10 @@ export default async function HomePage({ params }: PageProps) {
   return (
     <main>
       {layoutSections.map((sectionId, index) => (
-        <Fragment key={`${sectionId}-${index}`}>{renderSection(sectionId)}</Fragment>
+        // display:contents wrapper = no layout effect; lets the admin preview find the section.
+        <div key={`${sectionId}-${index}`} data-section={sectionId} style={{ display: 'contents' }}>
+          {renderSection(sectionId)}
+        </div>
       ))}
     </main>
   );

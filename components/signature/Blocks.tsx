@@ -858,5 +858,18 @@ function renderBlock(b: SgBlock, ctx: Ctx, key: number): ReactNode {
 }
 
 export default function Blocks({ blocks, ctx }: { blocks?: SgBlock[]; ctx: Ctx }) {
-  return <>{(blocks || []).map((b, i) => renderBlock(b, ctx, i))}</>;
+  // Blocks marked hidden in the admin page builder are skipped; each block is
+  // wrapped (display:contents = no layout effect) so the admin preview can
+  // find it. data-section index = position in the page's blocks array.
+  return (
+    <>
+      {(blocks || []).map((b, i) =>
+        (b as { hidden?: boolean }).hidden ? null : (
+          <div key={`sec-${i}`} data-section={`block-${i}`} style={{ display: 'contents' }}>
+            {renderBlock(b, ctx, i)}
+          </div>
+        )
+      )}
+    </>
+  );
 }
