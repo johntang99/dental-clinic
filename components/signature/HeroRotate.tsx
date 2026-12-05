@@ -27,8 +27,9 @@ export interface HeroSlide {
 
 /**
  * Hero variant "photo-rotate": full-bleed photos that cross-fade, each with
- * its own headline, lead, buttons and credential row. Auto-advances, pauses
- * on hover/focus, and stops for prefers-reduced-motion.
+ * its own headline, lead, buttons and credential row. Auto-advances on a fixed
+ * interval, pauses only while keyboard focus is inside, and stops for
+ * prefers-reduced-motion.
  */
 export default function HeroRotate({
   slides,
@@ -69,9 +70,10 @@ export default function HeroRotate({
       className={`fh${paused ? ' paused' : ''}`}
       data-tone={active.tone || 'dark'}
       style={{ ['--dur' as string]: `${interval}ms` }}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
+      onFocus={(e) => {
+        // keyboard users only; a mouse click on a tab must not stop the rotation
+        if ((e.target as HTMLElement).matches?.(':focus-visible')) setPaused(true);
+      }}
       onBlur={() => setPaused(false)}
     >
       {slides.map((s, i) => (
