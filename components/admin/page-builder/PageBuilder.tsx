@@ -609,7 +609,9 @@ export default function PageBuilder({
                 <div className="rounded-xl border border-gray-200 bg-white p-3">
                   <div className="mb-2 text-xs font-semibold text-gray-600">版式 Layout style</div>
                   <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                    {typeDef.variants.map((vr) => {
+                    {typeDef.variants
+                      .filter((vr) => !vr.legacy || vr.id === (currentVariant || typeDef.defaultVariant))
+                      .map((vr) => {
                       const on = (currentVariant || typeDef.defaultVariant) === vr.id;
                       return (
                         <button

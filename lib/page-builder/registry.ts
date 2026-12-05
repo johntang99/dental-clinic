@@ -18,6 +18,8 @@ export interface L {
 }
 
 export interface VariantDef {
+  /** older style: listed only while a section still uses it */
+  legacy?: boolean;
   id: string;
   label: L;
   desc?: L;
@@ -101,14 +103,17 @@ export const SECTION_TYPES: Record<string, SectionTypeDef> = {
   services: {
     label: { zh: '服务项目', en: 'Services' },
     variants: [
-      v('grid-cards-2x', '两列卡片', '2-column cards'),
-      v('grid-cards-3x', '三列卡片', '3-column cards'),
-      v('featured-large', '一大多小', 'Featured + small'),
-      v('list-horizontal', '横向滑动', 'Horizontal list'),
-      v('accordion', '折叠列表', 'Accordion'),
-      v('tabs', '标签页', 'Tabs'),
-      v('detail-alternating', '图文交替', 'Alternating rows'),
-      v('detail-image-right', '图片在右', 'Image right rows'),
+      ...CATALOG_VARIANTS,
+      ...[
+        ['grid-cards-2x', '两列详情卡片', '2-column detail cards'],
+        ['grid-cards-3x', '三列详情卡片', '3-column detail cards'],
+        ['featured-large', '一大多小', 'Featured + small'],
+        ['list-horizontal', '横向滑动', 'Horizontal list'],
+        ['tabs', '标签页', 'Tabs'],
+        ['detail-alternating', '图文交替（详情）', 'Alternating detail rows'],
+        ['grid-cards', '图文交替（详情）', 'Alternating detail rows'],
+        ['detail-image-right', '图片在右', 'Image right rows'],
+      ].map(([id, zh, en]) => ({ ...v(id, `旧版 · ${zh}`, `Older · ${en}`), legacy: true })),
     ],
     defaultVariant: 'detail-alternating',
   },
@@ -188,14 +193,24 @@ export const SECTION_TYPES: Record<string, SectionTypeDef> = {
   stats: { label: { zh: '数据栏', en: 'Stats' } },
   programs: { label: { zh: '特色项目', en: 'Featured programs' } },
   doctor: { label: { zh: '医生介绍', en: 'Doctor' } },
-  'services-grid': { label: { zh: '服务网格', en: 'Services grid' } },
+  'services-grid': {
+    label: { zh: '服务网格', en: 'Services grid' },
+    desc: { zh: '首页服务入口，可选多种排版', en: 'Home page service links, several layouts' },
+    variants: CATALOG_VARIANTS,
+    defaultVariant: 'icon-cards',
+  },
   'services-hub': {
     label: { zh: '服务总览', en: 'Services hub' },
     desc: { zh: '全部服务项目（内容来自各服务页），可选多种排版', en: 'All services (from the service pages), several layouts' },
     variants: CATALOG_VARIANTS,
     defaultVariant: 'icon-cards',
   },
-  'related-services': { label: { zh: '其他服务', en: 'Related services' } },
+  'related-services': {
+    label: { zh: '其他服务', en: 'Related services' },
+    desc: { zh: '服务页底部的其他服务（自动选取）', en: 'Other services, picked automatically' },
+    variants: CATALOG_VARIANTS,
+    defaultVariant: 'icon-cards',
+  },
   clinics: { label: { zh: '诊所卡片', en: 'Clinics' } },
   reviews: { label: { zh: '患者评价', en: 'Reviews' }, desc: { zh: '评价内容在网站设置-页脚', en: 'Review items live in footer settings' } },
   articles: { label: { zh: '文章列表', en: 'Articles' } },

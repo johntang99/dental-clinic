@@ -53,11 +53,18 @@ export interface CatalogLabels {
   overview: string;
 }
 
-export function catalogLabels(locale: string): CatalogLabels {
-  if (locale === 'en') return { more: 'Learn more', benefits: 'Key benefits', overview: 'What to expect' };
-  if (locale === 'ko') return { more: '자세히 보기', benefits: '주요 장점', overview: '치료 안내' };
-  if (locale === 'es') return { more: 'Ver más', benefits: 'Ventajas', overview: 'Qué esperar' };
-  return { more: '了解更多', benefits: '主要优势', overview: '服务简介' };
+/** Default labels per locale; `more` overrides the link text (a trailing arrow is dropped, the layout draws one). */
+export function catalogLabels(locale: string, more?: string): CatalogLabels {
+  const base =
+    locale === 'en'
+      ? { more: 'Learn more', benefits: 'Key benefits', overview: 'What to expect' }
+      : locale === 'ko'
+        ? { more: '자세히 보기', benefits: '주요 장점', overview: '치료 안내' }
+        : locale === 'es'
+          ? { more: 'Ver más', benefits: 'Ventajas', overview: 'Qué esperar' }
+          : { more: '了解更多', benefits: '主要优势', overview: '服务简介' };
+  const m = more?.replace(/\s*[→>›]\s*$/, '').trim();
+  return m ? { ...base, more: m } : base;
 }
 
 export function isCatalogVariant(v: unknown): v is CatalogVariant {
@@ -306,20 +313,24 @@ export default function ServiceCatalog({
   items,
   categories,
   labels,
+  columns = 3,
 }: {
   variant: CatalogVariant;
   items: CatalogItem[];
   categories?: CatalogCategory[];
   labels: CatalogLabels;
+  /** cards per row for the card layouts (icon-cards, photo-cards, category-tabs) */
+  columns?: 2 | 3 | 4;
 }) {
   if (!items.length) return null;
+  const gridCls = `svx-grid svx-g${[2, 3, 4].includes(columns) ? columns : 3}`;
   const v: CatalogVariant = isCatalogVariant(variant) ? variant : 'icon-cards';
 
   const body = (() => {
     switch (v) {
       case 'photo-cards':
         return (
-          <div className="svx-grid svx-g3">
+          <div className={gridCls}>
             {items.map((it) => (
               <PhotoCard key={it.key} item={it} labels={labels} />
             ))}
@@ -388,7 +399,7 @@ export default function ServiceCatalog({
       case 'category-tabs': {
         const groups = groupItems(items, categories);
         const grid = (list: CatalogItem[]) => (
-          <div className="svx-grid svx-g3">
+          <div className={gridCls}>
             {list.map((it) => (
               <IconCard key={it.key} item={it} labels={labels} />
             ))}
@@ -430,7 +441,7 @@ export default function ServiceCatalog({
       case 'icon-cards':
       default:
         return (
-          <div className="svx-grid svx-g3">
+          <div className={gridCls}>
             {items.map((it) => (
               <IconCard key={it.key} item={it} labels={labels} />
             ))}

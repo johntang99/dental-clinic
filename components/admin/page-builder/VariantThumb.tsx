@@ -116,7 +116,11 @@ const CATALOG_THUMBS: Record<string, Shape[]> = {
 for (const [variant, shapes] of Object.entries(CATALOG_THUMBS)) {
   THUMBS[`servicesList:${variant}`] = shapes;
   THUMBS[`services-hub:${variant}`] = shapes;
+  THUMBS[`services-grid:${variant}`] = shapes;
+  THUMBS[`related-services:${variant}`] = shapes;
+  if (!THUMBS[`services:${variant}`] || variant === 'accordion') THUMBS[`services:${variant}`] = shapes;
 }
+THUMBS['services:grid-cards'] = THUMBS['services:detail-alternating'];
 
 const GENERIC: Shape[] = [...title, ['t', 16, 24, 88, 40]];
 

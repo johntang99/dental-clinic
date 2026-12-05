@@ -5,6 +5,7 @@ import { Card, CardHeader, CardTitle, CardContent, Badge, Tabs, Accordion, Icon 
 import { ServicesVariant, getSectionClasses } from '@/lib/section-variants';
 import { Service } from '@/lib/types';
 import { cn } from '@/lib/utils';
+import ServiceCatalog, { catalogLabels, isCatalogVariant } from './ServiceCatalog';
 
 function normalizeMarkdown(text: string) {
   return text
@@ -42,7 +43,8 @@ function getServiceWhatToExpect(service: Service): string {
 }
 
 export interface ServicesSectionProps {
-  variant?: ServicesVariant;
+  /** older ServicesVariant values, or a ServiceCatalog variant (shared layouts) */
+  variant?: ServicesVariant | string;
   badge?: string;
   title: string;
   subtitle?: string;
@@ -59,6 +61,8 @@ export interface ServicesSectionProps {
     url: string;
   };
   className?: string;
+  /** page language for the shared layouts' labels (older layouts keep using `locale`) */
+  pageLocale?: string;
 }
 
 const servicesVariantConfig = {
@@ -120,10 +124,14 @@ export default function ServicesSection({
   services,
   moreLink,
   className,
+  pageLocale,
 }: ServicesSectionProps) {
+  // Shared layouts (same set as the services page) take precedence over the older ones.
+  const catalog = isCatalogVariant(variant) ? variant : null;
   // Backward compatibility: old "grid-cards" should behave like detail-alternating.
-  const normalizedVariant = variant === 'grid-cards' ? 'detail-alternating' : variant;
-  const config = servicesVariantConfig[normalizedVariant];
+  const normalizedVariant = (catalog ? 'catalog' : variant === 'grid-cards' ? 'detail-alternating' : variant) as string;
+  const config =
+    servicesVariantConfig[normalizedVariant as keyof typeof servicesVariantConfig] || servicesVariantConfig['detail-alternating'];
   const sectionClasses = getSectionClasses(config);
   const isShowcaseGridVariant =
     normalizedVariant === 'grid-cards-2x' || normalizedVariant === 'grid-cards-3x';
@@ -168,6 +176,28 @@ export default function ServicesSection({
         )}
       </div>
       
+      {catalog && (
+        <ServiceCatalog
+          variant={catalog}
+          labels={{
+            ...catalogLabels(pageLocale || locale),
+            ...(legacyLabels?.keyBenefitsTitle ? { benefits: legacyLabels.keyBenefitsTitle } : {}),
+            ...(legacyLabels?.whatToExpectTitle ? { overview: legacyLabels.whatToExpectTitle } : {}),
+          }}
+          items={services.map((sv) => ({
+            key: sv.id || sv.title,
+            title: sv.title,
+            href: sv.link || '#',
+            icon: sv.icon ? <Icon name={sv.icon as any} size="sm" /> : undefined,
+            image: sv.image,
+            description: sv.shortDescription,
+            bullets: getServiceBenefits(sv).slice(0, 4),
+            detail: getServiceWhatToExpect(sv) || undefined,
+            featured: Boolean(sv.featured),
+          }))}
+        />
+      )}
+
       {/* Variant-specific rendering */}
       {(normalizedVariant === 'grid-cards-2x' || normalizedVariant === 'grid-cards-3x') && (
         <div

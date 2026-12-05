@@ -65,3 +65,11 @@ Variants: `icon-cards`, `photo-cards`, `compact-list`, `alternating`, `featured`
 else the first two), `category-detail`, `category-tabs`, `accordion` (the category ones fall back to a
 flat list when a site has no categories). Colours follow the skin's CSS variables.
 Signature blocks whose type has variants get a variant picker automatically (`blocks[i].variant`).
+
+The same variants are used by:
+- signature `services-grid` (home; default `icon-cards`, 4 per row; photos come from the linked
+  service file) and `related-services` (service pages; default `icon-cards`, 4 per row). Optional
+  `cols` (2–4) sets cards per row.
+- classic home `services` (`ServicesSection`): a shared variant renders ServiceCatalog; the older
+  values (`grid-cards-3x`, `detail-alternating`…) still render their original design. The picker
+  lists an older style (marked 旧版) only while the section still uses it (`VariantDef.legacy`).

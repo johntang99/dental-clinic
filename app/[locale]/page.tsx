@@ -269,7 +269,7 @@ export default async function HomePage({ params }: PageProps) {
       case 'conditions':
         return content.conditions ? <ConditionsSection {...content.conditions} /> : null;
       case 'services':
-        return content.services ? <ServicesSection {...content.services} /> : null;
+        return content.services ? <ServicesSection pageLocale={locale} {...content.services} /> : null;
       case 'seoHub':
         return content.seoHub ? <SeoHubLinksSection {...content.seoHub} /> : null;
       case 'blog':

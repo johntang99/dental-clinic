@@ -313,6 +313,11 @@ export function FaqSchema({ items }: { items: Array<{ q: string; a: string }> })
 /* ------------------------------------------------------------------ blocks */
 
 function renderBlock(b: SgBlock, ctx: Ctx, key: number): ReactNode {
+  /** the site's service file behind a /services/<slug> link (photo for card layouts) */
+  const serviceFor = (href?: string) => {
+    const slug = /\/services\/([a-z0-9-]+)\/?$/.exec(href || '')?.[1];
+    return slug ? ctx.services.find((x) => x.slug === slug) : undefined;
+  };
   const { locale, ui } = ctx;
   switch (b.type) {
     case 'stats':
@@ -432,16 +437,21 @@ function renderBlock(b: SgBlock, ctx: Ctx, key: number): ReactNode {
       return (
         <Band key={key} bg={b.bg}>
           <SecH title={b.title} text={b.text} button={b.button} locale={locale} />
-          <div className="g4">
-            {(b.items || []).map((s: any) => (
-              <a key={s.title} className="card svc-card" href={localizeUrl(s.href, locale)}>
-                <Ic name={s.icon} />
-                <h3>{s.title}</h3>
-                <p className="mute">{s.text}</p>
-                <span className="more">{ui.more}</span>
-              </a>
-            ))}
-          </div>
+          <ServiceCatalog
+            variant={isCatalogVariant(b.variant) ? b.variant : 'icon-cards'}
+            columns={b.cols || 4}
+            items={(b.items || []).map((s: any, i: number) => ({
+              key: `${i}-${s.title}`,
+              title: s.title,
+              href: localizeUrl(s.href, locale),
+              icon: <Ic name={s.icon} />,
+              image: s.image || serviceFor(s.href)?.head?.image,
+              description: s.text,
+              tag: s.tag,
+              featured: Boolean(s.featured),
+            }))}
+            labels={catalogLabels(locale, ui.more)}
+          />
         </Band>
       );
 
@@ -464,7 +474,8 @@ function renderBlock(b: SgBlock, ctx: Ctx, key: number): ReactNode {
           <ServiceCatalog
             variant={variant}
             items={items}
-            labels={{ ...catalogLabels(locale), more: ui.more.replace(/\s*→\s*$/, '') }}
+            columns={b.cols || 3}
+            labels={catalogLabels(locale, ui.more)}
           />
         </Band>
       );
@@ -475,18 +486,25 @@ function renderBlock(b: SgBlock, ctx: Ctx, key: number): ReactNode {
         .filter((s) => s.slug !== ctx.currentSlug && !s.featured)
         .slice(0, b.limit || 4);
       if (!others.length) return null;
+      const variant = isCatalogVariant(b.variant) ? b.variant : 'icon-cards';
       return (
         <Band key={key} bg={b.bg}>
           <SecH title={b.title} button={b.button} locale={locale} />
-          <div className="g4">
-            {others.map((s) => (
-              <a key={s.slug} className="card svc-card" href={localizeUrl(`/services/${s.slug}`, locale)}>
-                <Ic name={s.icon} />
-                <h3>{s.title}</h3>
-                <span className="more">{ui.more}</span>
-              </a>
-            ))}
-          </div>
+          <ServiceCatalog
+            variant={variant}
+            columns={b.cols || 4}
+            items={others.map((s) => ({
+              key: s.slug,
+              title: s.title,
+              href: localizeUrl(`/services/${s.slug}`, locale),
+              icon: <Ic name={s.icon} />,
+              image: s.head?.image,
+              // the original block shows only icon + name; text appears in layouts built around it
+              description: variant === 'icon-cards' ? undefined : s.head?.lead,
+              bullets: variant === 'icon-cards' ? undefined : s.list,
+            }))}
+            labels={catalogLabels(locale, ui.more)}
+          />
         </Band>
       );
     }
