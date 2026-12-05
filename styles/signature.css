@@ -380,3 +380,8 @@
 @media(prefers-reduced-motion:reduce){.sg .rev-track{transition:none}}
 .sg .art-card .ph{aspect-ratio:16/9;min-height:0;height:auto}
 .sg .clinic .ph{aspect-ratio:16/9;min-height:0;height:auto}
+/* mobile polish */
+.sg td .ph-note{white-space:nowrap}
+.sg .art-meta>span:not(.tag):not(:last-child)::after{content:"·";margin-left:10px;color:var(--mute)}
+@media(max-width:560px){.sg .fgrid{grid-template-columns:1fr;gap:26px}.sg .legal{flex-direction:column}}
+@media(max-width:1180px){.sg nav.main.open{max-height:calc(100svh - 110px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:96px}}

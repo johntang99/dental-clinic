@@ -146,8 +146,8 @@ export async function SignatureArticle({ siteId, locale, slug }: { siteId: strin
           <div className="art-meta">
             {post.category && <span className="tag">{post.category}</span>}
             {post.author && <span>{post.author}</span>}
-            {post.readTime && <span>· {post.readTime}</span>}
-            {post.publishDate && <span>· {ctx.ui.updated} {post.publishDate}</span>}
+            {post.readTime && <span>{post.readTime}</span>}
+            {post.publishDate && <span>{ctx.ui.updated} {post.publishDate}</span>}
           </div>
           <article className="md" style={{ marginTop: 28 }}>
             <ReactMarkdown remarkPlugins={[remarkGfm]}>{body}</ReactMarkdown>
