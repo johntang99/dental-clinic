@@ -2,12 +2,16 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Ic } from './Icons';
+import { renderScene, type ImplantLabels } from './heroScenes';
 
 export interface HeroSlide {
   id: string;
   tab: string;
   tone?: 'light' | 'dark';
   image?: string;
+  /** illustrated background instead of a photo, e.g. "implant-cross-section" */
+  scene?: string;
+  sceneLabels?: ImplantLabels;
   imageAlt?: string;
   imagePosition?: string;
   caption?: { title?: string; text?: string };
@@ -28,7 +32,7 @@ export interface HeroSlide {
  */
 export default function HeroRotate({
   slides,
-  interval = 6500,
+  interval = 3000,
   label,
   switcherLabel,
 }: {
@@ -73,10 +77,18 @@ export default function HeroRotate({
       {slides.map((s, i) => (
         <div
           key={s.id}
-          className={`fh-bg ${s.tone || 'dark'}${i === index ? ' on' : ''}`}
+          className={`fh-bg tone-${s.tone || 'dark'}${i === index ? ' on' : ''}`}
           aria-hidden={i !== index}
         >
-          {s.image && (
+          {s.scene ? (
+            <svg
+              viewBox="0 0 1600 900"
+              preserveAspectRatio="xMaxYMid slice"
+              role="img"
+              aria-label={s.imageAlt || ''}
+              dangerouslySetInnerHTML={{ __html: renderScene(s.scene, s.sceneLabels) || '' }}
+            />
+          ) : s.image && (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={s.image}
@@ -101,7 +113,7 @@ export default function HeroRotate({
             return (
               <div
                 key={s.id}
-                className={`fh-txt ${s.tone || 'dark'}${i === index ? ' on' : ''}`}
+                className={`fh-txt tone-${s.tone || 'dark'}${i === index ? ' on' : ''}`}
                 aria-hidden={i !== index}
               >
                 {s.kicker && <div className="kick">{s.kicker}</div>}

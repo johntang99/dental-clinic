@@ -5,7 +5,7 @@
   },
   "hero": {
     "variant": "photo-rotate",
-    "interval": 6500,
+    "interval": 3000,
     "label": "轮播",
     "slides": [
       {
@@ -98,13 +98,7 @@
         "id": "c",
         "tab": "种植牙 · LANAP",
         "tone": "dark",
-        "image": "https://images.unsplash.com/photo-1777444270707-850bfe730c10?w=1400&q=80&fm=jpg&fit=crop",
-        "imageAlt": "种植牙结构模型",
-        "imagePosition": "70% 50%",
-        "caption": {
-          "title": "3D 导航植牙",
-          "text": "种植体、基台与牙冠结构示意"
-        },
+        "imageAlt": "种植牙结构剖面示意图",
         "kicker": "重点项目 · 种植牙 与 LANAP",
         "title": "3D 导航植牙",
         "titleAccent": "种得准，用得久",
@@ -135,7 +129,27 @@
             "value": "LANAP",
             "label": "激光牙周治疗\n专门训练"
           }
-        ]
+        ],
+        "scene": "implant-cross-section",
+        "sceneLabels": {
+          "crown": [
+            "牙冠",
+            "咀嚼与美观"
+          ],
+          "abutment": [
+            "基台",
+            "连接牙冠"
+          ],
+          "implant": [
+            "钛合金植体",
+            "与骨结合"
+          ],
+          "gum": "牙龈",
+          "bone": [
+            "牙槽骨",
+            "健康是根基"
+          ]
+        }
       }
     ]
   },

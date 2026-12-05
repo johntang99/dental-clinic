@@ -5,7 +5,7 @@
   },
   "hero": {
     "variant": "photo-rotate",
-    "interval": 6500,
+    "interval": 3000,
     "label": "슬라이드",
     "slides": [
       {
@@ -98,13 +98,7 @@
         "id": "c",
         "tab": "임플란트 · LANAP",
         "tone": "dark",
-        "image": "https://images.unsplash.com/photo-1777444270707-850bfe730c10?w=1400&q=80&fm=jpg&fit=crop",
-        "imageAlt": "임플란트 구조 모형",
-        "imagePosition": "70% 50%",
-        "caption": {
-          "title": "3D 네비게이션 임플란트",
-          "text": "임플란트 픽스처, 지대주, 크라운 구조 예시"
-        },
+        "imageAlt": "임플란트 구조 단면도",
         "kicker": "중점 진료 · 임플란트와 LANAP",
         "title": "3D 네비게이션 임플란트",
         "titleAccent": "정확하게, 오래가도록",
@@ -135,7 +129,27 @@
             "value": "LANAP",
             "label": "레이저 잇몸 치료\n전문 교육 이수"
           }
-        ]
+        ],
+        "scene": "implant-cross-section",
+        "sceneLabels": {
+          "crown": [
+            "크라운",
+            "저작 기능과 심미"
+          ],
+          "abutment": [
+            "지대주",
+            "크라운 연결"
+          ],
+          "implant": [
+            "티타늄 임플란트",
+            "뼈와 결합"
+          ],
+          "gum": "잇몸",
+          "bone": [
+            "치조골",
+            "건강한 토대"
+          ]
+        }
       }
     ]
   },

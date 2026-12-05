@@ -5,7 +5,7 @@
   },
   "hero": {
     "variant": "photo-rotate",
-    "interval": 6500,
+    "interval": 3000,
     "label": "Slideshow",
     "slides": [
       {
@@ -98,13 +98,7 @@
         "id": "c",
         "tab": "Implants · LANAP",
         "tone": "dark",
-        "image": "https://images.unsplash.com/photo-1777444270707-850bfe730c10?w=1400&q=80&fm=jpg&fit=crop",
-        "imageAlt": "Dental implant model",
-        "imagePosition": "70% 50%",
-        "caption": {
-          "title": "3D-guided implants",
-          "text": "Illustration of implant, abutment and crown"
-        },
+        "imageAlt": "Cross-section illustration of a dental implant",
         "kicker": "Our focus · Implants & LANAP",
         "title": "3D-guided implants",
         "titleAccent": "Precise, built to last",
@@ -135,7 +129,27 @@
             "value": "LANAP",
             "label": "Laser gum therapy\nspecialized training"
           }
-        ]
+        ],
+        "scene": "implant-cross-section",
+        "sceneLabels": {
+          "crown": [
+            "Crown",
+            "Chewing & appearance"
+          ],
+          "abutment": [
+            "Abutment",
+            "Connects the crown"
+          ],
+          "implant": [
+            "Titanium implant",
+            "Fuses with bone"
+          ],
+          "gum": "Gum",
+          "bone": [
+            "Jawbone",
+            "The foundation"
+          ]
+        }
       }
     ]
   },
