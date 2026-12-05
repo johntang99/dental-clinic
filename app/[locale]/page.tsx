@@ -260,13 +260,14 @@ export default async function HomePage({ params }: PageProps) {
               .map((t: any) => ({ quote: t.text, name: t.patientName, condition: t.serviceCategory }));
         return (
           <TestimonialsSection
+            locale={locale}
             {...content.testimonials}
             testimonials={testimonialsList}
           />
         );
       }
       case 'howItWorks':
-        return content.howItWorks ? <HowItWorksSection {...content.howItWorks} /> : null;
+        return content.howItWorks ? <HowItWorksSection locale={locale} {...content.howItWorks} /> : null;
       case 'conditions':
         return content.conditions ? <ConditionsSection {...content.conditions} /> : null;
       case 'services':
@@ -288,10 +289,11 @@ export default async function HomePage({ params }: PageProps) {
       case 'firstVisit':
         return content.firstVisit ? <FirstVisitSection {...content.firstVisit} /> : null;
       case 'whyChooseUs':
-        return content.whyChooseUs ? <WhyChooseUsSection {...content.whyChooseUs} /> : null;
+        return content.whyChooseUs ? <WhyChooseUsSection locale={locale} {...content.whyChooseUs} /> : null;
       case 'cta':
         return content.cta ? (
           <CTASection
+            locale={locale}
             {...content.cta}
             primaryCta={localizedSectionCtaPrimary}
             secondaryCta={localizedSectionCtaSecondary}

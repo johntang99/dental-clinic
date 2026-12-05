@@ -100,6 +100,7 @@ export default async function InsurancePage({ params }: InsurancePageProps) {
     <main className="min-h-screen">
       {/* Hero */}
       <HeroSection
+        locale={locale}
         variant={(hero.variant as HeroVariant) || 'centered'}
         tagline={hero.title}
         description={hero.subtitle}

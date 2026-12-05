@@ -8,6 +8,7 @@ import { buildPageMetadata } from '@/lib/seo';
 import { Locale } from '@/lib/types';
 import { Badge, Card, Icon, Tabs } from '@/components/ui';
 import CTASection from '@/components/sections/CTASection';
+import StatisticsSection from '@/components/sections/StatisticsSection';
 import HeroSection from '@/components/sections/Hero';
 import { HeroVariant } from '@/lib/section-variants';
 import { isSignature } from '@/lib/signature/skin';
@@ -155,6 +156,7 @@ export default async function CaseStudiesPage({ params }: CaseStudiesPageProps) 
       {/* Hero Section */}
       {isEnabled('hero') && (
         <HeroSection
+          locale={locale}
           variant={(hero.variant as HeroVariant) || 'split-photo-right'}
           tagline={hero.title}
           description={hero.subtitle}
@@ -306,41 +308,9 @@ export default async function CaseStudiesPage({ params }: CaseStudiesPageProps) 
 
       {/* Statistics */}
       {isEnabled('statistics') && (
-        <section className="py-16 lg:py-24 bg-white" style={sectionStyle('statistics')} data-section="statistics">
-        <div className="container mx-auto px-4">
-          <div className="max-w-5xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-heading font-bold text-gray-900">
-                {statistics.title}
-              </h2>
-            </div>
-            <div
-              className={
-                statsVariant === 'horizontal-row'
-                  ? 'grid sm:grid-cols-2 lg:grid-cols-4 gap-6'
-                  : statsVariant === 'vertical-cards'
-                    ? 'grid gap-4'
-                    : statsVariant === 'inline-badges'
-                      ? 'flex flex-wrap justify-center gap-4'
-                      : 'grid sm:grid-cols-2 lg:grid-cols-4 gap-6'
-              }
-            >
-              {statistics.stats.map((stat, idx) => (
-                <Card
-                  key={idx}
-                  className={`text-center p-6 ${statsVariant === 'inline-badges' ? 'min-w-[180px]' : ''}`}
-                >
-                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                    <Icon name={stat.icon as any} className="text-primary" />
-                  </div>
-                  <div className="text-2xl font-bold text-gray-900 mb-1">{stat.number}</div>
-                  <div className="text-sm text-gray-600">{stat.label}</div>
-                </Card>
-              ))}
-            </div>
-          </div>
+        <div style={sectionStyle('statistics')} data-section="statistics">
+          <StatisticsSection variant={statsVariant as any} title={statistics.title} stats={statistics.stats} locale={locale} />
         </div>
-        </section>
       )}
 
       {/* CTA */}

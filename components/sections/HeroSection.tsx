@@ -755,14 +755,18 @@ function HeroContent({
       </h1>
       
       {/* Tagline */}
-      <p className={cn('text-heading mb-6 animate-fade-in animate-delay-100', taglineColor)}>
-        {tagline}
-      </p>
+      {tagline && (
+        <p className={cn('text-heading mb-6 animate-fade-in animate-delay-100', taglineColor)}>
+          {tagline}
+        </p>
+      )}
       
       {/* Description */}
-      <p className={cn('text-lg mb-8 max-w-2xl animate-fade-in animate-delay-200', descColor, align === 'center' && 'mx-auto')}>
-        {description}
-      </p>
+      {description && (
+        <p className={cn('text-lg mb-8 max-w-2xl animate-fade-in animate-delay-200', descColor, align === 'center' && 'mx-auto')}>
+          {description}
+        </p>
+      )}
       
       {/* CTAs */}
       {(primaryCta || secondaryCta) && (

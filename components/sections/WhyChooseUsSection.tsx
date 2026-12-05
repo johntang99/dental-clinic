@@ -1,4 +1,7 @@
 import Image from 'next/image';
+import { isSgLayout } from '@/lib/section-layouts';
+import { BlockView } from '@/components/signature/Blocks';
+import { SgEmbed, embedCtx, localeFrom } from './bridge';
 import { Badge, Card, CardHeader, CardTitle, CardContent } from '@/components/ui';
 import { cn } from '@/lib/utils';
 import { Feature } from '@/lib/types';
@@ -15,7 +18,9 @@ export interface WhyChooseUsSectionProps {
   title: string;
   subtitle?: string;
   features: Feature[];
-  variant?: 'cards' | 'grid-icons' | 'list';
+  variant?: 'cards' | 'grid-icons' | 'list' | 'icon-cards';
+  /** page locale (labels and links of the signature layout) */
+  locale?: string;
   className?: string;
 }
 
@@ -26,7 +31,16 @@ export default function WhyChooseUsSection({
   features,
   variant = 'cards',
   className,
+  locale,
 }: WhyChooseUsSectionProps) {
+  if (isSgLayout('cards', variant)) {
+    const block = { type: 'cards', title, text: subtitle, items: (features || []).map((f) => ({ icon: f.icon, title: f.title, text: f.description })) };
+    return (
+      <SgEmbed>
+        <BlockView block={block} ctx={embedCtx(localeFrom(locale))} />
+      </SgEmbed>
+    );
+  }
   return (
     <section className={cn('section-padding bg-white', className)}>
       <div className="container-custom">

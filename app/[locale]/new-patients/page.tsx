@@ -165,6 +165,7 @@ export default async function NewPatientsPage({ params }: NewPatientsPageProps) 
       {/* Hero Section */}
       {isEnabled('hero') && (
         <HeroSection
+          locale={locale}
           variant={(hero.variant as HeroVariant) || 'split-photo-right'}
           tagline={hero.title}
           description={hero.subtitle}

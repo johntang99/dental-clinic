@@ -5,7 +5,8 @@ import { pruneSchema } from '@/lib/structured-data';
 import { loadSignatureContext, loadSignaturePage, localizeUrl, type SignatureContext } from '@/lib/signature/data';
 import type { SgPageHead, SgPage } from '@/lib/signature/types';
 import type { Locale } from '@/lib/types';
-import Blocks, { Btn, CtaBand, FaqSchema, Ph, Reviews, mapsUrl, type BlockExtras } from './Blocks';
+import Blocks, { Btn, CtaBand, CtaClassic, FaqSchema, Ph, Reviews, mapsUrl, type BlockExtras } from './Blocks';
+import { classicLayout } from '@/lib/section-layouts';
 import type { HeroSlide } from './HeroRotate';
 import Hero from '@/components/sections/Hero';
 import MapSvg from './MapSvg';
@@ -44,6 +45,36 @@ export function PageHead({ head, ctx, crumbs }: { head: SgPageHead; ctx: Signatu
 
 const firstLine = (s?: string) => (s || '').split('\n')[0];
 
+/** Page top: the signature page header, or any shared hero layout (head.variant). */
+function Top({ head, ctx, crumbs }: { head: SgPageHead; ctx: SignatureContext; crumbs: Crumb[] }) {
+  if (!head.variant || head.variant === 'page-header') return <PageHead head={head} ctx={ctx} crumbs={crumbs} />;
+  const [primary, secondary] = (head.buttons || []).map((b) => ({ text: b.text, link: localizeUrl(b.url, ctx.locale) }));
+  return (
+    <Hero
+      skin="signature"
+      variant={head.variant}
+      businessName={head.title}
+      tagline={head.lead || ''}
+      description=""
+      image={head.image}
+      primaryCta={primary}
+      secondaryCta={secondary}
+      priority
+    />
+  );
+}
+
+/** Page-level booking bar (page.cta): signature band or a classic layout. */
+function PageCta({ ctx, cta }: { ctx: SignatureContext; cta: SgPage['cta'] }) {
+  if (!cta) return null;
+  const layout = classicLayout('cta', typeof cta === 'object' ? cta.variant : undefined);
+  return (
+    <div data-section="cta" style={{ display: 'contents' }}>
+      {layout ? <CtaClassic ctx={ctx} layout={layout} /> : <CtaBand ctx={ctx} />}
+    </div>
+  );
+}
+
 function crumbsFor(ctx: SignatureContext, head: SgPageHead, parent?: Crumb): Crumb[] {
   return [{ label: ctx.ui.home, url: '/' }, ...(parent ? [parent] : []), { label: head.crumbLabel || firstLine(head.title) }];
 }
@@ -77,11 +108,7 @@ export async function SignatureHome({ siteId, locale }: { siteId: string; locale
         </div>
       )}
       <Blocks blocks={page.blocks} ctx={ctx} />
-      {page.cta && (
-        <div data-section="cta" style={{ display: 'contents' }}>
-          <CtaBand ctx={ctx} />
-        </div>
-      )}
+      <PageCta ctx={ctx} cta={page.cta} />
     </>
   );
 }
@@ -106,15 +133,11 @@ export async function SignatureStandard({
     <>
       {page.head && (
         <div data-section="head" style={{ display: 'contents' }}>
-          <PageHead head={page.head} ctx={ctx} crumbs={crumbsFor(ctx, page.head)} />
+          <Top head={page.head} ctx={ctx} crumbs={crumbsFor(ctx, page.head)} />
         </div>
       )}
       <Blocks blocks={page.blocks} ctx={full} />
-      {page.cta && (
-        <div data-section="cta" style={{ display: 'contents' }}>
-          <CtaBand ctx={ctx} />
-        </div>
-      )}
+      <PageCta ctx={ctx} cta={page.cta} />
     </>
   );
 }
@@ -129,7 +152,7 @@ export async function SignatureService({ siteId, locale, slug }: { siteId: strin
   const parent = service.featured ? undefined : { label: ctx.ui.services, url: '/services' };
   return (
     <>
-      <PageHead head={head} ctx={ctx} crumbs={crumbsFor(ctx, head, parent)} />
+      <Top head={head} ctx={ctx} crumbs={crumbsFor(ctx, head, parent)} />
       <Blocks blocks={service.blocks} ctx={{ ...ctx, currentSlug: slug }} />
       {service.cta !== false && <CtaBand ctx={ctx} />}
     </>

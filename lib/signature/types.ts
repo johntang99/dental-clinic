@@ -83,6 +83,8 @@ export interface SgPageHead {
   icon?: string;
   crumbLabel?: string;
   buttons?: SgButton[];
+  /** layout: 'page-header' (default) or a hero layout id */
+  variant?: string;
 }
 
 export type SgBlock = { type: string; bg?: 'field' | 'dark'; [key: string]: any };
@@ -91,7 +93,8 @@ export interface SgPage {
   seo?: { title?: string; description?: string; ogImage?: string };
   head?: SgPageHead;
   blocks?: SgBlock[];
-  cta?: boolean;
+  /** booking bar: true, or { variant } to pick its layout */
+  cta?: boolean | { variant?: string };
   [key: string]: any;
 }
 

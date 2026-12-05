@@ -1,4 +1,7 @@
 import { Badge, Card, CardContent } from '@/components/ui';
+import { isSgLayout } from '@/lib/section-layouts';
+import { BlockView } from '@/components/signature/Blocks';
+import { SgEmbed, embedCtx, localeFrom } from './bridge';
 import { cn } from '@/lib/utils';
 import { Step } from '@/lib/types';
 
@@ -7,9 +10,11 @@ export interface HowItWorksSectionProps {
   title: string;
   subtitle?: string;
   steps: Step[];
-  variant?: 'horizontal' | 'vertical' | 'cards' | 'vertical-image-right';
+  variant?: 'horizontal' | 'vertical' | 'cards' | 'vertical-image-right' | 'top-rule';
   image?: string;
   imageAlt?: string;
+  /** page locale (labels and links of the signature layout) */
+  locale?: string;
   className?: string;
 }
 
@@ -22,7 +27,16 @@ export default function HowItWorksSection({
   image,
   imageAlt,
   className,
+  locale,
 }: HowItWorksSectionProps) {
+  if (isSgLayout('steps', variant)) {
+    const block = { type: 'steps', title, text: subtitle, items: (steps || []).map((st) => ({ title: st.title, text: st.description })) };
+    return (
+      <SgEmbed>
+        <BlockView block={block} ctx={embedCtx(localeFrom(locale))} />
+      </SgEmbed>
+    );
+  }
   return (
     <section className={cn('section-padding bg-white', className)}>
       <div className="container-custom">

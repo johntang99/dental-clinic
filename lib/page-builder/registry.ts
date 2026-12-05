@@ -53,6 +53,55 @@ const HERO_VARIANTS: VariantDef[] = [
   v('smile-draw', '微笑动画', 'Smile animation', '微笑线条动画 + 漂浮元素', 'Animated smile line with floating shapes'),
 ];
 
+// Inner-page top: the signature page header or any hero layout.
+const PAGE_HERO_VARIANTS: VariantDef[] = [
+  v('page-header', '页面标题区', 'Page header', '面包屑 + 标题 + 导语，右侧照片', 'Breadcrumb, title and lead, photo on the right'),
+  ...HERO_VARIANTS,
+];
+
+// Shared sections (lib/section-layouts.ts): signature look first, then the classic layouts.
+const TESTIMONIAL_VARIANTS = [
+  v('side-carousel', '左文右轮播', 'Text + sliding reviews', '左边标题说明，右边评价自动轮播', 'Heading on the left, reviews slide on the right'),
+  v('carousel', '横向轮播', 'Carousel', '评价横向滑动', 'Sliding row of reviews'),
+  v('grid', '网格', 'Grid', '整齐排列的评价卡片', 'Even grid of review cards'),
+  v('masonry', '瀑布流', 'Masonry', '高低错落的卡片', 'Staggered cards'),
+  v('slider-vertical', '竖向滑动', 'Vertical slider', '一次一条，上下切换', 'One at a time, vertical'),
+  v('featured-single', '单条大评价', 'Featured single', '一条大号评价', 'One large quote'),
+];
+const STEP_VARIANTS = [
+  v('top-rule', '色条步骤', 'Steps with top rule', '每步顶部色条，横向排列', 'Coloured rule over each step, in a row'),
+  v('horizontal', '横向步骤', 'Horizontal', '步骤从左到右', 'Steps left to right'),
+  v('vertical', '竖向步骤', 'Vertical', '步骤从上到下', 'Steps top to bottom'),
+  v('cards', '步骤卡片', 'Cards', '每步一张卡片', 'One card per step'),
+  v('vertical-image-right', '竖向步骤 + 右图', 'Vertical + image', '左边步骤，右边照片', 'Steps left, photo right'),
+];
+const BLOG_VARIANTS = [
+  v('card-row', '图文卡片', 'Photo cards', '三列文章卡片：图片、分类、标题、摘要', 'Three article cards: photo, category, title, excerpt'),
+  v('cards-grid', '卡片网格', 'Card grid'),
+  v('featured-side', '大图 + 列表', 'Featured + list'),
+  v('list-detailed', '详细列表', 'Detailed list'),
+  v('carousel', '横向轮播', 'Carousel'),
+];
+const FEATURE_VARIANTS = [
+  v('icon-cards', '简洁图标卡片', 'Simple icon cards', '线条图标 + 标题 + 说明', 'Line icon, title and text'),
+  v('cards', '卡片', 'Cards'),
+  v('grid-icons', '图标网格', 'Icon grid'),
+  v('list', '列表', 'List'),
+];
+const STAT_VARIANTS = [
+  v('dark-band', '深色数据栏', 'Dark band', '深色底，一行大数字', 'Big numbers in a row on a dark band'),
+  v('grid-2x2', '2×2 网格', '2×2 grid'),
+  v('horizontal-row', '横排', 'Row'),
+  v('vertical-cards', '竖排卡片', 'Vertical cards'),
+];
+const CTA_VARIANTS = [
+  v('band', '深色通栏', 'Dark band', '深色通栏，左边文字，右边按钮', 'Dark band, text left, buttons right'),
+  v('centered', '居中', 'Centered'),
+  v('split', '图文分栏', 'Split'),
+  v('banner', '通栏横幅', 'Banner'),
+  v('card-elevated', '浮起卡片', 'Elevated card'),
+];
+
 // Service catalog ("all services" section) — components/sections/ServiceCatalog.tsx.
 // Shared by classic services pages and the signature services-hub block.
 const CATALOG_VARIANTS = [
@@ -69,28 +118,10 @@ const CATALOG_VARIANTS = [
 export const SECTION_TYPES: Record<string, SectionTypeDef> = {
   // ── classic sections ────────────────────────────────────────────────
   hero: { label: { zh: '首屏大图', en: 'Hero' }, desc: { zh: '页面最上方的大标题和图片', en: 'Top of the page: headline and photo' }, variants: HERO_VARIANTS, defaultVariant: 'split-photo-right' },
+  pageHero: { label: { zh: '页面首屏', en: 'Page top' }, desc: { zh: '页面最上方：标题区或大图', en: 'Top of the page: header or hero' }, variants: PAGE_HERO_VARIANTS, defaultVariant: 'split-photo-right' },
   credentials: { label: { zh: '资历标志', en: 'Credentials' }, desc: { zh: '首屏下方的资历/认证标志', en: 'Badges under the hero' } },
-  testimonials: {
-    label: { zh: '患者评价', en: 'Testimonials' },
-    variants: [
-      v('carousel', '横向轮播', 'Carousel', '评价横向滑动', 'Sliding row of reviews'),
-      v('grid', '网格', 'Grid', '整齐排列的评价卡片', 'Even grid of review cards'),
-      v('masonry', '瀑布流', 'Masonry', '高低错落的卡片', 'Staggered cards'),
-      v('slider-vertical', '竖向滑动', 'Vertical slider', '一次一条，上下切换', 'One at a time, vertical'),
-      v('featured-single', '单条大评价', 'Featured single', '一条大号评价', 'One large quote'),
-    ],
-    defaultVariant: 'carousel',
-  },
-  howItWorks: {
-    label: { zh: '就诊流程', en: 'How it works' },
-    variants: [
-      v('horizontal', '横向步骤', 'Horizontal', '步骤从左到右', 'Steps left to right'),
-      v('vertical', '竖向步骤', 'Vertical', '步骤从上到下', 'Steps top to bottom'),
-      v('cards', '步骤卡片', 'Cards', '每步一张卡片', 'One card per step'),
-      v('vertical-image-right', '竖向步骤 + 右图', 'Vertical + image', '左边步骤，右边照片', 'Steps left, photo right'),
-    ],
-    defaultVariant: 'horizontal',
-  },
+  testimonials: { label: { zh: '患者评价', en: 'Testimonials' }, variants: TESTIMONIAL_VARIANTS, defaultVariant: 'carousel' },
+  howItWorks: { label: { zh: '就诊流程', en: 'How it works' }, variants: STEP_VARIANTS, defaultVariant: 'horizontal' },
   conditions: {
     label: { zh: '症状/问题', en: 'Conditions' },
     variants: [
@@ -119,16 +150,7 @@ export const SECTION_TYPES: Record<string, SectionTypeDef> = {
     defaultVariant: 'detail-alternating',
   },
   seoHub: { label: { zh: '本地专题链接', en: 'Local SEO links' }, desc: { zh: '指向本地 SEO 页面的链接块', en: 'Links to local SEO pages' } },
-  blog: {
-    label: { zh: '文章预览', en: 'Blog preview' },
-    variants: [
-      v('cards-grid', '卡片网格', 'Card grid'),
-      v('featured-side', '大图 + 列表', 'Featured + list'),
-      v('list-detailed', '详细列表', 'Detailed list'),
-      v('carousel', '横向轮播', 'Carousel'),
-    ],
-    defaultVariant: 'cards-grid',
-  },
+  blog: { label: { zh: '文章预览', en: 'Blog preview' }, variants: BLOG_VARIANTS, defaultVariant: 'cards-grid' },
   gallery: {
     label: { zh: '照片墙', en: 'Gallery' },
     variants: [v('grid-uniform', '整齐网格', 'Uniform grid'), v('grid-masonry', '瀑布流', 'Masonry'), v('carousel', '轮播', 'Carousel')],
@@ -136,21 +158,8 @@ export const SECTION_TYPES: Record<string, SectionTypeDef> = {
   },
   caseStudies: { label: { zh: '案例预览', en: 'Case studies' } },
   firstVisit: { label: { zh: '首次就诊', en: 'First visit' } },
-  whyChooseUs: {
-    label: { zh: '选择我们的理由', en: 'Why choose us' },
-    variants: [v('cards', '卡片', 'Cards'), v('grid-icons', '图标网格', 'Icon grid'), v('list', '列表', 'List')],
-    defaultVariant: 'cards',
-  },
-  cta: {
-    label: { zh: '预约栏', en: 'Booking bar' },
-    variants: [
-      v('centered', '居中', 'Centered'),
-      v('split', '图文分栏', 'Split'),
-      v('banner', '通栏横幅', 'Banner'),
-      v('card-elevated', '浮起卡片', 'Elevated card'),
-    ],
-    defaultVariant: 'centered',
-  },
+  whyChooseUs: { label: { zh: '选择我们的理由', en: 'Why choose us' }, variants: FEATURE_VARIANTS, defaultVariant: 'cards' },
+  cta: { label: { zh: '预约栏', en: 'Booking bar' }, variants: CTA_VARIANTS, defaultVariant: 'centered' },
   intro: {
     label: { zh: '介绍', en: 'Introduction' },
     variants: [v('centered', '居中', 'Centered'), v('left', '左对齐', 'Left aligned')],
@@ -167,11 +176,7 @@ export const SECTION_TYPES: Record<string, SectionTypeDef> = {
   journey: { label: { zh: '从业经历', en: 'Journey' }, variants: [v('prose', '文章', 'Prose'), v('card', '卡片', 'Card')], defaultVariant: 'prose' },
   affiliations: { label: { zh: '协会与进修', en: 'Affiliations & education' }, variants: [v('compact', '紧凑', 'Compact'), v('detailed', '详细', 'Detailed')], defaultVariant: 'compact' },
   clinic: { label: { zh: '诊所信息', en: 'Clinic' }, variants: [v('split', '分栏', 'Split'), v('cards', '卡片', 'Cards')], defaultVariant: 'split' },
-  statistics: {
-    label: { zh: '数据统计', en: 'Statistics' },
-    variants: [v('grid-2x2', '2×2 网格', '2×2 grid'), v('horizontal-row', '横排', 'Row'), v('vertical-cards', '竖排卡片', 'Vertical cards')],
-    defaultVariant: 'grid-2x2',
-  },
+  statistics: { label: { zh: '数据统计', en: 'Statistics' }, variants: STAT_VARIANTS, defaultVariant: 'grid-2x2' },
   categoriesLayout: {
     label: { zh: '分类展示', en: 'Categories' },
     variants: [v('categories-tabs', '分类标签页', 'Category tabs'), v('category-detail-alternating', '分类图文交替', 'Alternating categories')],
@@ -188,9 +193,9 @@ export const SECTION_TYPES: Record<string, SectionTypeDef> = {
   seo: { label: { zh: 'SEO 搜索设置', en: 'SEO' }, desc: { zh: '搜索结果里显示的标题和描述', en: 'Title and description shown in search results' } },
 
   // ── signature blocks (DC-style pages; more variants arrive in Phase 3) ──
-  'sg-head': { label: { zh: '页面标题区', en: 'Page header' }, desc: { zh: '页面顶部标题、导语和按钮', en: 'Page title, lead and buttons' } },
-  'sg-cta': { label: { zh: '预约栏', en: 'Booking bar' }, desc: { zh: '页面底部预约号召（文字在网站设置-页脚，所有页面共用）', en: 'Booking call to action (text set once in footer settings)' } },
-  stats: { label: { zh: '数据栏', en: 'Stats' } },
+  'sg-head': { label: { zh: '页面首屏', en: 'Page top' }, desc: { zh: '页面最上方：标题区或大图', en: 'Top of the page: header or hero' }, variants: PAGE_HERO_VARIANTS, defaultVariant: 'page-header' },
+  'sg-cta': { label: { zh: '预约栏', en: 'Booking bar' }, variants: CTA_VARIANTS, defaultVariant: 'band', desc: { zh: '页面底部预约号召（文字在网站设置-页脚，所有页面共用）', en: 'Booking call to action (text set once in footer settings)' } },
+  stats: { label: { zh: '数据栏', en: 'Stats' }, variants: STAT_VARIANTS, defaultVariant: 'dark-band' },
   programs: { label: { zh: '特色项目', en: 'Featured programs' } },
   doctor: { label: { zh: '医生介绍', en: 'Doctor' } },
   'services-grid': {
@@ -212,10 +217,10 @@ export const SECTION_TYPES: Record<string, SectionTypeDef> = {
     defaultVariant: 'icon-cards',
   },
   clinics: { label: { zh: '诊所卡片', en: 'Clinics' } },
-  reviews: { label: { zh: '患者评价', en: 'Reviews' }, desc: { zh: '评价内容在网站设置-页脚', en: 'Review items live in footer settings' } },
-  articles: { label: { zh: '文章列表', en: 'Articles' } },
-  cards: { label: { zh: '卡片', en: 'Cards' } },
-  steps: { label: { zh: '流程步骤', en: 'Steps' } },
+  reviews: { label: { zh: '患者评价', en: 'Reviews' }, desc: { zh: '评价内容在网站设置-页脚', en: 'Review items live in footer settings' }, variants: TESTIMONIAL_VARIANTS, defaultVariant: 'side-carousel' },
+  articles: { label: { zh: '文章列表', en: 'Articles' }, variants: BLOG_VARIANTS, defaultVariant: 'card-row' },
+  cards: { label: { zh: '卡片', en: 'Cards' }, variants: FEATURE_VARIANTS, defaultVariant: 'icon-cards' },
+  steps: { label: { zh: '流程步骤', en: 'Steps' }, variants: STEP_VARIANTS, defaultVariant: 'top-rule' },
   'when-steps': { label: { zh: '就诊情况与流程', en: 'When to visit + steps' } },
   split: { label: { zh: '图文', en: 'Text + image' } },
   table: { label: { zh: '表格', en: 'Table' } },
@@ -278,7 +283,7 @@ export const CLASSIC_PAGES: Record<string, ClassicPageDef> = {
     label: { zh: '关于我们', en: 'About' },
     layout: true,
     sections: [
-      s('hero', 'hero', ['hero'], 'auto'),
+      s('hero', 'pageHero', ['hero'], 'auto'),
       s('profile', 'profile', ['profile'], 'auto'),
       s('credentials', 'credentialsList', ['credentials'], 'auto'),
       s('specializations', 'specializations', ['specializations'], 'auto'),
@@ -296,7 +301,7 @@ export const CLASSIC_PAGES: Record<string, ClassicPageDef> = {
     label: { zh: '服务', en: 'Services' },
     layout: true,
     sections: [
-      s('hero', 'hero', ['hero'], 'auto'),
+      s('hero', 'pageHero', ['hero'], 'auto'),
       s('overview', 'intro', ['overview'], 'auto'),
       s('services', 'servicesList', ['servicesList', 'categories', 'trustBar'], [['servicesList', 'variant']]),
       s('faq', 'faq', ['faq']),
@@ -308,7 +313,7 @@ export const CLASSIC_PAGES: Record<string, ClassicPageDef> = {
     label: { zh: '案例', en: 'Case studies' },
     layout: true,
     sections: [
-      s('hero', 'hero', ['hero'], 'auto'),
+      s('hero', 'pageHero', ['hero'], 'auto'),
       s('introduction', 'intro', ['introduction'], 'auto'),
       s('studies', 'generic', ['caseStudies', 'categories']),
       s('statistics', 'statistics', ['statistics'], 'auto'),
@@ -319,7 +324,7 @@ export const CLASSIC_PAGES: Record<string, ClassicPageDef> = {
     label: { zh: '联系我们', en: 'Contact' },
     layout: true,
     sections: [
-      s('hero', 'hero', ['hero'], 'auto'),
+      s('hero', 'pageHero', ['hero'], 'auto'),
       s('introduction', 'intro', ['introduction'], 'auto'),
       s('emergency', 'generic', ['emergency']),
       s('contactMethods', 'generic', ['contactMethods']),
@@ -331,7 +336,7 @@ export const CLASSIC_PAGES: Record<string, ClassicPageDef> = {
     label: { zh: '照片', en: 'Gallery' },
     layout: true,
     sections: [
-      s('hero', 'hero', ['hero'], 'auto'),
+      s('hero', 'pageHero', ['hero'], 'auto'),
       s('galleryGrid', 'generic', ['introduction', 'categories', 'images']),
       s('visitInfo', 'generic', ['visitInfo']),
       s('cta', 'cta', ['cta'], 'auto'),
@@ -341,7 +346,7 @@ export const CLASSIC_PAGES: Record<string, ClassicPageDef> = {
     label: { zh: '症状', en: 'Conditions' },
     layout: true,
     sections: [
-      s('hero', 'hero', ['hero'], 'auto'),
+      s('hero', 'pageHero', ['hero'], 'auto'),
       s('introduction', 'intro', ['introduction'], 'auto'),
       s('featured', 'generic', ['featured']),
       s('categories', 'categoriesLayout', ['categories'], [['layoutVariant']]),
@@ -353,7 +358,7 @@ export const CLASSIC_PAGES: Record<string, ClassicPageDef> = {
     label: { zh: '新患者须知', en: 'New patients' },
     layout: true,
     sections: [
-      s('hero', 'hero', ['hero'], 'auto'),
+      s('hero', 'pageHero', ['hero'], 'auto'),
       s('introduction', 'intro', ['introduction'], 'auto'),
       s('whatToExpect', 'generic', ['whatToExpect']),
       s('preparation', 'generic', ['preparation']),
@@ -368,7 +373,7 @@ export const CLASSIC_PAGES: Record<string, ClassicPageDef> = {
     label: { zh: '价格', en: 'Pricing' },
     layout: true,
     sections: [
-      s('hero', 'hero', ['hero'], 'auto'),
+      s('hero', 'pageHero', ['hero'], 'auto'),
       s('individualTreatments', 'generic', ['individualTreatments']),
       s('packages', 'generic', ['packages']),
       s('insurance', 'generic', ['insurance']),

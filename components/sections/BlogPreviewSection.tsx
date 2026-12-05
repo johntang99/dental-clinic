@@ -1,4 +1,7 @@
 import Link from 'next/link';
+import { isSgLayout } from '@/lib/section-layouts';
+import { BlockView } from '@/components/signature/Blocks';
+import { SgEmbed, embedCtx, localeFrom } from './bridge';
 import Image from 'next/image';
 import { Card, CardHeader, CardTitle, CardContent, Badge, Carousel } from '@/components/ui';
 import { cn } from '@/lib/utils';
@@ -15,7 +18,7 @@ export interface BlogPreviewSectionProps {
     text: string;
     url: string;
   };
-  variant?: 'cards-grid' | 'featured-side' | 'list-detailed' | 'carousel';
+  variant?: 'cards-grid' | 'featured-side' | 'list-detailed' | 'carousel' | 'card-row';
   className?: string;
 }
 
@@ -29,6 +32,15 @@ export default function BlogPreviewSection({
   variant = 'cards-grid',
   className,
 }: BlogPreviewSectionProps) {
+  if (isSgLayout('articles', variant)) {
+    const block = { type: 'articles', title, button: moreLink ? { text: moreLink.text, url: moreLink.url } : undefined };
+    const sgPosts = (posts || []).map((p) => ({ slug: p.slug, title: p.title, excerpt: p.excerpt, image: p.image, category: p.category, author: p.author, publishDate: p.publishDate }));
+    return (
+      <SgEmbed>
+        <BlockView block={block} ctx={embedCtx(localeFrom(locale), { posts: sgPosts })} />
+      </SgEmbed>
+    );
+  }
   const getLocalizedUrl = (url: string) => {
     if (!url.startsWith('/')) return url;
     if (url.startsWith(`/${locale}/`) || url === `/${locale}`) return url;

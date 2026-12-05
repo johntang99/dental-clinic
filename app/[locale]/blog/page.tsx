@@ -132,6 +132,7 @@ export default async function BlogPage({ params, searchParams }: BlogPageProps) 
     <main className="min-h-screen">
       {/* Hero Section */}
       <HeroSection
+        locale={locale}
         variant={(hero.variant as HeroVariant) || 'split-photo-right'}
         tagline={hero.title}
         description={hero.subtitle}

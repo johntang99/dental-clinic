@@ -75,6 +75,7 @@ export default async function TechnologyPage({ params }: TechnologyPageProps) {
     <main className="min-h-screen">
       {/* Hero */}
       <HeroSection
+        locale={locale}
         variant={(hero.variant as HeroVariant) || 'centered'}
         tagline={hero.title}
         description={hero.subtitle}

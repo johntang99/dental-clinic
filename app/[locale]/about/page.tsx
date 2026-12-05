@@ -322,6 +322,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
       {/* Hero Section */}
       {isEnabled('hero') && (
         <HeroSection
+          locale={locale}
           variant={(hero.variant as HeroVariant) || 'split-photo-right'}
           tagline={hero.title}
           description={hero.subtitle}

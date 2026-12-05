@@ -89,3 +89,25 @@ for them. On classic sites the slideshow sits in `.fhx` (`styles/hero-rotate.css
 Signature pages list 预约栏 on every page (pinned bottom); hiding it removes `cta` from the page,
 showing it (eye icon or 添加 Add) sets `cta: true`. Its text is in footer settings, shared by all pages.
 Classic pages use their `cta` section (per-page text, 4 layouts).
+
+## Shared section layouts (both page models)
+Every matching section offers one layout list: the signature look first, then the classic layouts.
+Ids per kind: `lib/section-layouts.ts`; labels: registry `*_VARIANTS`; thumbnails are copied between
+the matching types in `VariantThumb.tsx`.
+
+| Kind | Signature block (default) | Classic section (default) | Layouts |
+|---|---|---|---|
+| Reviews | `reviews` (`side-carousel`) | `testimonials` (`carousel`) | + carousel, grid, masonry, slider-vertical, featured-single |
+| Articles | `articles` (`card-row`) | `blog` (`cards-grid`) | + cards-grid, featured-side, list-detailed, carousel |
+| Steps | `steps` (`top-rule`) | `howItWorks` (`horizontal`) | + horizontal, vertical, cards, vertical-image-right |
+| Cards | `cards` (`icon-cards`) | `whyChooseUs` (`cards`) | + cards, grid-icons, list |
+| Stats | `stats` (`dark-band`) | `statistics` (`grid-2x2`) | + grid-2x2, horizontal-row, vertical-cards |
+| Booking bar | `page.cta` / `cta` block (`band`) | `cta` (`centered`) | + centered, split, banner, card-elevated |
+| Page top | `head` (`page-header`) | inner-page `hero` = `pageHero` | + the 11 hero layouts |
+
+How it renders (`components/sections/bridge.tsx`):
+- signature page, classic layout → `Blocks.tsx` maps the block to the classic component inside `.hx`.
+- classic page, signature look → the classic component builds a block and renders `BlockView` inside
+  `.sg.sg-embed` (classic theme colours mapped onto the signature tokens; icon sprite included).
+`page.cta` may be `true` or `{ variant }`; `head.variant` picks the page top layout.
+Classic sections take an optional `locale` for the signature layouts' labels and links.

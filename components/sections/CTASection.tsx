@@ -1,4 +1,7 @@
 import Link from 'next/link';
+import { isSgLayout } from '@/lib/section-layouts';
+import { BlockView } from '@/components/signature/Blocks';
+import { SgEmbed, embedCtx, localeFrom } from './bridge';
 import Image from 'next/image';
 import { Button, Card, CardContent } from '@/components/ui';
 import { cn } from '@/lib/utils';
@@ -16,8 +19,10 @@ export interface CTASectionProps {
     link: string;
   };
   contactInfo?: string;
-  variant?: 'centered' | 'split' | 'banner' | 'card-elevated';
+  variant?: 'centered' | 'split' | 'banner' | 'card-elevated' | 'band';
   image?: string;
+  /** page locale (labels and links of the signature layout) */
+  locale?: string;
   className?: string;
 }
 
@@ -30,7 +35,16 @@ export default function CTASection({
   variant = 'centered',
   image,
   className,
+  locale,
 }: CTASectionProps) {
+  if (isSgLayout('cta', variant)) {
+    const buttons = [primaryCta, secondaryCta].filter(Boolean).map((b) => ({ text: b!.text, url: b!.link }));
+    return (
+      <SgEmbed>
+        <BlockView block={{ type: 'cta', title, text: subtitle, buttons }} ctx={embedCtx(localeFrom(locale, primaryCta?.link, secondaryCta?.link))} />
+      </SgEmbed>
+    );
+  }
   // Render based on variant
   switch (variant) {
     case 'split':

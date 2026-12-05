@@ -153,7 +153,7 @@ export function signatureSections(content: any): BuilderSection[] {
     out.push({ key: 'hero', type: 'hero', hidden: false, movable: false, hideable: false, removable: false, anchor: 'hero', paths: [['hero']], variantPaths: [['hero', 'variant']], pinned: 'top' });
   }
   if (content?.head) {
-    out.push({ key: 'head', type: 'sg-head', hidden: false, movable: false, hideable: false, removable: false, anchor: 'head', paths: [['head']], pinned: 'top' });
+    out.push({ key: 'head', type: 'sg-head', hidden: false, movable: false, hideable: false, removable: false, anchor: 'head', paths: [['head']], variantPaths: [['head', 'variant']], pinned: 'top' });
   }
   (Array.isArray(content?.blocks) ? content.blocks : []).forEach((b: any, i: number) => {
     out.push({
@@ -172,7 +172,7 @@ export function signatureSections(content: any): BuilderSection[] {
   });
   // Booking bar: always listed so it can be switched on for any page; its text
   // lives in footer settings (shared by every page), the page only says yes/no.
-  out.push({ key: 'cta', type: 'sg-cta', hidden: !content?.cta, movable: false, hideable: true, removable: false, anchor: 'cta', paths: [['cta']], pinned: 'bottom' });
+  out.push({ key: 'cta', type: 'sg-cta', hidden: !content?.cta, movable: false, hideable: true, removable: false, anchor: 'cta', paths: [['cta']], variantPaths: [['cta', 'variant']], pinned: 'bottom' });
   const known = new Set(['seo', 'hero', 'head', 'blocks', 'cta']);
   for (const k of Object.keys(content || {})) {
     if (!known.has(k)) out.push({ ...genericFor(k), pinned: 'bottom' });

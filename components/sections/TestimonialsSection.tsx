@@ -1,10 +1,13 @@
 import { Badge } from '@/components/ui';
+import { isSgLayout } from '@/lib/section-layouts';
+import { BlockView } from '@/components/signature/Blocks';
+import { SgEmbed, embedCtx, localeFrom } from './bridge';
 import { Testimonial } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { Star, ArrowRight } from 'lucide-react';
 
 export interface TestimonialsSectionProps {
-  variant?: 'carousel' | 'grid' | 'masonry' | 'slider-vertical' | 'featured-single';
+  variant?: 'carousel' | 'grid' | 'masonry' | 'slider-vertical' | 'featured-single' | 'side-carousel';
   badge?: string;
   title: string;
   subtitle?: string;
@@ -17,6 +20,8 @@ export interface TestimonialsSectionProps {
     text: string;
     url: string;
   };
+  /** page locale (labels and links of the signature layout) */
+  locale?: string;
   className?: string;
 }
 
@@ -28,7 +33,23 @@ export default function TestimonialsSection({
   testimonials,
   moreLink,
   className,
+  locale,
 }: TestimonialsSectionProps) {
+  if (isSgLayout('reviews', variant)) {
+    const block = {
+      type: 'reviews',
+      tag: badge,
+      title,
+      text: subtitle,
+      button: moreLink ? { text: moreLink.text, url: moreLink.url } : undefined,
+      items: (testimonials || []).map((t) => ({ name: t.name, service: t.condition, text: t.quote, rating: 5 })),
+    };
+    return (
+      <SgEmbed>
+        <BlockView block={block} ctx={embedCtx(localeFrom(locale, moreLink?.url))} />
+      </SgEmbed>
+    );
+  }
   if (!testimonials || testimonials.length === 0) return null;
 
   const limited = testimonials.slice(0, 6);

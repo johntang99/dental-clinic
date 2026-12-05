@@ -122,6 +122,24 @@ for (const [variant, shapes] of Object.entries(CATALOG_THUMBS)) {
 }
 THUMBS['services:grid-cards'] = THUMBS['services:detail-alternating'];
 
+// signature looks of the shared sections (lib/section-layouts.ts)
+Object.assign(THUMBS, {
+  'hero:page-header': [['h', 8, 12, 30, 3], ['h', 8, 22, 48, 7], ['t', 8, 34, 48, 10], ['b', 8, 50, 22, 7], ['i', 64, 10, 48, 56]],
+  'testimonials:side-carousel': [['h', 8, 18, 40, 6], ['t', 8, 30, 40, 12], ['b', 8, 48, 24, 7], ['c', 56, 14, 56, 46], ['t', 62, 22, 44, 14], ['o', 74, 64, 20, 4]],
+  'blog:card-row': [...title, ...imgCards(3, 22, 50)],
+  'howItWorks:top-rule': [...title, ...[0, 1, 2, 3, 4].flatMap((i) => [['b', 8 + i * 21.5, 28, 18, 1.6], ['t', 8 + i * 21.5, 34, 18, 16]] as Shape[])],
+  'whyChooseUs:icon-cards': [...title, ...[0, 1, 2].flatMap((i) => [['c', 8 + i * 36, 22, 32, 44], ['h', 12 + i * 36, 27, 6, 6], ['h', 12 + i * 36, 38, 20, 3], ['t', 12 + i * 36, 45, 24, 12]] as Shape[])],
+  'statistics:dark-band': [['p', 0, 20, 120, 36], ...[0, 1, 2, 3].flatMap((i) => [['x', 10 + i * 27, 30, 16, 6], ['x', 10 + i * 27, 40, 20, 2]] as Shape[])],
+  'cta:band': [['p', 0, 18, 120, 40], ['x', 8, 30, 50, 6], ['x', 8, 40, 40, 2], ['x', 72, 33, 18, 8], ['x', 94, 33, 18, 8]],
+} as Record<string, Shape[]>);
+// same pictures for the matching sections of both page models
+for (const [from, to] of [
+  ['hero', 'pageHero'], ['hero', 'sg-head'], ['testimonials', 'reviews'], ['blog', 'articles'],
+  ['howItWorks', 'steps'], ['whyChooseUs', 'cards'], ['statistics', 'stats'], ['cta', 'sg-cta'],
+]) {
+  for (const k of Object.keys(THUMBS)) if (k.startsWith(`${from}:`)) THUMBS[`${to}:${k.slice(from.length + 1)}`] = THUMBS[k];
+}
+
 const GENERIC: Shape[] = [...title, ['t', 16, 24, 88, 40]];
 
 export function hasThumb(type: string, variant: string) {

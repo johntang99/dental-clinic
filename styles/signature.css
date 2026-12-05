@@ -387,3 +387,13 @@
 .sg .art-meta>span:not(.tag):not(:last-child)::after{content:"·";margin-left:10px;color:var(--mute)}
 @media(max-width:560px){.sg .fgrid{grid-template-columns:1fr;gap:26px}.sg .legal{flex-direction:column}}
 @media(max-width:1180px){.sg nav.main.open{max-height:calc(100svh - 110px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:96px}}
+
+/* ---------- signature layouts on classic sites (components/sections/bridge.tsx SgEmbed) ---------- */
+.sg.sg-embed{min-height:0;display:block;background:transparent;font:inherit;color:#1f2937;
+  --pine:var(--primary,#1f6f5c);--pine-deep:var(--primary-dark,#14503f);--gold:var(--secondary,#c9a227);
+  --gold-50:var(--secondary-50,#f7efd6);--cu:var(--secondary-dark,#9a7812);--accent-text:var(--secondary-light,#e3c770);
+  --bg:#ffffff;--field:var(--backdrop-secondary,var(--primary-50,#f3f4f6));--ink:#1f2937;--mute:#4b5563;--line:#e5e7eb;
+  --card:#ffffff;--onp:#ffffff;
+  --dark-bg:var(--primary-dark,#14503f) linear-gradient(120deg,var(--primary,#1f6f5c) 0%,var(--primary-dark,#14503f) 100%);
+  --font-body-sg:var(--font-body,inherit);--font-display-sg:var(--font-heading,inherit)}
+.sg.sg-embed .steps{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}

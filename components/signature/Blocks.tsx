@@ -7,6 +7,16 @@ import { Ic } from './Icons';
 import BookingForm from './BookingForm';
 import ReviewsCarousel from './ReviewsCarousel';
 import ServiceCatalog, { catalogLabels, isCatalogVariant, type CatalogItem } from '@/components/sections/ServiceCatalog';
+import TestimonialsSection from '@/components/sections/TestimonialsSection';
+import BlogPreviewSection from '@/components/sections/BlogPreviewSection';
+import HowItWorksSection from '@/components/sections/HowItWorksSection';
+import WhyChooseUsSection from '@/components/sections/WhyChooseUsSection';
+import StatisticsSection from '@/components/sections/StatisticsSection';
+import CTASection from '@/components/sections/CTASection';
+import { Hx, lucideFor } from '@/components/sections/bridge';
+import { Icon } from '@/components/ui';
+import { classicLayout } from '@/lib/section-layouts';
+import { SPRITE } from './Icons';
 
 export interface BlockExtras {
   /** pages/book.json `form` — labels and options for the booking block */
@@ -105,6 +115,24 @@ function Lines({ text }: { text?: string }) {
         </Fragment>
       ))}
     </>
+  );
+}
+
+/** Sprite icon when the name is one of ours, else a lucide icon (content from classic sites). */
+function CardIcon({ name }: { name?: string }) {
+  if (!name || SPRITE.includes(`id="i-${name}"`)) return <Ic name={name} />;
+  return <Icon name={name} className="ic" />;
+}
+
+/** Booking bar in a classic layout (shared by the cta block and page.cta). */
+export function CtaClassic({ ctx, block, layout }: { ctx: Ctx; block?: SgBlock; layout: string }) {
+  const c = { ...(ctx.footer.cta || {}), ...(block || {}) };
+  if (!c.title) return null;
+  const btn = (b?: SgButton) => (b ? { text: b.text, link: localizeUrl(b.url, ctx.locale) } : undefined);
+  return (
+    <Hx>
+      <CTASection variant={layout as any} title={c.title} subtitle={c.text} primaryCta={btn(c.buttons?.[0])} secondaryCta={btn(c.buttons?.[1])} image={(c as { image?: string }).image} />
+    </Hx>
   );
 }
 
@@ -320,7 +348,18 @@ function renderBlock(b: SgBlock, ctx: Ctx, key: number): ReactNode {
   };
   const { locale, ui } = ctx;
   switch (b.type) {
-    case 'stats':
+    case 'stats': {
+      const layout = classicLayout('stats', b.variant);
+      if (layout)
+        return (
+          <Hx key={key}>
+            <StatisticsSection
+              variant={layout as any}
+              title={b.title}
+              stats={(b.items || []).map((s: any) => ({ number: `${s.value}${s.unit || ''}`, label: s.label, icon: lucideFor(s.icon || 'star') }))}
+            />
+          </Hx>
+        );
       return (
         <div key={key} className={`band ${b.bg || 'dark'}`}>
           <div className="wrap stats">
@@ -339,6 +378,7 @@ function renderBlock(b: SgBlock, ctx: Ctx, key: number): ReactNode {
           </div>
         </div>
       );
+    }
 
     case 'programs':
       return (
@@ -521,15 +561,47 @@ function renderBlock(b: SgBlock, ctx: Ctx, key: number): ReactNode {
         </Band>
       );
 
-    case 'reviews':
+    case 'reviews': {
+      const layout = classicLayout('reviews', b.variant);
+      if (layout) {
+        const r = { ...(ctx.footer.reviews || {}), ...b };
+        return (
+          <Hx key={key}>
+            <TestimonialsSection
+              variant={layout as any}
+              badge={r.tag}
+              title={r.title || ''}
+              subtitle={r.text}
+              testimonials={(r.items || []).map((it: any) => ({ quote: it.text, name: it.name, condition: [it.service, it.clinic].filter(Boolean).join(' · ') }))}
+              moreLink={r.button ? { text: r.button.text, url: localizeUrl(r.button.url, locale) } : undefined}
+            />
+          </Hx>
+        );
+      }
       return (
         <Band key={key} bg={b.bg}>
           <Reviews ctx={ctx} block={{ ...b, type: undefined as any, bg: undefined }} />
         </Band>
       );
+    }
 
     case 'articles': {
       const posts = b.limit ? ctx.posts.slice(0, b.limit) : ctx.posts;
+      const layout = classicLayout('articles', b.variant);
+      if (layout)
+        return (
+          <Hx key={key}>
+            <BlogPreviewSection
+              locale={locale}
+              variant={layout as any}
+              badge={b.tag}
+              title={b.title}
+              subtitle={b.text}
+              posts={posts.map((p) => ({ slug: p.slug, type: 'article' as const, image: p.image || '', category: p.category || '', title: p.title, excerpt: p.excerpt || '', author: p.author, publishDate: p.publishDate, readTime: p.readTime }))}
+              moreLink={b.button ? { text: b.button.text, url: b.button.url } : undefined}
+            />
+          </Hx>
+        );
       return (
         <Band key={key} bg={b.bg}>
           <SecH title={b.title} button={b.button} locale={locale} />
@@ -568,13 +640,26 @@ function renderBlock(b: SgBlock, ctx: Ctx, key: number): ReactNode {
 
     case 'cards': {
       const cols = b.cols || 3;
+      const layout = classicLayout('cards', b.variant);
+      if (layout)
+        return (
+          <Hx key={key}>
+            <WhyChooseUsSection
+              variant={layout as any}
+              badge={b.tag}
+              title={b.title}
+              subtitle={b.text}
+              features={(b.items || []).map((c: any) => ({ icon: lucideFor(b.check ? 'check' : c.icon), image: c.image, title: c.title, description: c.text }))}
+            />
+          </Hx>
+        );
       return (
         <Band key={key} bg={b.bg}>
           <SecH title={b.title} text={b.text} locale={locale} />
           <div className={`g${cols}`}>
             {(b.items || []).map((c: any) => (
               <div key={c.title} className="card">
-                <Ic name={b.check ? 'check' : c.icon} />
+                <CardIcon name={b.check ? 'check' : c.icon} />
                 <h3>{c.title}</h3>
                 <p className="mute">{c.text}</p>
                 {c.note && <Note text={c.note} style={{ marginTop: 10 }} />}
@@ -585,7 +670,21 @@ function renderBlock(b: SgBlock, ctx: Ctx, key: number): ReactNode {
       );
     }
 
-    case 'steps':
+    case 'steps': {
+      const layout = classicLayout('steps', b.variant);
+      if (layout)
+        return (
+          <Hx key={key}>
+            <HowItWorksSection
+              variant={layout as any}
+              badge={b.tag}
+              title={b.title}
+              subtitle={b.text}
+              image={b.image}
+              steps={(b.items || []).map((st: any, i: number) => ({ number: i + 1, icon: st.icon ? lucideFor(st.icon) : undefined, title: st.title, description: st.text }))}
+            />
+          </Hx>
+        );
       return (
         <Band key={key} bg={b.bg}>
           <SecH title={b.title} text={b.text} locale={locale} />
@@ -599,6 +698,7 @@ function renderBlock(b: SgBlock, ctx: Ctx, key: number): ReactNode {
           </div>
         </Band>
       );
+    }
 
     case 'when-steps':
       return (
@@ -865,12 +965,20 @@ function renderBlock(b: SgBlock, ctx: Ctx, key: number): ReactNode {
         </Band>
       );
 
-    case 'cta':
+    case 'cta': {
+      const layout = classicLayout('cta', b.variant);
+      if (layout) return <CtaClassic key={key} ctx={ctx} block={b} layout={layout} />;
       return <CtaBand key={key} ctx={ctx} block={b} />;
+    }
 
     default:
       return null;
   }
+}
+
+/** One block on its own (used to show signature layouts on classic pages). */
+export function BlockView({ block, ctx }: { block: SgBlock; ctx: Ctx }) {
+  return <>{renderBlock(block, ctx, 0)}</>;
 }
 
 export default function Blocks({ blocks, ctx }: { blocks?: SgBlock[]; ctx: Ctx }) {

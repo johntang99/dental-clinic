@@ -14,6 +14,8 @@ import HeroSection, { type HeroSectionProps } from './HeroSection';
 import HeroRotate, { type HeroSlide } from '@/components/signature/HeroRotate';
 import type { HeroVariant } from '@/lib/section-variants';
 import '@/styles/hero-rotate.css';
+import { PageHead } from '@/components/signature/Pages';
+import { SgEmbed, embedCtx, localeFrom } from './bridge';
 
 export type HeroProps = Omit<HeroSectionProps, 'variant'> & {
   variant?: string;
@@ -24,6 +26,8 @@ export type HeroProps = Omit<HeroSectionProps, 'variant'> & {
   switcherLabel?: string;
   /** signature pages style the slideshow from signature.css */
   skin?: 'signature' | 'classic';
+  /** page locale (breadcrumb of the page-header layout) */
+  locale?: string;
 };
 
 const CJK = /[⺀-鿿＀-￯　-〿]$/;
@@ -76,7 +80,19 @@ export function classicFromSlides(slides: HeroSlide[]): Partial<HeroSectionProps
   };
 }
 
-export default function Hero({ variant, slides, interval, rotateLabel, switcherLabel = '', skin = 'classic', ...rest }: HeroProps) {
+export default function Hero({ variant, slides, interval, rotateLabel, switcherLabel = '', skin = 'classic', locale, ...rest }: HeroProps) {
+  if (variant === 'page-header') {
+    // the signature page header (title, lead, buttons, photo) on a classic page
+    const ctx = embedCtx(localeFrom(locale, rest.primaryCta?.link, rest.secondaryCta?.link));
+    const title = rest.businessName || rest.clinicName || rest.tagline;
+    const lead = [rest.businessName || rest.clinicName ? rest.tagline : '', rest.description].filter(Boolean).join(' ');
+    const buttons = [rest.primaryCta, rest.secondaryCta].filter(Boolean).map((b, i) => ({ text: b!.text, url: b!.link, ghost: i > 0 }));
+    return (
+      <SgEmbed>
+        <PageHead head={{ title, lead, image: rest.image, buttons }} ctx={ctx} crumbs={[{ label: ctx.ui.home, url: '/' }, { label: title }]} />
+      </SgEmbed>
+    );
+  }
   if (variant === 'photo-rotate') {
     const list = slides?.length ? slides : slidesFromClassic(rest);
     const rotate = <HeroRotate slides={list} interval={interval} label={rotateLabel} switcherLabel={switcherLabel} />;

@@ -150,6 +150,7 @@ export default async function ContactPage({ params }: ContactPageProps) {
       {/* Hero Section */}
       {isEnabled('hero') && (
         <HeroSection
+          locale={locale}
           variant={(hero.variant as HeroVariant) || 'centered'}
           tagline={hero.title}
           description={hero.subtitle}
