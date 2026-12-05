@@ -378,3 +378,4 @@
 @media(max-width:1100px){.sg .rev-viewport{--per:2}}
 @media(max-width:640px){.sg .rev-viewport{--per:1}}
 @media(prefers-reduced-motion:reduce){.sg .rev-track{transition:none}}
+.sg .art-card .ph{aspect-ratio:16/9;min-height:0;height:auto}
