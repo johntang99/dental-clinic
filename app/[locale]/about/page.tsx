@@ -7,7 +7,7 @@ import path from 'path';
 import { getRequestSiteId, loadPageContent, loadSiteInfo } from '@/lib/content';
 import { buildPageMetadata } from '@/lib/seo';
 import { Locale, SiteInfo } from '@/lib/types';
-import { getSiteDisplayName } from '@/lib/siteInfo';
+import { getSiteDisplayName, toTelLink } from '@/lib/siteInfo';
 import { resolveMediaUrl } from '@/lib/media-url';
 import { Button, Badge, Card, CardHeader, CardTitle, CardDescription, CardContent, Icon } from '@/components/ui';
 import CTASection from '@/components/sections/CTASection';
@@ -291,7 +291,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
     },
     secondaryCta: {
       text: content.cta?.secondaryCta?.text || (locale === 'en' ? 'Contact Us' : '联系我们'),
-      link: content.cta?.secondaryCta?.link || 'tel:+18453811106',
+      link: content.cta?.secondaryCta?.link || toTelLink(siteInfo?.phone) || `/${locale}/contact`,
     },
   };
   const layoutOrder = new Map<string, number>(

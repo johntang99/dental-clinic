@@ -9,7 +9,7 @@ export interface LocalSeoEntryBrief {
 export function buildPrimaryServiceSeoLinkMap(
   entries: LocalSeoEntryBrief[],
   locale: string,
-  preferredLocationId = 'flushing'
+  preferredLocationId?: string
 ): Map<string, string> {
   const map = new Map<string, string>();
 
@@ -24,7 +24,7 @@ export function buildPrimaryServiceSeoLinkMap(
   );
 
   for (const entry of servicePages) {
-    if (entry.locationId !== preferredLocationId) continue;
+    if (!preferredLocationId || entry.locationId !== preferredLocationId) continue;
     const topicSlug = (entry.topicSlug || '').trim();
     if (!map.has(topicSlug)) {
       map.set(topicSlug, `/${locale}/${entry.slug}`);

@@ -15,6 +15,11 @@ import fs from 'fs';
 import fsPromises from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import {
+  loadOnboardingTemplate,
+  buildTemplateReplacements,
+  templateContaminationTerms,
+} from '../lib/onboarding-template.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -38,7 +43,8 @@ if (!fs.existsSync(intakePath)) {
   process.exit(1);
 }
 const intake = JSON.parse(fs.readFileSync(intakePath, 'utf-8'));
-const TEMPLATE_ID = intake.templateSiteId || 'alex-dental';
+const TEMPLATE = loadOnboardingTemplate(CONTENT_DIR, intake.templateSiteId);
+const TEMPLATE_ID = TEMPLATE.siteId;
 const SITE_ID = intake.clientId;
 const LOCALES = intake.locales?.supported || ['en'];
 const DEFAULT_LOCALE = intake.locales?.default || 'en';
@@ -567,24 +573,7 @@ async function stepDeterministicReplace() {
   // Build replacement pairs
   const biz = intake.business;
   const loc = intake.location;
-  const replacements = [
-    ['Alex Dental Clinic', biz.name],
-    ['Alex Dental', biz.name.replace(/ Clinic$/, '').replace(/ Practice$/, '')],
-    ['alex-dental.com', intake.domains?.production || `${SITE_ID}.com`],
-    ['(845) 555-0180', loc.phone],
-    ['+18455550180', loc.phone.replace(/[^0-9]/g, '')],
-    ['tel:+18455550180', phoneToTel(loc.phone)],
-    ['info@alex-dental.com', loc.email],
-    ['mailto:info@alex-dental.com', `mailto:${loc.email}`],
-    ['appointments@alex-dental.com', loc.emailAppointments || loc.email],
-    ['85 Crystal Run Road', loc.address],
-    ['85 Crystal Run Road, Middletown, NY 10940', `${loc.address}, ${loc.city}, ${loc.state} ${loc.zip}`],
-    ['Middletown, NY 10940', `${loc.city}, ${loc.state} ${loc.zip}`],
-    ['Middletown, NY', `${loc.city}, ${loc.state}`],
-    ['Middletown', loc.city],
-    ['NY 10940', `${loc.state} ${loc.zip}`],
-    ['10940', loc.zip],
-  ];
+  const replacements = buildTemplateReplacements(TEMPLATE, intake, `${SITE_ID}.com`);
 
   console.log(`  Applying ${replacements.length} replacement pairs across all content entries...`);
 
@@ -694,7 +683,7 @@ async function stepDeterministicReplace() {
     }
 
     // doctors/ — delete template doctors, create from intake
-    for (const slug of ['dr-alex-chen', 'dr-sarah-kim']) {
+    for (const slug of TEMPLATE.doctorSlugs || []) {
       await deleteRows('content_entries', { site_id: SITE_ID, locale, path: `doctors/${slug}.json` });
     }
 
@@ -986,7 +975,7 @@ async function stepVerify() {
   }
 
   // 2. Template contamination check
-  const templateTerms = ['Alex Dental', 'alex-dental.com', '(845) 555-0180', '85 Crystal Run'];
+  const templateTerms = templateContaminationTerms(TEMPLATE);
   const contaminated = [];
   for (const entry of allEntries) {
     const str = JSON.stringify(entry.data);

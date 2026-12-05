@@ -57,7 +57,21 @@ ${lab(62, 120, 140, 116, labels.crown)}${lab(22, 250, 140, 262, labels.abutment)
 </g></g></g>`;
 }
 
+/**
+ * The illustration is drawn with the prototype's crimson/gold; swap those for
+ * the site's theme colours (--pine = primary, --gold = secondary, set by
+ * Shell from theme.json) so any client gets the scene in its own palette.
+ * SVG presentation attributes can't take var(), so they become style props.
+ */
+const THEMED: Record<string, string> = { '#A51C30': '--pine', '#C9A227': '--gold' };
+function themeColours(svg: string): string {
+  return svg.replace(
+    /(stop-color|stroke|fill)="(#A51C30|#C9A227)"/g,
+    (_m, prop: string, hex: string) => `style="${prop}:var(${THEMED[hex]},${hex})"`
+  );
+}
+
 export function renderScene(scene: string | undefined, labels?: ImplantLabels): string | null {
-  if (scene === 'implant-cross-section') return implantCrossSection(labels);
+  if (scene === 'implant-cross-section') return themeColours(implantCrossSection(labels));
   return null;
 }

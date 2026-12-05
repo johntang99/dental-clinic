@@ -1,0 +1,19 @@
+{
+  "_note": "Identity of the template site used by onboarding (admin wizard + scripts/onboard-client.mjs). Onboarding clones this site and replaces these strings with the new client's details.",
+  "siteId": "alex-dental",
+  "default": true,
+  "businessName": "Alex Dental Clinic",
+  "shortName": "Alex Dental",
+  "domain": "alex-dental.com",
+  "phone": "(845) 555-0180",
+  "phoneE164": "+18455550180",
+  "email": "info@alex-dental.com",
+  "appointmentsEmail": "appointments@alex-dental.com",
+  "address": {
+    "street": "85 Crystal Run Road",
+    "city": "Middletown",
+    "state": "NY",
+    "zip": "10940"
+  },
+  "doctorSlugs": ["dr-alex-chen", "dr-sarah-kim"]
+}

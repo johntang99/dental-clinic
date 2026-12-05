@@ -37,6 +37,12 @@ npm run build
 npm start
 ```
 
+dev@harvardiandental.com
+dcdental123
+
+admin@alex-dental.com
+admin123
+
 ## Content Sync Guardrail Policy (Required)
 
 - `Sync Current File to DB` is the default sync path and must stay scoped to one file.

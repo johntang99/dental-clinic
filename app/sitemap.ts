@@ -116,7 +116,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       });
     }
 
-    // Local SEO landing pages (e.g., /zh/flushing-invisalign)
+    // Local SEO landing pages (e.g., /zh/<location>-<service>)
     const localSeoEntries = await listLocalSeoSlugs(site.id, locale);
     for (const localSeoEntry of localSeoEntries) {
       if (pageSlugSet.has(localSeoEntry.slug)) continue;

@@ -204,7 +204,7 @@ export default async function LocalSeoPage({ params }: LocalSeoPageProps) {
 
   const baseUrl = getBaseUrlFromRequest();
   const canonicalUrl = new URL(`/${locale}/${page.slug}`, baseUrl).toString();
-  const businessName = getSiteDisplayName(siteInfo, '胡林正畸中心');
+  const businessName = getSiteDisplayName(siteInfo);
 
   const faqItems = Array.isArray(page.faq) ? page.faq : [];
   const faqSchema =

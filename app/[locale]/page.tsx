@@ -91,26 +91,6 @@ interface PageLayoutConfig {
   sections: Array<{ id: string }>;
 }
 
-const huOrthodonticsSeoHubDefault = {
-  badge: '本地专题入口',
-  title: '法拉盛 / 大颈牙齿矫正专题',
-  subtitle: '快速进入牙齿矫正高需求页面：门诊入口、隐适美、牙套、费用与问题总览。',
-  links: [
-    { text: '法拉盛牙齿矫正', url: '/zh/flushing-orthodontist' },
-    { text: '大颈牙齿矫正', url: '/zh/great-neck-orthodontist' },
-    { text: '法拉盛隐适美', url: '/zh/flushing-invisalign' },
-    { text: '大颈隐适美', url: '/zh/great-neck-invisalign' },
-    { text: '法拉盛成人正畸', url: '/zh/flushing-adult-orthodontics' },
-    { text: '大颈青少年正畸', url: '/zh/great-neck-teen-orthodontics' },
-    { text: '法拉盛传统牙套', url: '/zh/flushing-traditional-braces' },
-    { text: '大颈传统牙套', url: '/zh/great-neck-traditional-braces' },
-    { text: '法拉盛正畸费用', url: '/zh/flushing-orthodontics-cost' },
-    { text: '大颈正畸费用', url: '/zh/great-neck-orthodontics-cost' },
-    { text: '法拉盛问题总览', url: '/zh/flushing-conditions' },
-    { text: '大颈问题总览', url: '/zh/great-neck-conditions' },
-  ],
-};
-
 export async function generateMetadata({ params }: PageProps) {
   const { locale } = params;
   const siteId = await getRequestSiteId();
@@ -166,23 +146,6 @@ export default async function HomePage({ params }: PageProps) {
 
   if (!content) {
     notFound();
-  }
-
-  // Ensure hu-orthodontics homepage keeps a stable local SEO hub set and order.
-  if (siteId === 'hu-orthodontics' && locale === 'zh') {
-    const currentSeoHub = content.seoHub;
-    const existingLinks: Array<{ text: string; url: string }> = Array.isArray(currentSeoHub?.links)
-      ? currentSeoHub.links
-      : [];
-    const existingByUrl = new Map(existingLinks.map((link) => [link.url, link]));
-    const normalizedLinks = huOrthodonticsSeoHubDefault.links.map(
-      (link) => existingByUrl.get(link.url) ?? link
-    );
-    content.seoHub = {
-      ...huOrthodonticsSeoHubDefault,
-      ...(currentSeoHub ?? {}),
-      links: normalizedLinks,
-    };
   }
 
   // Auto-populate blog posts on homepage from blog directory

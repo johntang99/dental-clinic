@@ -1,8 +1,9 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getRequestSiteId, loadAllItems, loadContent, loadPageContent } from '@/lib/content';
+import { getRequestSiteId, loadAllItems, loadContent, loadPageContent, loadSiteInfo } from '@/lib/content';
+import { getSiteCallCta } from '@/lib/siteInfo';
 import { buildPageMetadata } from '@/lib/seo';
-import { Locale } from '@/lib/types';
+import type { Locale, SiteInfo } from '@/lib/types';
 import { Badge, Card, CardHeader, CardTitle, CardDescription, CardContent, Icon } from '@/components/ui';
 import CTASection from '@/components/sections/CTASection';
 import HeroSection from '@/components/sections/HeroSection';
@@ -56,6 +57,7 @@ export default async function TechnologyPage({ params }: TechnologyPageProps) {
   const siteId = await getRequestSiteId();
   if (await isSignature(siteId)) notFound(); // not part of the signature skin
   const content = await loadPageContent<TechnologyPageData>('technology', locale, siteId);
+  const siteInfo = (await loadSiteInfo(siteId, locale as Locale)) as Partial<SiteInfo> | null;
 
   // Load technology list
   const lists = await loadAllItems<TechnologyListData>(siteId, locale, 'technology');
@@ -154,7 +156,7 @@ export default async function TechnologyPage({ params }: TechnologyPageProps) {
         title="Experience the Difference"
         subtitle="See our technology in action — schedule a visit and experience modern dental care."
         primaryCta={{ text: "Book Appointment", link: "/contact" }}
-        secondaryCta={{ text: "Call (845) 555-0180", link: "tel:+18455550180" }}
+        secondaryCta={getSiteCallCta(siteInfo, locale)}
         variant="centered"
         className="py-16"
       />

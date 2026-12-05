@@ -2,8 +2,9 @@ import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Locale } from '@/lib/types';
-import { getRequestSiteId, loadAllItems, loadItemBySlug, loadContent } from '@/lib/content';
+import type { Locale, SiteInfo } from '@/lib/types';
+import { getRequestSiteId, loadAllItems, loadItemBySlug, loadContent, loadSiteInfo } from '@/lib/content';
+import { getSiteCallCta } from '@/lib/siteInfo';
 import { buildPageMetadata } from '@/lib/seo';
 import { Badge, Card, CardHeader, CardTitle, CardContent, Icon, Accordion } from '@/components/ui';
 import CTASection from '@/components/sections/CTASection';
@@ -92,6 +93,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
   if (await isSignature(siteId)) return <SignatureService siteId={siteId} locale={(params.locale as Locale)} slug={params.slug} />;
   const service = await loadItemBySlug<ServiceData>(siteId, locale, 'services', slug);
   const headerConfig = await loadContent<HeaderMenuConfig>(siteId, locale, 'header.json');
+  const siteInfo = (await loadSiteInfo(siteId, locale as Locale)) as Partial<SiteInfo> | null;
 
   if (!service) {
     notFound();
@@ -557,7 +559,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
         title={service.cta?.title || "Ready to Get Started?"}
         subtitle={service.cta?.subtitle || "Schedule an appointment to learn more about this service and how it can help you."}
         primaryCta={service.cta?.primaryCta || { text: "Book Appointment", link: `/${locale}/contact` }}
-        secondaryCta={service.cta?.secondaryCta || { text: "Call (845) 555-0180", link: "tel:+18455550180" }}
+        secondaryCta={service.cta?.secondaryCta || getSiteCallCta(siteInfo, locale)}
         variant="centered"
         className="py-16"
       />

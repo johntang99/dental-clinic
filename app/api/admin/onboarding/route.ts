@@ -4,6 +4,11 @@ import { isSuperAdmin } from '@/lib/admin/permissions';
 import fs from 'fs';
 import fsPromises from 'fs/promises';
 import path from 'path';
+import {
+  loadOnboardingTemplate,
+  buildTemplateReplacements,
+  templateContaminationTerms,
+} from '@/lib/onboarding-template.mjs';
 
 // ── Types ────────────────────────────────────────────────────────────
 
@@ -318,12 +323,21 @@ export async function POST(request: NextRequest) {
     });
   }
 
-  const TEMPLATE_ID = intake.templateSiteId || 'alex-dental';
   const SITE_ID: string = intake.clientId;
   const LOCALES: string[] = intake.locales?.supported || ['en'];
   const DEFAULT_LOCALE: string = intake.locales?.default || 'en';
   const SKIP_AI: boolean = intake.skipAi === true;
   const CONTENT_DIR = path.join(process.cwd(), 'content');
+  let TEMPLATE;
+  try {
+    TEMPLATE = loadOnboardingTemplate(CONTENT_DIR, intake.templateSiteId);
+  } catch (e: any) {
+    return new Response(JSON.stringify({ message: e.message }), {
+      status: 400,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
+  const TEMPLATE_ID: string = TEMPLATE.siteId;
 
   // SSE stream
   const encoder = new TextEncoder();
@@ -648,44 +662,7 @@ export async function POST(request: NextRequest) {
 
           // Build replacement pairs — only add replacements when values are provided
           // Business name is always required
-          const replacements: [string, string][] = [
-            ['Alex Dental Clinic', biz.name],
-            ['Alex Dental', biz.name.replace(/ Clinic$/, '').replace(/ Practice$/, '')],
-          ];
-          // Domain
-          if (intake.domains?.production) {
-            replacements.push(['alex-dental.com', intake.domains.production]);
-          }
-          // Phone
-          if (loc.phone) {
-            replacements.push(
-              ['(845) 555-0180', loc.phone],
-              ['+18455550180', loc.phone.replace(/[^0-9]/g, '')],
-              ['tel:+18455550180', phoneToTel(loc.phone)],
-            );
-          }
-          // Email
-          if (loc.email) {
-            replacements.push(
-              ['info@alex-dental.com', loc.email],
-              ['mailto:info@alex-dental.com', `mailto:${loc.email}`],
-            );
-          }
-          if (loc.emailAppointments || loc.email) {
-            replacements.push(['appointments@alex-dental.com', loc.emailAppointments || loc.email]);
-          }
-          // Address (only if all address fields are provided)
-          if (loc.address && loc.city && loc.state && loc.zip) {
-            replacements.push(
-              ['85 Crystal Run Road, Middletown, NY 10940', `${loc.address}, ${loc.city}, ${loc.state} ${loc.zip}`],
-              ['85 Crystal Run Road', loc.address],
-              ['Middletown, NY 10940', `${loc.city}, ${loc.state} ${loc.zip}`],
-              ['Middletown, NY', `${loc.city}, ${loc.state}`],
-              ['Middletown', loc.city],
-              ['NY 10940', `${loc.state} ${loc.zip}`],
-              ['10940', loc.zip],
-            );
-          }
+          const replacements: [string, string][] = buildTemplateReplacements(TEMPLATE, intake);
 
           // Fetch all content entries for new site and deep-replace
           const allEntries = await fetchRows('content_entries', { site_id: SITE_ID });
@@ -795,7 +772,7 @@ export async function POST(request: NextRequest) {
             // Otherwise keep the cloned template doctors (names already swapped by deep-replace above)
             if (biz.ownerName) {
               // Delete template doctors
-              for (const slug of ['dr-alex-chen', 'dr-sarah-kim']) {
+              for (const slug of TEMPLATE.doctorSlugs || []) {
                 await deleteRows('content_entries', { site_id: SITE_ID, locale, path: `doctors/${slug}.json` });
               }
 
@@ -1056,7 +1033,7 @@ export async function POST(request: NextRequest) {
           }
 
           // 2. Template contamination check
-          const templateTerms = ['Alex Dental', 'alex-dental.com', '(845) 555-0180', '85 Crystal Run'];
+          const templateTerms = templateContaminationTerms(TEMPLATE);
           const contaminated: string[] = [];
           for (const entry of allEntries) {
             const str = JSON.stringify(entry.data);

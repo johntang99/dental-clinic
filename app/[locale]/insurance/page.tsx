@@ -1,9 +1,10 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getRequestSiteId, loadAllItems, loadPageContent } from '@/lib/content';
+import { getRequestSiteId, loadAllItems, loadPageContent, loadSiteInfo } from '@/lib/content';
+import { getSiteCallCta } from '@/lib/siteInfo';
 import { buildPageMetadata } from '@/lib/seo';
-import { Locale } from '@/lib/types';
+import type { Locale, SiteInfo } from '@/lib/types';
 import { Badge, Card, CardHeader, CardTitle, CardDescription, CardContent, Icon, Accordion } from '@/components/ui';
 import CTASection from '@/components/sections/CTASection';
 import HeroSection from '@/components/sections/HeroSection';
@@ -83,6 +84,7 @@ export default async function InsurancePage({ params }: InsurancePageProps) {
   const siteId = await getRequestSiteId();
   if (await isSignature(siteId)) return <SignatureStandard siteId={siteId} locale={(params.locale as Locale)} page="insurance" />;
   const content = await loadPageContent<InsurancePageData>('insurance', locale, siteId);
+  const siteInfo = (await loadSiteInfo(siteId, locale as Locale)) as Partial<SiteInfo> | null;
 
   // Load insurance list from the insurance directory
   const lists = await loadAllItems<InsuranceListData>(siteId, locale, 'insurance');
@@ -269,7 +271,7 @@ export default async function InsurancePage({ params }: InsurancePageProps) {
         title="Questions About Your Coverage?"
         subtitle="Call us and we'll verify your benefits before your visit — no surprises."
         primaryCta={{ text: "Contact Us", link: "/contact" }}
-        secondaryCta={{ text: "Call (845) 555-0180", link: "tel:+18455550180" }}
+        secondaryCta={getSiteCallCta(siteInfo, locale)}
         variant="centered"
         className="py-16"
       />

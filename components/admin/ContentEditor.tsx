@@ -51,6 +51,7 @@ interface ContentFileItem {
   scope: 'locale' | 'site';
   publishDate?: string;
   groupKey?: string;
+  groupLabel?: string;
 }
 
 interface ContentEditorProps {
@@ -98,6 +99,30 @@ export function ContentEditor({
   // Signature-skin sites (theme.json "skin": "signature") get the generic
   // field form instead of the classic per-page panels.
   const [isSignatureSite, setIsSignatureSite] = useState(false);
+  // Brand name from the site's own site.json — used in titles of newly
+  // created pages, so no clinic name is ever written into the code.
+  const [siteBrand, setSiteBrand] = useState('');
+  useEffect(() => {
+    let cancelled = false;
+    setSiteBrand('');
+    if (!siteId) return;
+    (async () => {
+      try {
+        const res = await fetch(`/api/admin/content/file?siteId=${siteId}&locale=${locale}&path=site.json`);
+        if (!res.ok) return;
+        const payload = await res.json();
+        const info = JSON.parse(payload.content || '{}');
+        const name = String(info?.businessName || info?.clinicName || info?.name || '').trim();
+        if (!cancelled) setSiteBrand(name);
+      } catch {
+        // keep empty; titles then omit the brand suffix
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [siteId, locale]);
+  const withBrand = (title: string) => (siteBrand ? `${title}｜${siteBrand}` : title);
   useEffect(() => {
     let cancelled = false;
     setIsSignatureSite(false);
@@ -1061,13 +1086,20 @@ export function ContentEditor({
     !isCaseStudiesItemsMode || isCaseStudiesPageSettingsSelected;
   const showSharedPanels =
     showGlobalPanels && showConditionsGlobalPanels && showCaseStudiesGlobalPanels;
+  const knownSeoLocationIds = new Set(
+    files
+      .filter((file) => file.path.startsWith('local-seo/') && file.groupKey?.trim())
+      .map((file) => (file.groupKey as string).trim().toLowerCase())
+  );
   const inferSeoLocationFromFile = (file: ContentFileItem) => {
     if (typeof file.groupKey === 'string' && file.groupKey.trim()) {
       return file.groupKey.trim().toLowerCase();
     }
     const slug = file.path.replace(/^local-seo\//, '').replace(/\.json$/, '');
-    if (slug.startsWith('great-neck-') || slug === 'great-neck') return 'great-neck';
-    if (slug.startsWith('flushing-') || slug === 'flushing') return 'flushing';
+    // No locationId in the file: match the longest known location id prefix.
+    const known = Array.from(knownSeoLocationIds).sort((a, b) => b.length - a.length);
+    const match = known.find((id) => slug === id || slug.startsWith(`${id}-`));
+    if (match) return match;
     const firstDash = slug.indexOf('-');
     return firstDash > 0 ? slug.slice(0, firstDash) : slug;
   };
@@ -1091,10 +1123,12 @@ export function ContentEditor({
     [seoProgramFiles, selectedSeoLocation]
   );
   const isSeoPageFileActive = Boolean(activeFile?.path?.startsWith('local-seo/'));
-  const locationNameByKey: Record<string, string> = {
-    flushing: '法拉盛',
-    'great-neck': '大颈',
-  };
+  // Location display names come from each page's own location.name.
+  const locationNameByKey: Record<string, string> = {};
+  seoProgramFiles.forEach((file) => {
+    const key = file.groupKey?.trim().toLowerCase();
+    if (key && file.groupLabel && !locationNameByKey[key]) locationNameByKey[key] = file.groupLabel;
+  });
   const seoLocationDisplay = (locationKey: string) =>
     locationNameByKey[locationKey] || toTitleCase(locationKey);
 
@@ -1151,7 +1185,7 @@ export function ContentEditor({
 
   const addSeoLocation = async () => {
     if (!isSeoProgramsMode) return;
-    const slugInput = window.prompt('请输入新地点 slug（示例: bayside）');
+    const slugInput = window.prompt('请输入新地点 slug（示例: downtown）');
     if (!slugInput) return;
     const normalizedLocation = slugInput
       .trim()
@@ -1185,7 +1219,7 @@ export function ContentEditor({
       topicType: 'core',
       topicSlug: 'orthodontist',
       topicName,
-      title: `${topicName}｜胡林正畸中心`,
+      title: withBrand(topicName),
       description: `${locationName}牙齿矫正门诊，提供隐适美、牙套、儿童正畸与成人正畸服务。`,
       intro: `${locationName}门诊提供儿童、青少年与成人牙齿矫正评估与治疗。`,
       highlights: [],
@@ -1260,7 +1294,7 @@ export function ContentEditor({
       topicSlug: normalizedSuffix,
       topicName,
       useServiceRichTemplate: isCoreLocation ? undefined : true,
-      title: `${topicName}｜胡林正畸中心`,
+      title: withBrand(topicName),
       description: `${locationName}${topicName}服务页面，支持初诊评估与治疗路径规划。`,
       intro: `${locationName}门诊提供${topicName}相关评估与治疗。`,
       highlights: [],
@@ -2489,6 +2523,7 @@ export function ContentEditor({
               ) : isSeoProgramsMode ? (
                 <SeoProgramsModuleList
                   locations={seoLocations}
+                  locationNames={locationNameByKey}
                   selectedLocation={selectedSeoLocation}
                   pages={seoPagesForSelectedLocation}
                   activeFilePath={activeFile?.path}

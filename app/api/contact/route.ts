@@ -102,7 +102,7 @@ function resolveNotificationRecipients(
   const envFallback = normalizeEmailList(process.env.CONTACT_FALLBACK_TO);
   if (envFallback.length > 0) return envFallback;
 
-  return ['info@alex-dental.com'];
+  return [];
 }
 
 function resolveSenderFrom(
@@ -115,7 +115,7 @@ function resolveSenderFrom(
 
   const senderEmail = normalizeEmailList(emailConfig?.form?.senderEmail)[0];
   if (!senderEmail) {
-    return process.env.RESEND_FROM || 'No-Reply<no-reply@alex-dental.com>';
+    return process.env.RESEND_FROM || 'Website <onboarding@resend.dev>';
   }
 
   const senderNameRaw =
@@ -375,7 +375,7 @@ export async function POST(request: NextRequest) {
     const siteInfo = await resolveRequestSiteInfo(request, locale, resolvedSite);
     const emailConfig = await resolveContactPageEmailConfig(resolvedSite?.id, locale);
     const businessName = getSiteDisplayName(siteInfo, 'Business');
-    const businessPhone = siteInfo?.phone || process.env.CONTACT_PHONE_FALLBACK || '(845) 381-1106';
+    const businessPhone = siteInfo?.phone || process.env.CONTACT_PHONE_FALLBACK || '';
     const notificationRecipients = resolveNotificationRecipients(emailConfig, siteInfo);
     const senderFrom = resolveSenderFrom(emailConfig, businessName);
     const alertRecipients = normalizeEmailList(process.env.ALERT_TO);
@@ -426,6 +426,16 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Every site sets its own inbox (contact page config, site.json email, or
+    // CONTACT_FALLBACK_TO); there is deliberately no hard-coded default.
+    if (notificationRecipients.length === 0 && ccRecipients.length === 0) {
+      console.error('Contact form: no notification email configured for site', resolvedSite?.id);
+      return NextResponse.json(
+        { error: 'This site has no notification email configured.' },
+        { status: 500 }
+      );
+    }
+
     // Prepare email data
     const reasonLabel = getReasonLabel(reason);
     const emailHTML = createEmailHTML({ name, email, phone, reason, message, locale }, context);
@@ -434,8 +444,8 @@ export async function POST(request: NextRequest) {
     // Send notification email to business inbox
     const notificationEmail = await resend.emails.send({
       from: senderFrom,
-      to: notificationRecipients,
-      cc: ccRecipients.length > 0 ? ccRecipients : undefined,
+      to: notificationRecipients.length > 0 ? notificationRecipients : ccRecipients,
+      cc: notificationRecipients.length > 0 && ccRecipients.length > 0 ? ccRecipients : undefined,
       reply_to: email,
       subject: `New Contact: ${reasonLabel} - ${name}`,
       html: emailHTML,

@@ -104,7 +104,7 @@ export function Step3AgentRunner({ sites }: { sites: SiteOption[] }) {
           fullWidth
           value={siteInput}
           onChange={(event) => setSiteInput(event.target.value)}
-          placeholder="alex-dental,another-site-id"
+          placeholder="site-id-1,site-id-2"
           helperText="The script uses --sites with these values."
         />
         <div className="flex flex-wrap gap-2">

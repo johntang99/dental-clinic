@@ -17,7 +17,7 @@ export default function LoginPage() {
         <p className="text-center mt-6 text-sm text-gray-600">
           {isDbMode
             ? 'Use your configured admin account.'
-            : 'Default: admin@alex-dental.com / admin123'}
+            : 'Local file mode: use the admin account in content/_admin/users.json.'}
         </p>
       </div>
     </div>

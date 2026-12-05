@@ -6,6 +6,8 @@ interface ContentFileRef {
 
 interface SeoProgramsModuleListProps {
   locations: string[];
+  /** location id -> display name (from each page's location.name) */
+  locationNames?: Record<string, string>;
   selectedLocation: string;
   pages: ContentFileRef[];
   activeFilePath?: string;
@@ -17,10 +19,6 @@ interface SeoProgramsModuleListProps {
   deleteSelectedPage: () => void;
 }
 
-const LOCATION_NAMES: Record<string, string> = {
-  flushing: '法拉盛',
-  'great-neck': '大颈',
-};
 
 function toTitleCase(value: string) {
   return value
@@ -28,12 +26,13 @@ function toTitleCase(value: string) {
     .replace(/\b\w/g, (match) => match.toUpperCase());
 }
 
-function getLocationDisplayName(location: string) {
-  return LOCATION_NAMES[location] || toTitleCase(location);
+function getLocationDisplayName(location: string, names?: Record<string, string>) {
+  return names?.[location] || toTitleCase(location);
 }
 
 export function SeoProgramsModuleList({
   locations,
+  locationNames,
   selectedLocation,
   pages,
   activeFilePath,
@@ -73,7 +72,7 @@ export function SeoProgramsModuleList({
               : 'hover:bg-gray-100 text-gray-700'
           }`}
         >
-          <div className="font-medium">{getLocationDisplayName(location)}</div>
+          <div className="font-medium">{getLocationDisplayName(location, locationNames)}</div>
           <div className="text-xs opacity-70">{location}</div>
         </button>
       ))}

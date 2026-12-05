@@ -10,6 +10,8 @@ export interface ContentFileItem {
   scope: 'locale' | 'site';
   publishDate?: string;
   groupKey?: string;
+  /** Display name for the group (local-seo: location.name from the file). */
+  groupLabel?: string;
 }
 
 const CONTENT_DIR = path.join(process.cwd(), 'content');
@@ -170,12 +172,14 @@ export async function listContentFiles(
         const topicName = typeof data?.topicName === 'string' ? data.topicName : '';
         const title = typeof data?.title === 'string' ? data.title : '';
         const locationId = typeof data?.locationId === 'string' ? data.locationId : '';
+        const locationName = typeof data?.location?.name === 'string' ? data.location.name : '';
         addItem({
           id: `seo-program-${slug}`,
           label: `SEO Page: ${topicName || title || titleCase(slug)}`,
           path: entry.path,
           scope: 'locale',
           groupKey: locationId || undefined,
+          groupLabel: locationName || undefined,
         });
         return;
       }
@@ -290,12 +294,14 @@ export async function listContentFiles(
           let topicName = '';
           let title = '';
           let locationId = '';
+          let locationName = '';
           try {
             const raw = await fs.readFile(path.join(localSeoDir, file), 'utf-8');
             const parsed = JSON.parse(raw);
             topicName = typeof parsed?.topicName === 'string' ? parsed.topicName : '';
             title = typeof parsed?.title === 'string' ? parsed.title : '';
             locationId = typeof parsed?.locationId === 'string' ? parsed.locationId : '';
+            locationName = typeof parsed?.location?.name === 'string' ? parsed.location.name : '';
           } catch (error) {
             // ignore parse errors
           }
@@ -305,6 +311,7 @@ export async function listContentFiles(
             path: `local-seo/${file}`,
             scope: 'locale',
             groupKey: locationId || undefined,
+            groupLabel: locationName || undefined,
           });
         })
     );

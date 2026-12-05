@@ -30,5 +30,10 @@
     "display": "3rem",
     "heading": "2.25rem",
     "subheading": "1.25rem"
+  },
+  "favicon": {
+    "style": "letter",
+    "letter": "H",
+    "color": "#8b1d1d"
   }
 }
