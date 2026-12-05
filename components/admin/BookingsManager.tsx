@@ -1,5 +1,7 @@
 'use client';
 
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+
 import { useEffect, useMemo, useState } from 'react';
 import type { BookingRecord, BookingService, BookingStatus, SiteConfig } from '@/lib/types';
 import { Button } from '@/components/ui';
@@ -24,6 +26,16 @@ function getDateOffset(days: number) {
 
 export function BookingsManager({ sites, selectedSiteId }: BookingsManagerProps) {
   const [siteId, setSiteId] = useState(selectedSiteId);
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  // Put the chosen site in the URL so the sidebar keeps it on the next page.
+  const changeSite = (nextSiteId: string) => {
+    setSiteId(nextSiteId);
+    const params = new URLSearchParams(searchParams?.toString() || '');
+    params.set('siteId', nextSiteId);
+    router.replace(`${pathname}?${params.toString()}`);
+  };
   const [from, setFrom] = useState(getDateOffset(0));
   const [to, setTo] = useState(getDateOffset(30));
   const [bookings, setBookings] = useState<BookingRecord[]>([]);
@@ -241,7 +253,7 @@ export function BookingsManager({ sites, selectedSiteId }: BookingsManagerProps)
             <select
               className="mt-1 rounded-md border border-gray-200 px-3 py-2 text-sm"
               value={siteId}
-              onChange={(event) => setSiteId(event.target.value)}
+              onChange={(event) => changeSite(event.target.value)}
             >
               {sites.map((site) => (
                 <option key={site.id} value={site.id}>

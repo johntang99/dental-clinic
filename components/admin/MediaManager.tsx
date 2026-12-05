@@ -1,5 +1,7 @@
 'use client';
 
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+
 import { useEffect, useMemo, useState } from 'react';
 import type { SiteConfig } from '@/lib/types';
 import { Button } from '@/components/ui';
@@ -28,6 +30,16 @@ async function parseApiError(response: Response, fallback: string) {
 
 export function MediaManager({ sites, selectedSiteId }: MediaManagerProps) {
   const [siteId, setSiteId] = useState(selectedSiteId);
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  // Put the chosen site in the URL so the sidebar keeps it on the next page.
+  const changeSite = (nextSiteId: string) => {
+    setSiteId(nextSiteId);
+    const params = new URLSearchParams(searchParams?.toString() || '');
+    params.set('siteId', nextSiteId);
+    router.replace(`${pathname}?${params.toString()}`);
+  };
   const [items, setItems] = useState<MediaItem[]>([]);
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
@@ -162,7 +174,7 @@ export function MediaManager({ sites, selectedSiteId }: MediaManagerProps) {
           <select
             className="mt-1 rounded-md border border-gray-200 px-3 py-2 text-sm"
             value={siteId}
-            onChange={(event) => setSiteId(event.target.value)}
+            onChange={(event) => changeSite(event.target.value)}
           >
             {sites.map((site) => (
               <option key={site.id} value={site.id}>
