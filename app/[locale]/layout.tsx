@@ -68,6 +68,11 @@ export async function generateMetadata({
     };
   }
 
+  // Browsers keep /icon for a year; signature-skin sites use a versioned URL
+  // so the tooth icon replaces any previously cached default icon.
+  const metaTheme = (await loadTheme(site.id)) as { skin?: string } | null;
+  const iconHref = metaTheme?.skin === 'signature' ? '/icon?v=sig1' : '/icon';
+
   const [siteInfo, seo, headerForOg] = await Promise.all([
     loadSiteInfo(site.id, locale) as Promise<SiteInfo | null>,
     loadSeo(site.id, locale) as Promise<SeoConfig | null>,
@@ -140,9 +145,9 @@ export async function generateMetadata({
       images: ogImage ? [ogImage] : undefined,
     },
     icons: {
-      icon: '/icon',
-      shortcut: '/icon',
-      apple: '/icon',
+      icon: iconHref,
+      shortcut: iconHref,
+      apple: iconHref,
     },
   };
 }
