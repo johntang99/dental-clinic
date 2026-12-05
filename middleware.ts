@@ -293,14 +293,16 @@ export async function middleware(request: NextRequest) {
     const previewSite = request.nextUrl.searchParams.get('__preview_site');
     const forwarded = new Headers(request.headers);
     forwarded.delete('x-preview-site');
+    forwarded.delete('x-preview-draft');
     if (previewSite && /^[a-z0-9-]{1,64}$/.test(previewSite)) {
       forwarded.set('x-preview-site', previewSite);
+      if (request.nextUrl.searchParams.get('__draft') === '1') forwarded.set('x-preview-draft', '1');
       const res = NextResponse.next({ request: { headers: forwarded } });
       res.headers.set('Cache-Control', 'private, no-store');
       res.headers.set('X-Robots-Tag', 'noindex, nofollow');
       return res;
     }
-    if (request.headers.has('x-preview-site')) {
+    if (request.headers.has('x-preview-site') || request.headers.has('x-preview-draft')) {
       return NextResponse.next({ request: { headers: forwarded } });
     }
     return NextResponse.next();

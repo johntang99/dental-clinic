@@ -175,7 +175,7 @@ export default async function NewPatientsPage({ params }: NewPatientsPageProps) 
 
       {/* Introduction */}
       {isEnabled('introduction') && (
-        <section className="py-12 lg:py-16 bg-white" style={sectionStyle('introduction')} data-section="introduction\">
+        <section className="py-12 lg:py-16 bg-white" style={sectionStyle('introduction')} data-section="introduction">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <p className="text-lg text-gray-700 leading-relaxed mb-6 text-center">
@@ -196,7 +196,7 @@ export default async function NewPatientsPage({ params }: NewPatientsPageProps) 
       {isEnabled('whatToExpect') && (
         <section
           className="py-16 lg:py-24 bg-gradient-to-br from-backdrop-secondary to-white"
-          style={sectionStyle('whatToExpect')} data-section="whatToExpect\"
+          style={sectionStyle('whatToExpect')} data-section="whatToExpect"
         >
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto">
@@ -263,7 +263,7 @@ export default async function NewPatientsPage({ params }: NewPatientsPageProps) 
 
       {/* How to Prepare */}
       {isEnabled('preparation') && (
-        <section className="py-16 lg:py-24 bg-white" style={sectionStyle('preparation')} data-section="preparation\">
+        <section className="py-16 lg:py-24 bg-white" style={sectionStyle('preparation')} data-section="preparation">
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-12">
@@ -309,7 +309,7 @@ export default async function NewPatientsPage({ params }: NewPatientsPageProps) 
       {isEnabled('whatToBring') && (
         <section
           className="py-16 lg:py-24 bg-gradient-to-br from-primary/5 to-backdrop-primary"
-          style={sectionStyle('whatToBring')} data-section="whatToBring\"
+          style={sectionStyle('whatToBring')} data-section="whatToBring"
         >
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
@@ -340,7 +340,7 @@ export default async function NewPatientsPage({ params }: NewPatientsPageProps) 
 
       {/* Download Forms */}
       {isEnabled('forms') && (
-        <section className="py-16 lg:py-24 bg-white" style={sectionStyle('forms')} data-section="forms\">
+        <section className="py-16 lg:py-24 bg-white" style={sectionStyle('forms')} data-section="forms">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
@@ -389,7 +389,7 @@ export default async function NewPatientsPage({ params }: NewPatientsPageProps) 
       {isEnabled('insurance') && (
         <section
           className="py-16 lg:py-24 bg-gradient-to-br from-backdrop-secondary to-white"
-          style={sectionStyle('insurance')} data-section="insurance\"
+          style={sectionStyle('insurance')} data-section="insurance"
         >
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
@@ -436,7 +436,7 @@ export default async function NewPatientsPage({ params }: NewPatientsPageProps) 
 
       {/* FAQ */}
       {isEnabled('faq') && (
-        <section className="py-16 lg:py-24 bg-white" style={sectionStyle('faq')} data-section="faq\">
+        <section className="py-16 lg:py-24 bg-white" style={sectionStyle('faq')} data-section="faq">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto">
             <div className="text-center mb-12">
@@ -460,7 +460,7 @@ export default async function NewPatientsPage({ params }: NewPatientsPageProps) 
 
       {/* CTA Section */}
       {isEnabled('cta') && (
-        <div style={sectionStyle('cta')} data-section="cta\">
+        <div style={sectionStyle('cta')} data-section="cta">
           <CTASection
             title={cta.title}
             subtitle={cta.description}

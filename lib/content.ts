@@ -38,19 +38,36 @@ async function getLocalDefaultSiteId(): Promise<string | null> {
  * ?__preview_site= (forwarded by middleware as x-preview-site). Only honoured
  * for a valid admin session that may access that site.
  */
-const resolvePreviewSiteId = cache(async (): Promise<string | null> => {
-  try {
-    const requested = headers().get('x-preview-site');
-    if (!requested) return null;
-    const { getSession } = await import('@/lib/admin/auth');
-    const { canAccessSite } = await import('@/lib/admin/permissions');
-    const session = await getSession();
-    if (!session || !canAccessSite(session.user, requested)) return null;
-    const { getSiteById } = await import('@/lib/sites');
-    return (await getSiteById(requested)) ? requested : null;
-  } catch {
-    return null;
+const resolvePreviewContext = cache(
+  async (): Promise<{ siteId: string; userId: string; draft: boolean } | null> => {
+    try {
+      const h = headers();
+      const requested = h.get('x-preview-site');
+      if (!requested) return null;
+      const { getSession } = await import('@/lib/admin/auth');
+      const { canAccessSite } = await import('@/lib/admin/permissions');
+      const session = await getSession();
+      if (!session || !canAccessSite(session.user, requested)) return null;
+      const { getSiteById } = await import('@/lib/sites');
+      if (!(await getSiteById(requested))) return null;
+      return { siteId: requested, userId: session.user.id, draft: h.get('x-preview-draft') === '1' };
+    } catch {
+      return null;
+    }
   }
+);
+
+const resolvePreviewSiteId = async () => (await resolvePreviewContext())?.siteId ?? null;
+
+/**
+ * Page-builder draft preview (?__draft=1 on a preview URL): the admin's own
+ * unsaved page edits replace the saved files for this request only.
+ */
+const loadDraftOverlay = cache(async (siteId: string, locale: string): Promise<Map<string, unknown> | null> => {
+  const ctx = await resolvePreviewContext();
+  if (!ctx?.draft || ctx.siteId !== siteId) return null;
+  const { readDrafts } = await import('@/lib/page-builder/drafts');
+  return readDrafts(ctx.userId, siteId, locale);
 });
 
 async function resolveSiteId(siteId?: string): Promise<string> {
@@ -98,6 +115,9 @@ export async function loadContent<T>(
   locale: Locale,
   contentPath: string
 ): Promise<T | null> {
+  const drafts = await loadDraftOverlay(siteId, locale);
+  if (drafts?.has(contentPath)) return drafts.get(contentPath) as T;
+
   if (canUseContentDb()) {
     const entry = await fetchContentEntry(siteId, locale, contentPath);
     if (entry?.data) {

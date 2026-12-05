@@ -10,7 +10,9 @@ One editor for every site, whatever its design. Phase 1 of the admin unification
   fields (generic form: text, photos with the media picker, lists, colours…).
 - **Live preview** (right): the real page in an iframe, desktop / tablet / phone. Selecting a
   section scrolls the preview to it and outlines it. Links inside the preview are disabled.
-  Phase 1 previews the **saved** version (Save refreshes it); Phase 2 adds unsaved-draft preview.
+  **Unsaved edits show in the preview** (Phase 2): ~0.7 s after you stop typing the editor stores a
+  draft and the preview reloads with it (the new version loads hidden and swaps in, no flashing).
+  Save publishes and deletes the draft; Discard deletes it.
 
 URL: `/admin/pages?siteId=<id>&locale=<loc>&page=<slug>`.
 
@@ -39,3 +41,14 @@ site. Responses are `no-store` + `noindex`.
 
 Rendered sections carry `data-section` markers (`display:contents` wrappers or attributes — no
 layout effect) so the preview can find them.
+
+## Drafts (Phase 2)
+- API: `PUT /api/admin/page-builder/draft` `{siteId, locale, files: {path: data|null}}`,
+  `DELETE /api/admin/page-builder/draft?siteId=&locale=`. Needs a session with access to the
+  site and content-write role. Only `pages/<slug>.json` and `pages/<slug>.layout.json`.
+- Storage (`lib/page-builder/drafts.ts`): `content_entries` rows with the reserved site id
+  `__page_builder_drafts__`, path `<userId>/<siteId>/<content path>` (every site query filters by
+  its own site_id, so drafts never reach a live page). Ignored after 24 h. Local file mode keeps
+  drafts in memory.
+- Preview: `?__preview_site=<id>&__draft=1` → middleware sets `x-preview-draft` → `loadContent`
+  returns the admin's own draft for that file (same session/site checks as the preview switch).

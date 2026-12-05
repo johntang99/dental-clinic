@@ -86,7 +86,6 @@ export default function PageBuilder({
   const [device, setDevice] = useState<Device>('desktop');
   const [status, setStatus] = useState('');
   const [busy, setBusy] = useState(false);
-  const [previewNonce, setPreviewNonce] = useState(0);
   const [showLibrary, setShowLibrary] = useState(false);
   const [libraryItems, setLibraryItems] = useState<Array<{ from: string; block: any }> | null>(null);
   const [confirmRemove, setConfirmRemove] = useState<string>('');
@@ -246,16 +245,26 @@ export default function PageBuilder({
     setShowLibrary(false);
   };
 
+  // ── drafts: unsaved edits shown in the preview ───────────────────────
+  const layoutPath = `pages/${slug}.layout.json`;
+  const draftFiles = () => ({
+    [`pages/${slug}.json`]: content,
+    // block pages have no layout file; null clears any stale layout draft
+    [layoutPath]: model === 'classic' ? layout : null,
+  });
+  const clearServerDrafts = () =>
+    fetch(`/api/admin/page-builder/draft?siteId=${encodeURIComponent(siteId)}&locale=${locale}`, { method: 'DELETE' }).catch(() => undefined);
+
   const save = async () => {
     setBusy(true);
     setStatus('保存中… Saving…');
     try {
       if (dirtyContent) await saveJsonFile(siteId, locale, `pages/${slug}.json`, content);
-      if (dirtyLayout && layout) await saveJsonFile(siteId, locale, `pages/${slug}.layout.json`, layout);
+      if (dirtyLayout && layout) await saveJsonFile(siteId, locale, layoutPath, layout);
       setSavedContent(JSON.stringify(content));
       setSavedLayout(JSON.stringify(layout));
-      setPreviewNonce((n) => n + 1);
-      setStatus('已保存，预览已更新 Saved — preview updated');
+      await clearServerDrafts();
+      setStatus('已保存并上线 Saved — live on the site');
     } catch (e: any) {
       setStatus(`保存失败 Save failed: ${e?.message || e}`);
     } finally {
@@ -266,12 +275,81 @@ export default function PageBuilder({
   const discard = () => {
     setContent(JSON.parse(savedContent || '{}'));
     setLayout(savedLayout ? JSON.parse(savedLayout) : null);
+    clearServerDrafts();
     setStatus('已撤销未保存的修改 Changes discarded');
   };
 
-  // ── preview ──────────────────────────────────────────────────────────
-  const previewSrc = `/${locale}${pagePath(slug)}?__preview_site=${encodeURIComponent(siteId)}&__pv=${previewNonce}`;
-  const frameRef = useRef<HTMLIFrameElement>(null);
+  // ── preview (two frames: the next version loads hidden, then swaps in) ──
+  const baseSrc = `/${locale}${pagePath(slug)}?__preview_site=${encodeURIComponent(siteId)}`;
+  const [slots, setSlots] = useState<[string, string]>(['', '']);
+  const [active, setActive] = useState(0);
+  const [previewMode, setPreviewMode] = useState<'saved' | 'syncing' | 'draft' | 'error'>('saved');
+  const activeRef = useRef(0);
+  activeRef.current = active;
+  const frameRefs = [useRef<HTMLIFrameElement>(null), useRef<HTMLIFrameElement>(null)];
+  const nonceRef = useRef(0);
+
+  const requestPreview = useCallback((draft: boolean) => {
+    nonceRef.current += 1;
+    const src = `${baseSrc}${draft ? '&__draft=1' : ''}&__pv=${nonceRef.current}`;
+    setSlots((cur) => {
+      const a = activeRef.current;
+      if (!cur[a]) {
+        const next: [string, string] = [...cur] as [string, string];
+        next[a] = src;
+        return next;
+      }
+      const next: [string, string] = [...cur] as [string, string];
+      next[1 - a] = src;
+      return next;
+    });
+  }, [baseSrc]);
+
+  // new page / site / language: start fresh with the saved version
+  useEffect(() => {
+    setSlots(['', '']);
+    setActive(0);
+    activeRef.current = 0;
+    setPreviewMode('saved');
+    const t = window.setTimeout(() => requestPreview(false), 0);
+    return () => window.clearTimeout(t);
+  }, [baseSrc, requestPreview]);
+
+  // after edits settle: store the draft, then preview it
+  const draftSeq = useRef(0);
+  const wasDirty = useRef(false);
+  useEffect(() => {
+    if (!content) return;
+    if (!dirty) {
+      if (wasDirty.current) {
+        wasDirty.current = false;
+        setPreviewMode('saved');
+        requestPreview(false);
+      }
+      return;
+    }
+    wasDirty.current = true;
+    setPreviewMode('syncing');
+    const seq = ++draftSeq.current;
+    const t = window.setTimeout(async () => {
+      try {
+        const res = await fetch('/api/admin/page-builder/draft', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ siteId, locale, files: draftFiles() }),
+        });
+        if (seq !== draftSeq.current) return;
+        if (!res.ok) throw new Error(String(res.status));
+        setPreviewMode('draft');
+        requestPreview(true);
+      } catch {
+        if (seq === draftSeq.current) setPreviewMode('error');
+      }
+    }, 700);
+    return () => window.clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [content, layout, dirty]);
+
   const boxRef = useRef<HTMLDivElement>(null);
   const [boxWidth, setBoxWidth] = useState(600);
   useEffect(() => {
@@ -284,29 +362,34 @@ export default function PageBuilder({
   const frameWidth = DEVICE_WIDTH[device];
   const scale = Math.min(1, boxWidth / frameWidth);
 
-  const focusPreview = useCallback(
-    (anchor?: string, smooth = true) => {
-      const doc = frameRef.current?.contentDocument;
-      if (!doc) return;
-      doc.querySelectorAll('[data-pb-focus]').forEach((el) => {
-        (el as HTMLElement).style.outline = '';
-        el.removeAttribute('data-pb-focus');
-      });
-      if (!anchor) return;
-      const wrap = doc.querySelector(`[data-section="${anchor}"]`);
-      const target = (wrap?.firstElementChild as HTMLElement | null) || null;
-      if (!target) return;
-      target.setAttribute('data-pb-focus', '1');
-      target.style.outline = '3px solid #2563eb';
-      target.style.outlineOffset = '-3px';
-      target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
-    },
-    []
-  );
+  const anchorRef = useRef<string | undefined>(undefined);
+  anchorRef.current = current?.anchor;
 
-  const onFrameLoad = () => {
-    const doc = frameRef.current?.contentDocument;
+  const focusIn = (doc: Document | null | undefined, anchor?: string, smooth = true) => {
     if (!doc) return;
+    doc.querySelectorAll('[data-pb-focus]').forEach((el) => {
+      (el as HTMLElement).style.outline = '';
+      el.removeAttribute('data-pb-focus');
+    });
+    if (!anchor) return;
+    const wrap = doc.querySelector(`[data-section="${anchor}"]`) as HTMLElement | null;
+    // markers are either display:contents wrappers (use the first child) or the section itself
+    const target = wrap && wrap.style.display === 'contents' ? (wrap.firstElementChild as HTMLElement | null) : wrap;
+    if (!target) return;
+    target.setAttribute('data-pb-focus', '1');
+    target.style.outline = '3px solid #2563eb';
+    target.style.outlineOffset = '-3px';
+    target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+  };
+  const focusPreview = useCallback((anchor?: string, smooth = true) => {
+    focusIn(frameRefs[activeRef.current].current?.contentDocument, anchor, smooth);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const onFrameLoad = (slot: number) => {
+    const frame = frameRefs[slot].current;
+    const doc = frame?.contentDocument;
+    if (!doc || !slots[slot]) return;
     // Preview is for looking: links and forms inside it do nothing.
     doc.addEventListener(
       'click',
@@ -316,13 +399,16 @@ export default function PageBuilder({
       true
     );
     doc.addEventListener('submit', (e) => e.preventDefault(), true);
-    focusPreview(current?.anchor, false);
+    focusIn(doc, anchorRef.current, false);
+    if (slot !== activeRef.current) {
+      activeRef.current = slot;
+      setActive(slot);
+    }
     // images/fonts shift the layout while loading — settle on the section again
-    window.setTimeout(() => focusPreview(anchorRef.current, false), 900);
+    window.setTimeout(() => {
+      if (activeRef.current === slot) focusIn(doc, anchorRef.current, false);
+    }, 900);
   };
-
-  const anchorRef = useRef<string | undefined>(undefined);
-  anchorRef.current = current?.anchor;
 
   useEffect(() => {
     focusPreview(current?.anchor);
@@ -395,7 +481,7 @@ export default function PageBuilder({
           {status && <span className="text-xs text-gray-500">{status}</span>}
           {dirty && <span className="rounded bg-amber-50 px-2 py-0.5 text-xs text-amber-700">未保存 Unsaved</span>}
           <a
-            href={`/${locale}${pagePath(slug)}?__preview_site=${encodeURIComponent(siteId)}`}
+            href={`/${locale}${pagePath(slug)}?__preview_site=${encodeURIComponent(siteId)}${dirty ? '&__draft=1' : ''}`}
             target="_blank"
             rel="noreferrer"
             className="rounded-md border border-gray-200 px-3 py-1.5 text-xs text-gray-700 hover:bg-gray-50"
@@ -589,13 +675,19 @@ export default function PageBuilder({
                 {DEVICE_LABEL[d]}
               </button>
             ))}
-            <button type="button" onClick={() => setPreviewNonce((n) => n + 1)} title="刷新 Reload" className="rounded px-2 py-1 text-[11px] text-gray-600 hover:bg-gray-100">
+            <button type="button" onClick={() => requestPreview(dirty && previewMode === 'draft')} title="刷新 Reload" className="rounded px-2 py-1 text-[11px] text-gray-600 hover:bg-gray-100">
               ↻
             </button>
           </div>
           {dirty && (
-            <div className="bg-amber-50 px-3 py-1.5 text-[11px] text-amber-800">
-              预览显示已保存的版本，保存后更新。Preview shows the saved version — save to update.
+            <div
+              className={`px-3 py-1.5 text-[11px] ${
+                previewMode === 'error' ? 'bg-red-50 text-red-700' : 'bg-amber-50 text-amber-800'
+              }`}
+            >
+              {previewMode === 'syncing' && '预览更新中… Updating preview…'}
+              {previewMode === 'draft' && '预览显示未保存的修改 — 点击保存才会上线。Preview shows unsaved changes — Save to publish.'}
+              {previewMode === 'error' && '预览更新失败，可点 ↻ 重试。Preview update failed — press ↻ to retry.'}
             </div>
           )}
           <div ref={boxRef} className="relative min-h-0 flex-1 overflow-hidden">
@@ -606,16 +698,24 @@ export default function PageBuilder({
                 transform: `scale(${scale})`,
                 transformOrigin: 'top left',
                 marginLeft: Math.max(0, (boxWidth - frameWidth * scale) / 2),
+                position: 'relative',
               }}
             >
-              <iframe
-                key={`${siteId}-${locale}-${slug}-${previewNonce}`}
-                ref={frameRef}
-                src={previewSrc}
-                title="预览 Preview"
-                onLoad={onFrameLoad}
-                className="h-full w-full border-0 bg-white"
-              />
+              {[0, 1].map((slot) =>
+                slots[slot] ? (
+                  <iframe
+                    key={`slot-${slot}-${slots[slot]}`}
+                    ref={frameRefs[slot]}
+                    src={slots[slot]}
+                    title={slot === active ? '预览 Preview' : ''}
+                    aria-hidden={slot !== active}
+                    tabIndex={slot === active ? 0 : -1}
+                    onLoad={() => onFrameLoad(slot)}
+                    className="absolute inset-0 h-full w-full border-0 bg-white"
+                    style={{ visibility: slot === active ? 'visible' : 'hidden', zIndex: slot === active ? 1 : 0 }}
+                  />
+                ) : null
+              )}
             </div>
           </div>
         </section>

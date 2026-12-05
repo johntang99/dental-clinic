@@ -177,7 +177,7 @@ export default async function CaseStudiesPage({ params }: CaseStudiesPageProps) 
 
       {/* Introduction */}
       {isEnabled('introduction') && (
-        <section className="py-12 lg:py-16 bg-white" style={sectionStyle('introduction')} data-section="introduction\">
+        <section className="py-12 lg:py-16 bg-white" style={sectionStyle('introduction')} data-section="introduction">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <p className="text-lg text-gray-700 leading-relaxed mb-6">
@@ -198,7 +198,7 @@ export default async function CaseStudiesPage({ params }: CaseStudiesPageProps) 
       {isEnabled('studies') && (
         <section
           className="py-16 lg:py-24 bg-gradient-to-br from-backdrop-secondary to-white"
-          style={sectionStyle('studies')} data-section="studies\"
+          style={sectionStyle('studies')} data-section="studies"
         >
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
@@ -306,7 +306,7 @@ export default async function CaseStudiesPage({ params }: CaseStudiesPageProps) 
 
       {/* Statistics */}
       {isEnabled('statistics') && (
-        <section className="py-16 lg:py-24 bg-white" style={sectionStyle('statistics')} data-section="statistics\">
+        <section className="py-16 lg:py-24 bg-white" style={sectionStyle('statistics')} data-section="statistics">
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-12">
@@ -345,7 +345,7 @@ export default async function CaseStudiesPage({ params }: CaseStudiesPageProps) 
 
       {/* CTA */}
       {isEnabled('cta') && (
-        <div style={sectionStyle('cta')} data-section="cta\">
+        <div style={sectionStyle('cta')} data-section="cta">
           <CTASection
             title={cta.title}
             subtitle={cta.description}

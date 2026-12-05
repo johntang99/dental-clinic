@@ -326,7 +326,7 @@ export default async function ConditionsPage({ params }: ConditionsPageProps) {
 
       {/* Introduction */}
       {isEnabled('introduction') && (
-        <section className="py-12 lg:py-16 bg-white" style={sectionStyle('introduction')} data-section="introduction\">
+        <section className="py-12 lg:py-16 bg-white" style={sectionStyle('introduction')} data-section="introduction">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <p className="text-lg text-gray-700 leading-relaxed mb-6">
@@ -347,7 +347,7 @@ export default async function ConditionsPage({ params }: ConditionsPageProps) {
       {isEnabled('featured') && (
         <section
           className="py-12 lg:py-16 bg-gradient-to-br from-backdrop-secondary to-white"
-          style={sectionStyle('featured')} data-section="featured\"
+          style={sectionStyle('featured')} data-section="featured"
         >
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
@@ -417,7 +417,7 @@ export default async function ConditionsPage({ params }: ConditionsPageProps) {
 
       {/* All Conditions by Category */}
       {isEnabled('categories') && (
-        <section className="py-16 lg:py-24 bg-white" style={sectionStyle('categories')} data-section="categories\">
+        <section className="py-16 lg:py-24 bg-white" style={sectionStyle('categories')} data-section="categories">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12">
@@ -555,7 +555,7 @@ export default async function ConditionsPage({ params }: ConditionsPageProps) {
       {isEnabled('relatedReading') && relatedPosts.length > 0 && (
         <section
           className="py-16 lg:py-24 bg-gradient-to-br from-backdrop-secondary to-white"
-          style={sectionStyle('relatedReading')} data-section="relatedReading\"
+          style={sectionStyle('relatedReading')} data-section="relatedReading"
         >
           <div className="container mx-auto px-4">
             <div className="max-w-6xl mx-auto">
@@ -605,7 +605,7 @@ export default async function ConditionsPage({ params }: ConditionsPageProps) {
       )}
 
       {isEnabled('cta') && (
-        <div style={sectionStyle('cta')} data-section="cta\">
+        <div style={sectionStyle('cta')} data-section="cta">
           <CTASection
             title={cta.title}
             subtitle={cta.description}
