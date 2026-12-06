@@ -397,3 +397,7 @@
   --dark-bg:var(--primary-dark,#14503f) linear-gradient(120deg,var(--primary,#1f6f5c) 0%,var(--primary-dark,#14503f) 100%);
   --font-body-sg:var(--font-body,inherit);--font-display-sg:var(--font-heading,inherit)}
 .sg.sg-embed .steps{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+
+/* shared hero layouts on signature pages: pill buttons like the home page */
+.sg .hx [data-hero-cta]{border-radius:999px;min-height:46px;padding:10px 22px;font-size:16px;line-height:1.4}
+.sg .hx [data-hero-cta] svg{width:18px;height:18px}

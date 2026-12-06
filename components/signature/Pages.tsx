@@ -48,7 +48,16 @@ const firstLine = (s?: string) => (s || '').split('\n')[0];
 /** Page top: the signature page header, or any shared hero layout (head.variant). */
 function Top({ head, ctx, crumbs }: { head: SgPageHead; ctx: SignatureContext; crumbs: Crumb[] }) {
   if (!head.variant || head.variant === 'page-header') return <PageHead head={head} ctx={ctx} crumbs={crumbs} />;
-  const [primary, secondary] = (head.buttons || []).map((b) => ({ text: b.text, link: localizeUrl(b.url, ctx.locale) }));
+  // Two buttons like the home page: the page's own, else the booking bar's first two
+  // (book online + phone); icons as on the home page.
+  const own = (head.buttons || []).filter((b) => b?.text);
+  const source = own.length ? own : (ctx.footer.cta?.buttons || []).slice(0, 2);
+  const [primary, secondary] = source.map((b) => ({
+    text: b.text,
+    link: localizeUrl(b.url, ctx.locale),
+    icon: b.icon || (b.url?.startsWith('tel:') ? 'phone' : 'cal'),
+    track: b.track,
+  }));
   return (
     <Hero
       skin="signature"

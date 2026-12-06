@@ -7,6 +7,20 @@ import { Button, Badge, Icon } from '@/components/ui';
 import { HeroVariant, heroVariantConfig, getSectionClasses } from '@/lib/section-variants';
 import { cn } from '@/lib/utils';
 
+/** A hero button; `icon` (e.g. "cal", "phone" or a lucide name) shows before the text. */
+export interface HeroCta {
+  text: string;
+  link: string;
+  icon?: string;
+  track?: string;
+}
+
+const CTA_ICON: Record<string, string> = { cal: 'calendar', phone: 'phone', pin: 'map-pin', book: 'book-open', check: 'check' };
+function CtaIcon({ name }: { name?: string }) {
+  if (!name) return null;
+  return <Icon name={CTA_ICON[name] || name} size={20} className="shrink-0" />;
+}
+
 export interface HeroSectionProps {
   variant?: HeroVariant;
   businessName?: string;
@@ -14,14 +28,8 @@ export interface HeroSectionProps {
   tagline: string;
   description: string;
   badgeText?: string;
-  primaryCta?: {
-    text: string;
-    link: string;
-  };
-  secondaryCta?: {
-    text: string;
-    link: string;
-  };
+  primaryCta?: HeroCta;
+  secondaryCta?: HeroCta;
   image?: string;
   video?: string;
   gallery?: string[];
@@ -717,8 +725,8 @@ interface HeroContentProps {
   tagline: string;
   description: string;
   badgeText?: string;
-  primaryCta?: { text: string; link: string };
-  secondaryCta?: { text: string; link: string };
+  primaryCta?: HeroCta;
+  secondaryCta?: HeroCta;
   floatingTags?: string[];
   trustBadges?: string[];
   align: 'left' | 'center';
@@ -782,25 +790,31 @@ function HeroContent({
             <a 
               href={primaryCta.link}
               className={cn(
-                'inline-flex items-center justify-center font-semibold rounded-lg transition-all duration-200 px-8 py-4 text-lg shadow-lg hover:shadow-xl',
+                'inline-flex items-center justify-center gap-2 font-semibold rounded-lg transition-all duration-200 px-8 py-4 text-lg shadow-lg hover:shadow-xl',
                 theme === 'dark' 
                   ? 'bg-white text-primary hover:bg-gray-100 border-2 border-white' 
                   : 'bg-primary text-white hover:bg-primary-dark'
               )}
+              data-hero-cta=""
+              data-track={primaryCta.track}
             >
+              <CtaIcon name={primaryCta.icon} />
               {primaryCta.text}
             </a>
           )}
           {secondaryCta && (
             <a 
               href={secondaryCta.link}
+              data-hero-cta=""
+              data-track={secondaryCta.track}
               className={cn(
-                'inline-flex items-center justify-center font-semibold rounded-lg transition-all duration-200 px-8 py-4 text-lg shadow-lg hover:shadow-xl',
+                'inline-flex items-center justify-center gap-2 font-semibold rounded-lg transition-all duration-200 px-8 py-4 text-lg shadow-lg hover:shadow-xl',
                 theme === 'dark' 
                   ? 'border-2 border-white text-white hover:bg-white hover:text-primary bg-white/10 backdrop-blur-sm' 
                   : 'border-2 border-primary text-primary hover:bg-primary hover:text-white'
               )}
             >
+              <CtaIcon name={secondaryCta.icon} />
               {secondaryCta.text}
             </a>
           )}
