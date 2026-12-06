@@ -16,6 +16,8 @@ import {
   insertClassicBlock,
   removeClassicBlock,
   setCtaShown,
+  usesBlockList,
+  hasPublicPage,
   moveBlock,
   removeBlock,
   sectionsFor,
@@ -60,9 +62,13 @@ async function saveJsonFile(siteId: string, locale: string, path: string, data: 
 }
 
 const pageLabel = (slug: string) => {
+  if (slug.startsWith('services/')) return `　服务页 · ${slug.slice(9)}`;
   const l = PAGE_LABELS[slug];
   return l ? `${l.zh} ${l.en}` : slug;
 };
+
+/** Content file of a builder page: pages/<slug>.json, or services/<slug>.json for service pages. */
+const fileOf = (slug: string) => (slug.startsWith('services/') ? `${slug}.json` : `pages/${slug}.json`);
 
 export default function PageBuilder({
   sites,
@@ -127,18 +133,28 @@ export default function PageBuilder({
       const res = await fetch(`/api/admin/content/files?siteId=${encodeURIComponent(siteId)}&locale=${locale}`);
       const payload = res.ok ? await res.json() : { files: [] };
       if (cancelled) return;
-      const found: string[] = (payload.files || [])
-        .map((f: { path: string }) => f.path)
+      const paths: string[] = (payload.files || []).map((f: { path: string }) => f.path);
+      const found: string[] = paths
         .filter((p: string) => /^pages\/[^/]+\.json$/.test(p) && !p.endsWith('.layout.json'))
         .map((p: string) => p.slice(6, -5));
+      // service detail pages, listed after the services page
+      const servicePages = paths
+        .filter((p: string) => /^services\/[a-z0-9-]+\.json$/.test(p))
+        .map((p: string) => p.slice(0, -5))
+        .sort();
       const unique = Array.from(new Set(found)).sort((a, b) => {
         const ia = PAGE_ORDER.indexOf(a);
         const ib = PAGE_ORDER.indexOf(b);
         return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b);
       });
-      setModel(theme?.skin === 'signature' ? 'signature' : 'classic');
-      setPages(unique);
-      setSlug((cur) => (unique.includes(cur) ? cur : unique[0] || 'home'));
+      const nextModel: PageModel = theme?.skin === 'signature' ? 'signature' : 'classic';
+      setModel(nextModel);
+      const routed = unique.filter((p) => hasPublicPage(nextModel, p));
+      unique.splice(0, unique.length, ...routed);
+      const si = unique.indexOf('services');
+      const all = si >= 0 ? [...unique.slice(0, si + 1), ...servicePages, ...unique.slice(si + 1)] : [...unique, ...servicePages];
+      setPages(all);
+      setSlug((cur) => (all.includes(cur) ? cur : all[0] || 'home'));
     })();
     return () => {
       cancelled = true;
@@ -151,8 +167,8 @@ export default function PageBuilder({
     setContent(null);
     setLibraryItems(null);
     const [c, l] = await Promise.all([
-      fetchJsonFile(siteId, locale, `pages/${slug}.json`),
-      model === 'classic' ? fetchJsonFile(siteId, locale, `pages/${slug}.layout.json`) : Promise.resolve(null),
+      fetchJsonFile(siteId, locale, fileOf(slug)),
+      model === 'classic' && !slug.startsWith('services/') ? fetchJsonFile(siteId, locale, `pages/${slug}.layout.json`) : Promise.resolve(null),
     ]);
     setContent(c || {});
     setSavedContent(JSON.stringify(c || {}));
@@ -182,9 +198,12 @@ export default function PageBuilder({
 
   // ── edits ────────────────────────────────────────────────────────────
   const writeLayout = (next: BuilderSection[]) => setLayout(classicLayoutFrom(next, layout));
+  // block pages and service pages keep added sections in blocks[] order (no layout file)
+  const servicePage = slug.startsWith('services/');
+  const listBlocks = usesBlockList(model, slug);
 
   const move = (sec: BuilderSection, dir: -1 | 1) => {
-    if (model === 'signature' && sec.blockIndex !== undefined) {
+    if (listBlocks && sec.blockIndex !== undefined) {
       const to = sec.blockIndex + dir;
       if (to < 0 || to >= (content.blocks || []).length) return;
       setContent(moveBlock(content, sec.blockIndex, to));
@@ -201,12 +220,12 @@ export default function PageBuilder({
   };
 
   const toggleHidden = (sec: BuilderSection) => {
-    if (model === 'signature' && sec.blockIndex !== undefined) {
+    if (listBlocks && sec.blockIndex !== undefined) {
       setContent(setBlockHidden(content, sec.blockIndex, !sec.hidden));
       return;
     }
     if (model === 'signature' && sec.key === 'cta') {
-      setContent(setCtaShown(content, sec.hidden));
+      setContent(setCtaShown(content, sec.hidden, servicePage));
       return;
     }
     const movable = sections.filter((s) => s.movable).map((s) => (s.key === sec.key ? { ...s, hidden: !s.hidden } : s));
@@ -215,7 +234,7 @@ export default function PageBuilder({
 
   const remove = (sec: BuilderSection) => {
     if (sec.blockIndex === undefined) return;
-    if (model === 'classic' && sec.key.startsWith(BLOCK_PREFIX)) {
+    if (!listBlocks && sec.key.startsWith(BLOCK_PREFIX)) {
       const next = removeClassicBlock(content, layout, sec.key);
       setContent(next.content);
       setLayout(next.layout);
@@ -249,7 +268,7 @@ export default function PageBuilder({
     // Starting points = one example of each block type used on this site.
     const found = new Map<string, { from: string; block: any }>();
     for (const p of pages) {
-      const c = p === slug ? content : await fetchJsonFile(siteId, locale, `pages/${p}.json`);
+      const c = p === slug ? content : await fetchJsonFile(siteId, locale, fileOf(p));
       for (const b of c?.blocks || []) {
         if (b?.type && !found.has(b.type)) found.set(b.type, { from: p, block: b });
       }
@@ -258,7 +277,7 @@ export default function PageBuilder({
   };
 
   const addBlock = (block: any) => {
-    if (model === 'classic') {
+    if (!listBlocks) {
       const next = insertClassicBlock(content, sections, layout, block, newBlockId(), current?.key);
       setContent(next.content);
       setLayout(next.layout);
@@ -275,9 +294,9 @@ export default function PageBuilder({
   // ── drafts: unsaved edits shown in the preview ───────────────────────
   const layoutPath = `pages/${slug}.layout.json`;
   const draftFiles = () => ({
-    [`pages/${slug}.json`]: content,
-    // block pages have no layout file; null clears any stale layout draft
-    [layoutPath]: model === 'classic' ? layout : null,
+    [fileOf(slug)]: content,
+    // block and service pages have no layout file; null clears any stale layout draft
+    ...(slug.startsWith('services/') ? {} : { [layoutPath]: model === 'classic' ? layout : null }),
   });
   const clearServerDrafts = () =>
     fetch(`/api/admin/page-builder/draft?siteId=${encodeURIComponent(siteId)}&locale=${locale}`, { method: 'DELETE' }).catch(() => undefined);
@@ -286,7 +305,7 @@ export default function PageBuilder({
     setBusy(true);
     setStatus('保存中… Saving…');
     try {
-      if (dirtyContent) await saveJsonFile(siteId, locale, `pages/${slug}.json`, content);
+      if (dirtyContent) await saveJsonFile(siteId, locale, fileOf(slug), content);
       if (dirtyLayout && layout) await saveJsonFile(siteId, locale, layoutPath, layout);
       setSavedContent(JSON.stringify(content));
       setSavedLayout(JSON.stringify(layout));
@@ -600,12 +619,12 @@ export default function PageBuilder({
               );
             })}
           </ul>
-          {model === 'classic' && sections.some((s) => s.movable) && !layout && (
+          {model === 'classic' && !servicePage && sections.some((s) => s.movable) && !layout && (
             <p className="mt-3 text-[11px] leading-relaxed text-gray-400">
               调整顺序或隐藏版块后保存，会为此页面创建版块布局文件。Reordering or hiding creates this page&apos;s layout file on save.
             </p>
           )}
-          {model === 'classic' && !sections.some((s) => s.movable) && content && (
+          {model === 'classic' && !servicePage && !sections.some((s) => s.movable) && content && (
             <p className="mt-3 text-[11px] leading-relaxed text-gray-400">此页面版块顺序由模板固定。This page&apos;s section order is fixed by its template.</p>
           )}
         </aside>

@@ -8,6 +8,8 @@ import { getSiteCallCta } from '@/lib/siteInfo';
 import { buildPageMetadata } from '@/lib/seo';
 import { Badge, Card, CardHeader, CardTitle, CardContent, Icon, Accordion } from '@/components/ui';
 import CTASection from '@/components/sections/CTASection';
+import { ListBlocks } from '@/components/sections/PageBlocks';
+import type { SgBlock } from '@/lib/signature/types';
 import { isSignature } from '@/lib/signature/skin';
 import { signatureMetadata, loadSignaturePage, loadSignatureContext } from '@/lib/signature/data';
 import { SignatureService } from '@/components/signature/Pages';
@@ -190,6 +192,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
         />
       )}
       {/* Hero */}
+      <div data-section="hero" style={{ display: 'contents' }}>
       {isPhotoBackground ? (
         <section className={`relative min-h-[400px] ${heroTopPaddingClass} pb-16 md:pb-20 px-4`}>
           <Image
@@ -249,8 +252,10 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
           </div>
         </section>
       )}
+      </div>
 
       {/* Premium Structured Sections */}
+      <div data-section="content" style={{ display: 'contents' }}>
       {service.sections && service.sections.length > 0 ? (
         <>
           {service.sections.map((section, sIdx) => {
@@ -511,6 +516,11 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
         </section>
       )}
 
+      </div>
+
+      {/* Sections added in the page builder */}
+      <ListBlocks siteId={siteId} locale={locale} blocks={(service as { blocks?: SgBlock[] }).blocks} />
+
       {/* Other Services */}
       {otherServices.length > 0 && (
         <section className="py-16 lg:py-24 bg-gradient-to-br from-[var(--backdrop-secondary)] to-white">
@@ -555,14 +565,17 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
       )}
 
       {/* CTA */}
+      <div data-section="cta" style={{ display: 'contents' }}>
       <CTASection
         title={service.cta?.title || "Ready to Get Started?"}
         subtitle={service.cta?.subtitle || "Schedule an appointment to learn more about this service and how it can help you."}
         primaryCta={service.cta?.primaryCta || { text: "Book Appointment", link: `/${locale}/contact` }}
         secondaryCta={service.cta?.secondaryCta || getSiteCallCta(siteInfo, locale)}
-        variant="centered"
+        variant={((service.cta as { variant?: string } | undefined)?.variant as any) || 'centered'}
+        locale={locale}
         className="py-16"
       />
+      </div>
     </main>
   );
 }

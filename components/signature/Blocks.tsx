@@ -13,6 +13,11 @@ import HowItWorksSection from '@/components/sections/HowItWorksSection';
 import WhyChooseUsSection from '@/components/sections/WhyChooseUsSection';
 import StatisticsSection from '@/components/sections/StatisticsSection';
 import CTASection from '@/components/sections/CTASection';
+import GalleryPreviewSection from '@/components/sections/GalleryPreviewSection';
+import ConditionsSection from '@/components/sections/ConditionsSection';
+import FirstVisitSection from '@/components/sections/FirstVisitSection';
+import SeoHubLinksSection from '@/components/sections/SeoHubLinksSection';
+import CaseStudiesPreviewSection from '@/components/sections/CaseStudiesPreviewSection';
 import { Hx, lucideFor } from '@/components/sections/bridge';
 import { Icon } from '@/components/ui';
 import { classicLayout } from '@/lib/section-layouts';
@@ -967,6 +972,47 @@ function renderBlock(b: SgBlock, ctx: Ctx, key: number): ReactNode {
             </div>
           </div>
         </Band>
+      );
+
+    // Sections from the classic library: the block holds the section's own fields.
+    case 'gallery': {
+      const images = (b.images || []).filter((im: any) => im?.src);
+      if (!images.length)
+        return (
+          <Band key={key} bg={b.bg}>
+            <SecH title={b.title} text={b.subtitle} locale={locale} />
+            <Note text={locale === 'zh' ? '在编辑器里为这个照片墙添加照片' : 'Add photos to this gallery in the editor'} />
+          </Band>
+        );
+      return (
+        <Hx key={key}>
+          <GalleryPreviewSection variant={b.variant} badge={b.badge} title={b.title || ''} subtitle={b.subtitle} images={images} moreLink={b.moreLink ? { text: b.moreLink.text, url: localizeUrl(b.moreLink.url, locale) } : undefined} />
+        </Hx>
+      );
+    }
+    case 'conditions':
+      return (
+        <Hx key={key}>
+          <ConditionsSection variant={b.variant} badge={b.badge} title={b.title || ''} subtitle={b.subtitle} conditions={b.conditions || []} moreLink={b.moreLink ? { text: b.moreLink.text, url: localizeUrl(b.moreLink.url, locale) } : undefined} />
+        </Hx>
+      );
+    case 'firstVisit':
+      return (
+        <Hx key={key}>
+          <FirstVisitSection badge={b.badge} title={b.title || ''} subtitle={b.subtitle} steps={(b.steps || []).map((st: any, i: number) => ({ number: i + 1, ...st }))} cta={b.cta?.link ? { ...b.cta, link: { ...b.cta.link, url: localizeUrl(b.cta.link.url, locale) } } : undefined} />
+        </Hx>
+      );
+    case 'seoHub':
+      return (
+        <Hx key={key}>
+          <SeoHubLinksSection badge={b.badge} title={b.title || ''} subtitle={b.subtitle} links={(b.links || []).map((l: any) => ({ text: l.text, url: localizeUrl(l.url, locale) }))} />
+        </Hx>
+      );
+    case 'caseStudies':
+      return (
+        <Hx key={key}>
+          <CaseStudiesPreviewSection locale={locale} badge={b.badge} title={b.title || ''} subtitle={b.subtitle} cases={b.cases || []} moreLink={b.moreLink ? { text: b.moreLink.text, url: b.moreLink.url } : undefined} />
+        </Hx>
       );
 
     case 'cta': {

@@ -152,9 +152,12 @@ export async function SignatureService({ siteId, locale, slug }: { siteId: strin
   const parent = service.featured ? undefined : { label: ctx.ui.services, url: '/services' };
   return (
     <>
-      <Top head={head} ctx={ctx} crumbs={crumbsFor(ctx, head, parent)} />
+      <div data-section="head" style={{ display: 'contents' }}>
+        <Top head={head} ctx={ctx} crumbs={crumbsFor(ctx, head, parent)} />
+      </div>
       <Blocks blocks={service.blocks} ctx={{ ...ctx, currentSlug: slug }} />
-      {service.cta !== false && <CtaBand ctx={ctx} />}
+      {/* service pages show the booking bar unless cta: false; { variant } picks its layout */}
+      <PageCta ctx={ctx} cta={service.cta === false ? undefined : service.cta ?? true} />
     </>
   );
 }

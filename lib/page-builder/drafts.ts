@@ -19,7 +19,7 @@ export const DRAFT_SITE_ID = '__page_builder_drafts__';
 const DRAFT_TTL_MS = 24 * 60 * 60 * 1000;
 
 /** Only page files and their layout files can be drafted. */
-export const DRAFTABLE_PATH = /^pages\/[a-z0-9-]+(\.layout)?\.json$/;
+export const DRAFTABLE_PATH = /^(pages\/[a-z0-9-]+(\.layout)?|services\/[a-z0-9-]+)\.json$/;
 
 type Stored = { savedAt: number; data: unknown };
 

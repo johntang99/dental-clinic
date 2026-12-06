@@ -6,6 +6,8 @@ import { buildPageMetadata } from '@/lib/seo';
 import { Locale } from '@/lib/types';
 import { Badge, Card, CardHeader, CardTitle, CardContent, Icon } from '@/components/ui';
 import { isSignature } from '@/lib/signature/skin';
+import { ListBlocks } from '@/components/sections/PageBlocks';
+import type { SgBlock } from '@/lib/signature/types';
 
 interface EmergencyPageData {
   hero: {
@@ -227,6 +229,8 @@ export default async function EmergencyPage({ params }: EmergencyPageProps) {
           </div>
         </div>
       </section>
+      {/* Sections added in the page builder */}
+      <ListBlocks siteId={siteId} locale={locale} blocks={(content as { blocks?: SgBlock[] } | null)?.blocks} />
     </main>
   );
 }

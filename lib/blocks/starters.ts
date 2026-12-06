@@ -30,6 +30,11 @@ export const LIBRARY_TYPES = [
   'table',
   'clinics',
   'media',
+  'gallery',
+  'conditions',
+  'firstVisit',
+  'caseStudies',
+  'seoHub',
   'cta',
 ] as const;
 
@@ -124,6 +129,43 @@ const S: Record<string, (l: Lang) => Starter> = {
   media: (l) => ({
     title: T('媒体报道', 'In the media')[l],
     article: { tag: T('报道', 'Article')[l], title: T('报道标题', 'Article title')[l], text: T('报道摘要。', 'Short summary.')[l] },
+  }),
+  gallery: (l) => ({
+    title: T('诊所环境', 'Inside our clinic')[l],
+    subtitle: T('在编辑器里添加照片。', 'Add photos in the editor.')[l],
+    images: [],
+  }),
+  conditions: (l) => ({
+    title: T('常见牙齿问题', 'Common dental problems')[l],
+    conditions: [1, 2, 3].map((n) => ({
+      id: `c${n}`,
+      icon: ['smile', 'shield-check', 'activity'][n - 1],
+      category: 'general',
+      title: T(`问题 ${n}`, `Problem ${n}`)[l],
+      description: T('简要说明这个问题。', 'Briefly describe this problem.')[l],
+      symptoms: [T('症状示例', 'Example symptom')[l]],
+    })),
+  }),
+  firstVisit: (l) => ({
+    title: T('首次就诊', 'Your first visit')[l],
+    steps: [1, 2, 3].map((n) => ({
+      title: T(`第 ${n} 步标题`, `Step ${n} title`)[l],
+      description: T('简要说明这一步。', 'Briefly describe this step.')[l],
+    })),
+  }),
+  caseStudies: (l) => ({
+    title: T('治疗案例', 'Treatment cases')[l],
+    cases: [1, 2, 3].map((n) => ({
+      id: `case-${n}`,
+      category: T('类别', 'Category')[l],
+      condition: T(`案例 ${n} 标题`, `Case ${n} title`)[l],
+      summary: T('一两句话介绍这个案例。', 'Describe this case in a sentence or two.')[l],
+    })),
+    moreLink: { text: T('查看全部案例', 'All cases')[l], url: '/case-studies' },
+  }),
+  seoHub: (l) => ({
+    title: T('相关链接', 'Related links')[l],
+    links: [1, 2, 3].map((n) => ({ text: T(`链接 ${n}`, `Link ${n}`)[l], url: '/services' })),
   }),
   cta: (l) => ({
     title: T('预约您的初诊', 'Book your first visit')[l],

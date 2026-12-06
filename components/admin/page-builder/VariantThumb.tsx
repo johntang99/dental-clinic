@@ -134,7 +134,7 @@ Object.assign(THUMBS, {
 } as Record<string, Shape[]>);
 // same pictures for the matching sections of both page models
 for (const [from, to] of [
-  ['hero', 'pageHero'], ['hero', 'sg-head'], ['testimonials', 'reviews'], ['blog', 'articles'],
+  ['hero', 'pageHero'], ['hero', 'sg-head'], ['hero', 'serviceHero'], ['testimonials', 'reviews'], ['blog', 'articles'],
   ['howItWorks', 'steps'], ['whyChooseUs', 'cards'], ['statistics', 'stats'], ['cta', 'sg-cta'],
 ]) {
   for (const k of Object.keys(THUMBS)) if (k.startsWith(`${from}:`)) THUMBS[`${to}:${k.slice(from.length + 1)}`] = THUMBS[k];

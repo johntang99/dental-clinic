@@ -218,6 +218,23 @@ export async function loadAllItems<T>(
   directory: string
 ): Promise<T[]> {
   const resolvedSiteId = await resolveSiteId(siteId);
+  const items = await loadAllItemsSaved<T>(resolvedSiteId, locale, directory);
+  // page-builder draft preview: unsaved edits of an item (e.g. services/<slug>.json) replace it
+  const drafts = await loadDraftOverlay(resolvedSiteId, locale);
+  if (!drafts) return items;
+  const prefix = `${directory}/`;
+  const bySlug = new Map<string, unknown>();
+  for (const [k, v] of Array.from(drafts.entries())) {
+    if (k.startsWith(prefix) && k.endsWith('.json') && v) bySlug.set(k.slice(prefix.length, -5), v);
+  }
+  if (!bySlug.size) return items;
+  return items.map((it) => {
+    const slug = (it as { slug?: string } | null)?.slug;
+    return slug && bySlug.has(slug) ? (bySlug.get(slug) as T) : it;
+  });
+}
+
+async function loadAllItemsSaved<T>(resolvedSiteId: string, locale: Locale, directory: string): Promise<T[]> {
 
   if (canUseContentDb()) {
     const entries = await listContentEntriesByPrefix(

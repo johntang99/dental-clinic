@@ -165,9 +165,40 @@ export function classicSections(slug: string, content: any, layout: LayoutFile |
       });
     }
   } else {
-    for (const k of leftovers) out.push(genericFor(k));
+    // fixed-template page: its own content stays as is; added sections follow in blocks[] order
+    for (const k of leftovers) if (k !== 'blocks') out.push(genericFor(k));
+    out.push(...listBlockSections(content));
   }
   return out;
+}
+
+/** Added sections kept in blocks[] order (block, service and fixed-template pages). */
+function listBlockSections(content: any): BuilderSection[] {
+  return (Array.isArray(content?.blocks) ? content.blocks : []).map((b: any, i: number) => ({
+    key: `block-${i}`,
+    type: SECTION_TYPES[b?.type] ? b.type : 'generic',
+    subtitle: typeof b?.title === 'string' && b.title ? b.title : undefined,
+    hidden: Boolean(b?.hidden),
+    movable: true,
+    hideable: true,
+    removable: true,
+    anchor: `block-${i}`,
+    paths: [['blocks', String(i)]],
+    variantPaths: SECTION_TYPES[b?.type]?.variants ? [['blocks', String(i), 'variant']] : undefined,
+    blockIndex: i,
+  }));
+}
+
+/** Pages whose added sections live in blocks[] order rather than a layout file. */
+export function usesBlockList(model: PageModel, slug: string) {
+  return model === 'signature' || isServicePage(slug) || !CLASSIC_PAGES[slug];
+}
+
+/** Public routes per page model; builder pages without one are not listed. */
+const ROUTED = ['home', 'about', 'blog', 'book', 'case-studies', 'conditions', 'contact', 'emergency', 'gallery', 'insurance', 'new-patients', 'pricing', 'privacy', 'services', 'technology', 'terms'];
+export function hasPublicPage(model: PageModel, slug: string) {
+  if (isServicePage(slug)) return true;
+  return ROUTED.includes(slug) || (model === 'signature' && slug === 'team');
 }
 
 /** New layout file from the editor's visible order (keeps extra props of existing entries). */
@@ -183,7 +214,7 @@ export function classicLayoutFrom(sections: BuilderSection[], previous: LayoutFi
 
 // ── signature ─────────────────────────────────────────────────────────
 
-export function signatureSections(content: any): BuilderSection[] {
+export function signatureSections(content: any, opts: { ctaDefaultOn?: boolean } = {}): BuilderSection[] {
   const out: BuilderSection[] = [...seoSection(content)];
   if (content?.hero) {
     out.push({ key: 'hero', type: 'hero', hidden: false, movable: false, hideable: false, removable: false, anchor: 'hero', paths: [['hero']], variantPaths: [['hero', 'variant']], pinned: 'top' });
@@ -208,10 +239,15 @@ export function signatureSections(content: any): BuilderSection[] {
   });
   // Booking bar: always listed so it can be switched on for any page; its text
   // lives in footer settings (shared by every page), the page only says yes/no.
-  out.push({ key: 'cta', type: 'sg-cta', hidden: !content?.cta, movable: false, hideable: true, removable: false, anchor: 'cta', paths: [['cta']], variantPaths: [['cta', 'variant']], pinned: 'bottom' });
+  const ctaOn = opts.ctaDefaultOn ? content?.cta !== false : Boolean(content?.cta);
+  out.push({ key: 'cta', type: 'sg-cta', hidden: !ctaOn, movable: false, hideable: true, removable: false, anchor: 'cta', paths: [['cta']], variantPaths: [['cta', 'variant']], pinned: 'bottom' });
   const known = new Set(['seo', 'hero', 'head', 'blocks', 'cta']);
-  for (const k of Object.keys(content || {})) {
-    if (!known.has(k)) out.push({ ...genericFor(k), pinned: 'bottom' });
+  const rest = Object.keys(content || {}).filter((k) => !known.has(k));
+  if (opts.ctaDefaultOn && rest.length) {
+    // service pages: listing fields (title, icon, order…) in one section
+    out.push({ key: 'other', type: 'generic', subtitle: rest.join(', '), hidden: false, movable: false, hideable: false, removable: false, paths: rest.map((k) => [k]), pinned: 'bottom' });
+  } else {
+    for (const k of rest) out.push({ ...genericFor(k), pinned: 'bottom' });
   }
   return out;
 }
@@ -232,12 +268,53 @@ export function setBlockHidden(content: any, index: number, hidden: boolean) {
   return { ...content, blocks };
 }
 
-/** Signature booking bar on/off (page.cta). */
-export function setCtaShown(content: any, shown: boolean) {
+/** Signature booking bar on/off (page.cta). Service pages show it unless `cta: false`. */
+export function setCtaShown(content: any, shown: boolean, defaultOn = false) {
   const next = { ...content };
-  if (shown) next.cta = true;
+  if (defaultOn) {
+    if (shown) delete next.cta;
+    else next.cta = false;
+  } else if (shown) next.cta = true;
   else delete next.cta;
   return next;
+}
+
+// ── service detail pages (services/<slug>.json) ───────────────────────
+
+export const isServicePage = (slug: string) => slug.startsWith('services/');
+
+
+/** Classic service page: top + service content (fixed), added blocks (free), booking bar. */
+export function classicServiceSections(content: any): BuilderSection[] {
+  const out: BuilderSection[] = [...seoSection(content)];
+  const fixed = (key: string, type: string, paths: string[][], extra: Partial<BuilderSection> = {}): BuilderSection => ({
+    key, type, hidden: false, movable: false, hideable: false, removable: false, anchor: key, paths, ...extra,
+  });
+  out.push(fixed('hero', 'serviceHero', [['title'], ['subtitle'], ['shortDescription'], ['image']], { variantPaths: [['heroVariant']], pinned: 'top' }));
+  const body = ['sections', 'fullDescription', 'benefits', 'whatToExpect', 'faq'].filter((k) => content?.[k] !== undefined);
+  if (body.length) out.push(fixed('content', 'serviceContent', body.map((k) => [k]), { pinned: 'top' }));
+  (Array.isArray(content?.blocks) ? content.blocks : []).forEach((b: any, i: number) => {
+    out.push({
+      key: `block-${i}`,
+      type: SECTION_TYPES[b?.type] ? b.type : 'generic',
+      subtitle: typeof b?.title === 'string' && b.title ? b.title : undefined,
+      hidden: Boolean(b?.hidden),
+      movable: true,
+      hideable: true,
+      removable: true,
+      anchor: `block-${i}`,
+      paths: [['blocks', String(i)]],
+      variantPaths: SECTION_TYPES[b?.type]?.variants ? [['blocks', String(i), 'variant']] : undefined,
+      blockIndex: i,
+    });
+  });
+  out.push(fixed('cta', 'cta', [['cta']], { variantPaths: [['cta', 'variant']], pinned: 'bottom' }));
+  const known = new Set(['seo', 'blocks', 'cta', 'heroVariant', 'title', 'subtitle', 'shortDescription', 'image', ...body]);
+  const rest = Object.keys(content || {}).filter((k) => !known.has(k));
+  if (rest.length) {
+    out.push({ key: 'other', type: 'generic', subtitle: rest.join(', '), hidden: false, movable: false, hideable: false, removable: false, paths: rest.map((k) => [k]), pinned: 'bottom' });
+  }
+  return out;
 }
 
 /** Classic page: add a block and place it in the layout after `afterKey` (or at the end). */
@@ -286,5 +363,6 @@ export function insertBlock(content: any, block: any, at: number) {
 }
 
 export function sectionsFor(model: PageModel, slug: string, content: any, layout: LayoutFile | null) {
+  if (isServicePage(slug)) return model === 'signature' ? signatureSections(content, { ctaDefaultOn: true }) : classicServiceSections(content);
   return model === 'signature' ? signatureSections(content) : classicSections(slug, content, layout);
 }

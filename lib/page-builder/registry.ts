@@ -118,6 +118,13 @@ const CATALOG_VARIANTS = [
 export const SECTION_TYPES: Record<string, SectionTypeDef> = {
   // ── classic sections ────────────────────────────────────────────────
   hero: { label: { zh: '首屏大图', en: 'Hero' }, desc: { zh: '页面最上方的大标题和图片', en: 'Top of the page: headline and photo' }, variants: HERO_VARIANTS, defaultVariant: 'split-photo-right' },
+  serviceHero: {
+    label: { zh: '服务页首屏', en: 'Service page top' },
+    desc: { zh: '服务名称、简介和图片', en: 'Service name, summary and photo' },
+    variants: HERO_VARIANTS.filter((x) => ['centered', 'split-photo-right', 'split-photo-left', 'photo-background'].includes(x.id)),
+    defaultVariant: 'centered',
+  },
+  serviceContent: { label: { zh: '服务内容', en: 'Service content' }, desc: { zh: '服务介绍、优势、流程与常见问题', en: 'Introduction, benefits, process and FAQ' } },
   pageHero: { label: { zh: '页面首屏', en: 'Page top' }, desc: { zh: '页面最上方：标题区或大图', en: 'Top of the page: header or hero' }, variants: PAGE_HERO_VARIANTS, defaultVariant: 'split-photo-right' },
   credentials: { label: { zh: '资历标志', en: 'Credentials' }, desc: { zh: '首屏下方的资历/认证标志', en: 'Badges under the hero' } },
   testimonials: { label: { zh: '患者评价', en: 'Testimonials' }, variants: TESTIMONIAL_VARIANTS, defaultVariant: 'carousel' },

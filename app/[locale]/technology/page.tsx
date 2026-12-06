@@ -9,6 +9,8 @@ import CTASection from '@/components/sections/CTASection';
 import HeroSection from '@/components/sections/Hero';
 import { HeroVariant } from '@/lib/section-variants';
 import { isSignature } from '@/lib/signature/skin';
+import { ListBlocks } from '@/components/sections/PageBlocks';
+import type { SgBlock } from '@/lib/signature/types';
 
 interface TechnologyPageData {
   hero: {
@@ -161,6 +163,8 @@ export default async function TechnologyPage({ params }: TechnologyPageProps) {
         variant="centered"
         className="py-16"
       />
+      {/* Sections added in the page builder */}
+      <ListBlocks siteId={siteId} locale={locale} blocks={(content as { blocks?: SgBlock[] } | null)?.blocks} />
     </main>
   );
 }

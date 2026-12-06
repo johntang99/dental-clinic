@@ -12,6 +12,8 @@ import { HeroVariant } from '@/lib/section-variants';
 import { isSignature } from '@/lib/signature/skin';
 import { signatureMetadata, loadSignaturePage, loadSignatureContext } from '@/lib/signature/data';
 import { SignatureStandard } from '@/components/signature/Pages';
+import { ListBlocks } from '@/components/sections/PageBlocks';
+import type { SgBlock } from '@/lib/signature/types';
 
 interface InsurancePageData {
   hero: {
@@ -276,6 +278,8 @@ export default async function InsurancePage({ params }: InsurancePageProps) {
         variant="centered"
         className="py-16"
       />
+      {/* Sections added in the page builder */}
+      <ListBlocks siteId={siteId} locale={locale} blocks={(content as { blocks?: SgBlock[] } | null)?.blocks} />
     </main>
   );
 }

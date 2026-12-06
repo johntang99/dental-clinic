@@ -101,6 +101,24 @@ export async function PageBlock({ siteId, locale, id, blocks, style }: { siteId:
   );
 }
 
+/** Added blocks kept in blocks[] order (classic service pages): hidden ones skipped. */
+export async function ListBlocks({ siteId, locale, blocks }: { siteId: string; locale: Locale; blocks?: SgBlock[] }) {
+  const list = (blocks || []).map((b, i) => ({ b, i })).filter(({ b }) => !(b as { hidden?: boolean }).hidden);
+  if (!list.length) return null;
+  const ctx = await loadClassicBlockContext(siteId, locale);
+  return (
+    <>
+      {list.map(({ b, i }) => (
+        <div key={i} data-section={`block-${i}`}>
+          <SgEmbed>
+            <BlockView block={b} ctx={ctx} />
+          </SgEmbed>
+        </div>
+      ))}
+    </>
+  );
+}
+
 /**
  * All added blocks of a classic page that orders sections with CSS `order`
  * (layout index). Pages that render in layout order call PageBlock directly.

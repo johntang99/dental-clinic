@@ -125,3 +125,16 @@ Classic pages hold added sections in `blocks[]` (each with an `id`); the layout 
   `testimonials.json` reviews; clinic buttons go to `/contact`).
 - New shared-kind blocks on classic sites start on the classic layout (`CLASSIC_START_VARIANT`).
 - Editor: `insertClassicBlock` / `removeClassicBlock` in `lib/page-builder/model.ts`.
+
+## Every page of every site
+- Pages listed: `pages/*.json` that have a public route (`hasPublicPage`), plus service detail pages
+  `services/<slug>.json` (listed after 服务 Services; drafts and `loadAllItems` honour them).
+- Where added sections go (`usesBlockList`):
+  - classic pages with a template (`CLASSIC_PAGES`): placed by the layout file (`block:<id>`).
+  - signature pages, service pages and fixed-template classic pages (blog, insurance, emergency,
+    technology): `blocks[]` order, after the page's own content (`ListBlocks`), before the booking bar.
+- Service pages: signature = page top (12 layouts) + blocks + booking bar (shown unless `cta: false`,
+  `{ variant }` picks its layout). Classic = 服务页首屏 (`heroVariant`, 4 layouts), 服务内容 (fixed),
+  added sections, booking bar (`cta.variant`).
+- Library also has the classic sections gallery, conditions, firstVisit, caseStudies, seoHub as
+  blocks (block fields = the section's own props); an empty gallery shows an "add photos" note.
