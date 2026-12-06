@@ -59,6 +59,8 @@ function Top({ head, ctx, crumbs }: { head: SgPageHead; ctx: SignatureContext; c
       image={head.image}
       primaryCta={primary}
       secondaryCta={secondary}
+      photoContentPosition={head.photoContentPosition}
+      photoOverlayOpacity={head.photoOverlayOpacity}
       priority
     />
   );
@@ -103,6 +105,8 @@ export async function SignatureHome({ siteId, locale }: { siteId: string; locale
             switcherLabel={ctx.ui.carousel}
             tagline=""
             description=""
+            photoContentPosition={hero.photoContentPosition}
+            photoOverlayOpacity={hero.photoOverlayOpacity}
             priority
           />
         </div>

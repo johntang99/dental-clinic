@@ -85,6 +85,9 @@ export interface SgPageHead {
   buttons?: SgButton[];
   /** layout: 'page-header' (default) or a hero layout id */
   variant?: string;
+  /** photo layouts: text position and photo darkness (0–1) */
+  photoContentPosition?: 'center' | 'center-below' | 'left' | 'left-below';
+  photoOverlayOpacity?: number;
 }
 
 export type SgBlock = { type: string; bg?: 'field' | 'dark'; [key: string]: any };
