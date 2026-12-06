@@ -208,48 +208,51 @@ export default function HeroSection({
       );
     
     case 'overlap':
+      // Full-bleed photo (no dark cover); a frosted text box sits bottom-left, starting
+      // ~55% down the photo and hanging past its bottom edge, 35% of the page wide.
       return (
-        <section className={cn('relative min-h-[600px] md:min-h-[700px]', className)}>
-          {/* Background Image */}
-          {image && (
-            <div className="absolute inset-0 z-0">
-              <Image
-                src={image}
-                alt={displayName}
-                fill
-                className="object-cover"
-                priority={priority}
+        <section className={cn('relative pb-12 md:pb-[170px] lg:pb-[190px]', className)}>
+          <div className="relative h-[360px] md:h-[600px] lg:h-[680px] bg-gray-200">
+            {image && (
+              <Image src={image} alt={displayName} fill className="object-cover" priority={priority} />
+            )}
+          </div>
+          {/* Measured from the reference: left gutter ~4% of the page, box 35% wide, top ~55%
+              down the photo, bottom ~22% of the photo height below it. Phones: stacked. */}
+          <div className="relative z-10 px-4 md:absolute md:inset-x-0 md:bottom-[40px] md:px-[4vw]">
+            <div
+              className={cn(
+                '-mt-16 md:mt-0 w-full md:w-[46vw] lg:w-[35vw] md:min-h-[400px] lg:min-h-[456px] md:flex md:flex-col md:justify-center',
+                'rounded-md border border-white/60 shadow-2xl backdrop-blur-md',
+                'p-7 md:p-10 lg:p-12'
+              )}
+              style={{
+                background:
+                  'linear-gradient(to bottom, rgba(255,255,255,0.55) 0%, rgba(250,247,242,0.82) 40%, rgba(250,247,242,0.96) 100%)',
+              }}
+            >
+              {/* big title + paragraph: a page with only a lead shows it as the paragraph */}
+              <HeroContent
+                businessName={displayName}
+                tagline={description ? tagline : ''}
+                description={description || tagline}
+                badgeText={badgeText}
+                primaryCta={primaryCta}
+                secondaryCta={secondaryCta}
+                floatingTags={floatingTags}
+                trustBadges={trustBadges}
+                align="left"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-black/30" />
-            </div>
-          )}
-          
-          {/* Overlapping Content */}
-          <div className="relative z-10 container-custom py-20 md:py-32">
-            <div className="max-w-2xl">
-              <div className="bg-white/95 backdrop-blur-sm p-8 md:p-12 rounded-2xl shadow-2xl">
-                <HeroContent
-                  businessName={displayName}
-                  tagline={tagline}
-                  description={description}
-                  primaryCta={primaryCta}
-                  secondaryCta={secondaryCta}
-                  floatingTags={floatingTags}
-                  trustBadges={trustBadges}
-                  align="left"
-                />
-              </div>
             </div>
           </div>
-          
           {stats && (
-            <div className="relative z-10 container-custom -mt-16">
+            <div className="relative z-10 container-custom mt-10">
               <HeroStats stats={stats} elevated />
             </div>
           )}
         </section>
       );
-    
+
     case 'gallery-background':
     case 'photo-background':
       return (
