@@ -293,6 +293,17 @@ export default function HeroSection({
                   className="absolute inset-0 z-0"
                   style={{ backgroundColor: `rgba(0, 0, 0, ${photoOverlayOpacity})` }}
                 />
+                {/* Readability: dark gradient from the text's corner fading out across the photo */}
+                <div
+                  className="absolute inset-0 z-0 pointer-events-none"
+                  style={{
+                    background: isCenterAlignedPosition
+                      ? 'linear-gradient(to top, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.38) 40%, rgba(0,0,0,0.12) 75%, rgba(0,0,0,0) 100%)'
+                      : isBelowPosition
+                        ? 'linear-gradient(to top right, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.58) 32%, rgba(0,0,0,0.28) 58%, rgba(0,0,0,0) 82%)'
+                        : 'linear-gradient(to right, rgba(0,0,0,0.66) 0%, rgba(0,0,0,0.42) 32%, rgba(0,0,0,0.1) 60%, rgba(0,0,0,0) 78%)',
+                  }}
+                />
               </>
             )}
 
@@ -307,24 +318,11 @@ export default function HeroSection({
             >
               <div
                 className={cn(
-                  'relative max-w-3xl text-white px-4 md:px-8 py-6 md:py-8',
+                  'relative max-w-3xl text-white px-4 md:px-8 py-6 md:py-8 [text-shadow:0_1px_14px_rgba(0,0,0,0.35)]',
                   isCenterAlignedPosition ? 'mx-auto' : 'mr-auto',
                   isBelowPosition && 'translate-y-6 md:translate-y-10'
                 )}
               >
-                {/* Local readability layer behind text with soft fading edges (no hard frame border) */}
-                <div className="absolute -inset-x-10 -inset-y-8 -z-10 pointer-events-none">
-                  <div
-                    className="w-full h-full"
-                    style={{
-                      background:
-                        isCenterAlignedPosition
-                          ? 'radial-gradient(120% 140% at 50% 75%, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.42) 34%, rgba(0,0,0,0.2) 58%, rgba(0,0,0,0.08) 72%, rgba(0,0,0,0) 86%)'
-                          : 'radial-gradient(120% 140% at 18% 75%, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.42) 34%, rgba(0,0,0,0.2) 58%, rgba(0,0,0,0.08) 72%, rgba(0,0,0,0) 86%)',
-                      filter: 'blur(8px)',
-                    }}
-                  />
-                </div>
                 <HeroContent
                   businessName={displayName}
                   tagline={tagline}
