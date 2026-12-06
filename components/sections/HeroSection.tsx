@@ -293,15 +293,20 @@ export default function HeroSection({
                   className="absolute inset-0 z-0"
                   style={{ backgroundColor: `rgba(0, 0, 0, ${photoOverlayOpacity})` }}
                 />
-                {/* Readability: dark gradient from the text's corner fading out across the photo */}
+                {/* Readability on phones: text spans the width, so darken from the bottom up */}
                 <div
-                  className="absolute inset-0 z-0 pointer-events-none"
+                  className="absolute inset-0 z-0 pointer-events-none md:hidden"
+                  style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.5) 45%, rgba(0,0,0,0.15) 80%, rgba(0,0,0,0) 100%)' }}
+                />
+                {/* Readability: dark gradient from the text's corner, fading out by the middle */}
+                <div
+                  className="absolute inset-0 z-0 pointer-events-none hidden md:block"
                   style={{
                     background: isCenterAlignedPosition
                       ? 'linear-gradient(to top, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.38) 40%, rgba(0,0,0,0.12) 75%, rgba(0,0,0,0) 100%)'
                       : isBelowPosition
-                        ? 'linear-gradient(to top right, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.58) 32%, rgba(0,0,0,0.28) 58%, rgba(0,0,0,0) 82%)'
-                        : 'linear-gradient(to right, rgba(0,0,0,0.66) 0%, rgba(0,0,0,0.42) 32%, rgba(0,0,0,0.1) 60%, rgba(0,0,0,0) 78%)',
+                        ? 'linear-gradient(to top right, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.45) 25%, rgba(0,0,0,0.12) 42%, rgba(0,0,0,0) 50%)'
+                        : 'linear-gradient(to right, rgba(0,0,0,0.66) 0%, rgba(0,0,0,0.4) 25%, rgba(0,0,0,0.1) 42%, rgba(0,0,0,0) 50%)',
                   }}
                 />
               </>
@@ -318,8 +323,9 @@ export default function HeroSection({
             >
               <div
                 className={cn(
-                  'relative max-w-3xl text-white px-4 md:px-8 py-6 md:py-8 [text-shadow:0_1px_14px_rgba(0,0,0,0.35)]',
-                  isCenterAlignedPosition ? 'mx-auto' : 'mr-auto',
+                  'relative text-white px-4 md:px-8 py-6 md:py-8 [text-shadow:0_1px_14px_rgba(0,0,0,0.35)]',
+                  // left layouts: text in the left 40% (over the gradient); centred keeps a wider column
+                  isCenterAlignedPosition ? 'max-w-3xl mx-auto' : 'max-w-3xl md:max-w-[40%] mr-auto',
                   isBelowPosition && 'translate-y-6 md:translate-y-10'
                 )}
               >

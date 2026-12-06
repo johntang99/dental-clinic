@@ -100,10 +100,10 @@ export default function Hero({ variant, slides, interval, rotateLabel, switcherL
   }
   const base = slides?.length ? { ...rest, ...classicFromSlides(slides) } : rest;
   // Signature pages store no photo settings: match the layout pictures (text bottom-left,
-  // light overlay — the text keeps its own soft backing). Content values still win.
+  // no overall darkening — the corner gradient keeps the text readable). Content values still win.
   const props =
     skin === 'signature'
-      ? { ...base, photoContentPosition: base.photoContentPosition ?? 'left-below', photoOverlayOpacity: base.photoOverlayOpacity ?? 0.15 }
+      ? { ...base, photoContentPosition: base.photoContentPosition ?? 'left-below', photoOverlayOpacity: base.photoOverlayOpacity ?? 0 }
       : base;
   const section = <HeroSection {...(props as HeroSectionProps)} variant={variant as HeroVariant} />;
   // .hx opts the layout out of the signature skin's element rules (margins, link colours)
