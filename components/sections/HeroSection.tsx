@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { rotationMs } from '@/lib/hero-rotation';
 import Image from 'next/image';
 import { CheckCircle2 } from 'lucide-react';
 import { Button, Badge, Icon } from '@/components/ui';
@@ -49,6 +50,8 @@ export interface HeroSectionProps {
   photoOverlayOpacity?: number;
   photoContentPosition?: 'center' | 'center-below' | 'left' | 'left-below' | 'lower';
   screenwideHeightDesktop?: number;
+  /** Gallery layouts: milliseconds each photo stays (default 3000). */
+  interval?: number;
 }
 
 export default function HeroSection({
@@ -63,6 +66,7 @@ export default function HeroSection({
   image,
   video,
   gallery,
+  interval,
   floatingTags,
   stats,
   credentials,
@@ -123,9 +127,9 @@ export default function HeroSection({
     if (!shouldRotateGallery) return;
     const timerId = window.setInterval(() => {
       setActiveGalleryIndex((current) => (current + 1) % galleryBackgroundImages.length);
-    }, 3000);
+    }, rotationMs(interval));
     return () => window.clearInterval(timerId);
-  }, [shouldRotateGallery, galleryBackgroundImages.length]);
+  }, [shouldRotateGallery, galleryBackgroundImages.length, interval]);
   
   // Render based on variant
   switch (variant) {

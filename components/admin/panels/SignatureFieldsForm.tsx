@@ -10,6 +10,7 @@
  * switches, and lists with add / duplicate / move / delete. Technical keys
  * (type, icon, slug…) sit under "Advanced" so editors don't trip over them.
  */
+import { RotationSecondsField } from './RotationSecondsField';
 
 type Path = string[];
 
@@ -19,7 +20,13 @@ interface Props {
   openImagePicker: (path: Path) => void;
   /** page builder: no intro banner */
   compact?: boolean;
+  /** keys the caller edits itself (left out of this form) */
+  omitKeys?: string[];
 }
+
+/** `interval` (ms) is the rotation speed: edited in seconds, shown with the main fields. */
+const isRotation = (key: string, v: unknown) => key === 'interval' && typeof v === 'number';
+const isTech = (key: string, v: unknown) => TECH_KEYS.has(key) && !isRotation(key, v);
 
 const LABELS: Record<string, string> = {
   seo: 'SEO', head: '页面顶部 Page header', blocks: '内容区块 Content blocks', hero: '首屏轮播 Hero',
@@ -341,13 +348,15 @@ function ArrayField({ k, value, path, depth, ...rest }: { k: string; value: any[
 function Node({ k, value, path, depth, ...rest }: { k: string; value: any; path: Path; depth: number } & Omit<Props, 'data'>) {
   if (Array.isArray(value)) return <ArrayField k={k} value={value} path={path} depth={depth} {...rest} />;
   if (value && typeof value === 'object') {
-    const entries = Object.entries(value);
-    const main = entries.filter(([key]) => !TECH_KEYS.has(key));
-    const tech = entries.filter(([key]) => TECH_KEYS.has(key));
+    const entries = Object.entries(value).filter(([key]) => !rest.omitKeys?.includes(key));
+    const main = entries.filter(([key, v]) => !isTech(key, v));
+    const tech = entries.filter(([key, v]) => isTech(key, v));
     return (
       <div className="space-y-3">
         {main.map(([key, v]) =>
-          v && typeof v === 'object' && !Array.isArray(v) ? (
+          isRotation(key, v) ? (
+            <RotationSecondsField key={key} ms={v} onChange={(ms) => rest.onChange([...path, key], ms)} />
+          ) : v && typeof v === 'object' && !Array.isArray(v) ? (
             <fieldset key={key} className="rounded-lg border border-gray-200 p-3">
               <legend className="px-1 text-xs font-semibold text-gray-700">{labelFor(key)}</legend>
               <Node k={key} value={v} path={[...path, key]} depth={depth + 1} {...rest} />
@@ -376,7 +385,8 @@ function Node({ k, value, path, depth, ...rest }: { k: string; value: any; path:
   return <Scalar k={k} value={value} path={path} {...rest} />;
 }
 
-export function SignatureFieldsForm({ data, onChange, openImagePicker, compact }: Props) {
+export function SignatureFieldsForm({ data: allData, onChange, openImagePicker, compact, omitKeys }: Props) {
+  const data = omitKeys?.length ? Object.fromEntries(Object.entries(allData).filter(([key]) => !omitKeys.includes(key))) : allData;
   return (
     <div className="space-y-4">
       {!compact && <p className="rounded-md bg-emerald-50 px-3 py-2 text-xs text-emerald-800">
@@ -388,21 +398,25 @@ export function SignatureFieldsForm({ data, onChange, openImagePicker, compact }
           <details key={key} className="rounded-lg border border-gray-200 bg-white" open={key !== 'seo'}>
             <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-gray-900">{labelFor(key)}</summary>
             <div className="border-t border-gray-100 p-4">
-              <Node k={key} value={v} path={[key]} depth={1} onChange={onChange} openImagePicker={openImagePicker} />
+              <Node k={key} value={v} path={[key]} depth={1} onChange={onChange} openImagePicker={openImagePicker} omitKeys={omitKeys} />
             </div>
           </details>
+        ) : isRotation(key, v) ? (
+          <div key={key} className="rounded-lg border border-gray-200 bg-white p-4">
+            <RotationSecondsField ms={v} onChange={(ms) => onChange([key], ms)} />
+          </div>
         ) : TECH_KEYS.has(key) ? null : (
           <div key={key} className="rounded-lg border border-gray-200 bg-white p-4">
             <Scalar k={key} value={v} path={[key]} onChange={onChange} openImagePicker={openImagePicker} />
           </div>
         )
       )}
-      {Object.entries(data).some(([key, v]) => TECH_KEYS.has(key) && (v === null || typeof v !== 'object')) && (
+      {Object.entries(data).some(([key, v]) => isTech(key, v) && (v === null || typeof v !== 'object')) && (
         <details className="rounded-lg border border-dashed border-gray-200 bg-white px-4 py-3">
           <summary className="cursor-pointer text-xs text-gray-500">高级设置 Advanced</summary>
           <div className="mt-3 space-y-2">
             {Object.entries(data)
-              .filter(([key, v]) => TECH_KEYS.has(key) && (v === null || typeof v !== 'object'))
+              .filter(([key, v]) => isTech(key, v) && (v === null || typeof v !== 'object'))
               .map(([key, v]) => (
                 <Scalar key={key} k={key} value={v} path={[key]} onChange={onChange} openImagePicker={openImagePicker} />
               ))}

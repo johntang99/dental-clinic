@@ -11,6 +11,7 @@
  * any layout without re-entering content.
  */
 import HeroSection, { type HeroSectionProps } from './HeroSection';
+import { rotationMs } from '@/lib/hero-rotation';
 import HeroRotate, { type HeroSlide } from '@/components/signature/HeroRotate';
 import type { HeroVariant } from '@/lib/section-variants';
 import '@/styles/hero-rotate.css';
@@ -95,7 +96,7 @@ export default function Hero({ variant, slides, interval, rotateLabel, switcherL
   }
   if (variant === 'photo-rotate') {
     const list = slides?.length ? slides : slidesFromClassic(rest);
-    const rotate = <HeroRotate slides={list} interval={interval} label={rotateLabel} switcherLabel={switcherLabel} />;
+    const rotate = <HeroRotate slides={list} interval={rotationMs(interval)} label={rotateLabel} switcherLabel={switcherLabel} />;
     return skin === 'signature' ? rotate : <div className="fhx">{rotate}</div>;
   }
   const base = slides?.length ? { ...rest, ...classicFromSlides(slides) } : rest;
@@ -105,7 +106,7 @@ export default function Hero({ variant, slides, interval, rotateLabel, switcherL
     skin === 'signature'
       ? { ...base, photoContentPosition: base.photoContentPosition ?? 'left-below', photoOverlayOpacity: base.photoOverlayOpacity ?? 0 }
       : base;
-  const section = <HeroSection {...(props as HeroSectionProps)} variant={variant as HeroVariant} />;
+  const section = <HeroSection {...(props as HeroSectionProps)} interval={interval} variant={variant as HeroVariant} />;
   // .hx opts the layout out of the signature skin's element rules (margins, link colours)
   return skin === 'signature' ? <div className="hx">{section}</div> : section;
 }

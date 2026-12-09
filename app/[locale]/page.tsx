@@ -62,6 +62,7 @@ interface HomePageContent {
     photoOverlayOpacity?: number;
     photoContentPosition?: 'center' | 'center-below' | 'left' | 'left-below' | 'lower';
     screenwideHeightDesktop?: number;
+    interval?: number;
     stats?: Array<{
       icon?: string;
       number: string;
@@ -228,6 +229,7 @@ export default async function HomePage({ params }: PageProps) {
             image={hero.image}
             video={hero.video}
             gallery={Array.isArray(hero.gallery) ? hero.gallery : undefined}
+            interval={typeof hero.interval === 'number' ? hero.interval : undefined}
             floatingTags={hero.floatingTags}
             stats={hero.stats}
             photoOverlayOpacity={

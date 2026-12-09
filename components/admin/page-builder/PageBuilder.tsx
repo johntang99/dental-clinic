@@ -4,6 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { SignatureFieldsForm, labelFor } from '@/components/admin/panels/SignatureFieldsForm';
 import { ImagePickerModal } from '@/components/admin/ImagePickerModal';
 import VariantThumb from './VariantThumb';
+import { RotationSecondsField } from '@/components/admin/panels/RotationSecondsField';
+import { ROTATING_HERO_VARIANTS } from '@/lib/hero-rotation';
 import { PAGE_LABELS, SECTION_TYPES, pagePath } from '@/lib/page-builder/registry';
 import { BLOCK_PREFIX, LIBRARY_TYPES, newBlockId, starterBlock } from '@/lib/blocks/starters';
 import {
@@ -471,6 +473,12 @@ export default function PageBuilder({
   const currentVariant = current?.variantPaths
     ? (getAt(content, current.variantPaths[0]) as string) || ''
     : '';
+  // rotating hero layouts: rotation speed sits next to the variant (hero.interval, ms)
+  const rotationVariantPath = current?.type === 'hero' ? (current.variantPaths || []).find((p) => p.length > 1 && getAt(content, p.slice(0, -1)) !== undefined) : undefined;
+  const rotationPath =
+    rotationVariantPath && ROTATING_HERO_VARIANTS.has(currentVariant || typeDef?.defaultVariant || '')
+      ? [...rotationVariantPath.slice(0, -1), 'interval']
+      : undefined;
   const hiddenClassic = model === 'classic' ? sections.filter((s) => s.movable && s.hidden) : [];
   const ctaOff = model === 'signature' ? sections.find((s) => s.key === 'cta' && s.hidden) : undefined;
   // pages with their own booking bar (shown or hidden) re-show it instead of adding a second one
@@ -688,6 +696,12 @@ export default function PageBuilder({
                 </div>
               )}
 
+              {rotationPath && (
+                <div className="rounded-xl border border-gray-200 bg-white p-3">
+                  <RotationSecondsField ms={getAt(content, rotationPath)} onChange={(ms) => updateField([], rotationPath, ms)} />
+                </div>
+              )}
+
               <div className="rounded-xl border border-gray-200 bg-white p-3">
                 {current.paths.map((p) => {
                   const parent = p.slice(0, -1);
@@ -701,6 +715,7 @@ export default function PageBuilder({
                       {current.paths.length > 1 && <div className="mb-1 text-xs font-semibold text-gray-500">{p.map(labelFor).join(' › ')}</div>}
                       <SignatureFieldsForm
                         compact
+                        omitKeys={current.type === 'hero' ? ['interval'] : undefined}
                         data={data}
                         onChange={(path, val) => updateField(base, path, val)}
                         openImagePicker={(path) => setImagePath([...base, ...path])}
