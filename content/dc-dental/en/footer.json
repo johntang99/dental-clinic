@@ -56,9 +56,9 @@
     ]
   },
   "reviews": {
-    "tag": "BAAM Review",
+    "tag": "Google Reviews",
     "title": "Patient Reviews",
-    "text": "Reviews widget placeholder. Once live, the BAAM Review system will display real patient reviews from both clinics.",
+    "text": "Real patient reviews from both clinics on Google Maps. After your visit, we’d love to hear about your experience too.",
     "button": {
       "text": "Share your experience",
       "url": "/book"
@@ -66,87 +66,45 @@
     "placeholder": "Real reviews load here",
     "items": [
       {
-        "name": "Mr. Chen",
-        "service": "Dental implants",
-        "clinic": "Flushing",
-        "rating": 5,
-        "date": "2026-11-28",
-        "text": "I had two missing back teeth for years. Dr. Song checked my gums first, then planned the implants and walked me through the 3D scan. I can finally chew on both sides again."
-      },
-      {
-        "name": "Ms. Li",
-        "service": "LANAP laser gum therapy",
-        "clinic": "Flushing",
-        "rating": 5,
-        "date": "2026-11-21",
-        "text": "My gums bled and a tooth felt loose — I thought it would have to come out. After the laser treatment I was back at work the next day, and my follow-up showed the gums healing well."
-      },
-      {
-        "name": "Grace K.",
-        "service": "Cleaning & exam",
+        "name": "Hannah L.",
+        "service": "First visit",
         "clinic": "Bayside",
         "rating": 5,
-        "date": "2026-11-15",
-        "text": "Parking at the Bayside office is easy, and the front desk and dentist both speak Korean. My mom was calm at her very first dental visit."
+        "date": "2026-12",
+        "text": "This was my first visit, and I had a very positive experience. The staff were welcoming and attentive, making the entire process feel relaxed and stress-free. The office was clean and well-organized, which immediately gave me confidence. The dentist took time to carefully examine my teeth and explain the treatment options without any pressure. I appreciated the honest and thoughtful care and plan to return for future visits."
       },
       {
-        "name": "Mrs. Wang",
-        "service": "Full-arch implants",
-        "clinic": "Flushing",
-        "rating": 5,
-        "date": "2026-11-09",
-        "text": "I wore loose dentures for ten years. With full-arch implants I can eat and talk normally again — my kids say my smile looks better than ever."
-      },
-      {
-        "name": "Mr. Zhang",
-        "service": "Root canal",
+        "name": "Lia H.",
+        "service": "Cleaning",
         "clinic": "Bayside",
         "rating": 5,
-        "date": "2026-11-02",
-        "text": "A toothache kept me up all night. They saw me the next day, the root canal was nearly painless, and the cost was explained up front."
+        "date": "2026-09",
+        "text": "I came yesterday for a dental cleaning and had such a great experience. The office was very clean and welcoming, and everyone was incredibly kind and professional. The staff made me feel comfortable from the beginning and provided excellent service throughout my visit. I’m very happy with my experience and would definitely recommend this dental office"
       },
       {
-        "name": "Ms. Liu",
-        "service": "Clear aligners",
-        "clinic": "Flushing",
-        "rating": 5,
-        "date": "2026-10-26",
-        "text": "The aligners are easy to wear, the dentist checks my progress carefully at every visit, and the gaps between my teeth are clearly closing."
-      },
-      {
-        "name": "Mr. Park",
-        "service": "Crown",
+        "name": "Heewon J.",
+        "service": "Dental treatment",
         "clinic": "Bayside",
         "rating": 5,
-        "date": "2026-10-19",
-        "text": "I could explain everything in Korean, and my new crown matches the teeth next to it so well you can hardly tell."
+        "date": "2026-02",
+        "text": "The office is very clean, and the staff are all extremely friendly and professional. From scheduling to the actual appointment, everything was smooth and efficient with minimal wait time. The dentist explained everything clearly and thoroughly, which made me feel very comfortable and confident during the treatment. I had a great experience overall and will definitely continue coming here. Highly recommend to family and friends!"
       },
       {
-        "name": "Mr. Zhou",
-        "service": "No-Fault dental injury",
-        "clinic": "Flushing",
-        "rating": 5,
-        "date": "2026-10-12",
-        "text": "I broke a front tooth in a car accident. The front desk handled the No-Fault paperwork so I could just focus on treatment."
-      },
-      {
-        "name": "Ms. Huang",
-        "service": "Wisdom tooth removal",
+        "name": "Zippo L.",
+        "service": "Porcelain crown",
         "clinic": "Bayside",
         "rating": 5,
-        "date": "2026-10-05",
-        "text": "My wisdom tooth kept getting infected. It came out with a gentle technique, the swelling was much milder than I expected, and the aftercare instructions were very clear."
+        "text": "I had an excellent experience at Harvard Dental! Dr. Huang is truly outstanding — professional, patient, and incredibly skilled. I recently had a porcelain crown done, and the entire process was smooth and painless. The front desk staff, especially Grace Jin, was warm, welcoming, and very helpful with scheduling and insurance questions. The clinic is clean, modern, and you can tell they genuinely care about their patients. Highly recommend this place to anyone looking for quality dental care. Five stars all the way!"
       },
       {
-        "name": "Mr. Zhao",
-        "service": "Insurance consultation",
+        "name": "Sophia S.",
+        "service": "Fillings",
         "clinic": "Flushing",
         "rating": 5,
-        "date": "2026-09-28",
-        "text": "They checked my insurance benefits before my visit, so I knew exactly what I would pay. The prices really are affordable."
+        "text": "I had a great experience at Discount Dental Office today! I came in for dental fillings with Dr. Cheng, and everything went smoothly. Dr. Cheng was professional, gentle, and made sure I was comfortable throughout the procedure. All the staff members were incredibly kind and welcoming from the moment I walked in. The entire team made me feel at ease, and the office was clean and well-organized. I highly recommend this place to anyone looking for quality dental care with a caring team!"
       }
     ],
-    "sampleNote": "Sample reviews for website testing; real reviews will sync from BAAM Review at launch.",
+    "sampleNote": "Reviews from Google Maps, shown as written.",
     "interval": 4000
   }
 }
