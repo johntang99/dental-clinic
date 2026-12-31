@@ -18,10 +18,10 @@
   "addressMapUrl": "https://www.google.com/maps/search/?api=1&query=142-10A+Roosevelt+Ave+Flushing+NY+11354",
   "hours": {
     "monday": "9:00 AM - 6:00 PM",
-    "tuesday": "9:00 AM - 6:00 PM",
+    "tuesday": "휴무",
     "wednesday": "9:00 AM - 6:00 PM",
-    "thursday": "9:00 AM - 6:00 PM",
-    "friday": "9:00 AM - 6:00 PM",
+    "thursday": "전화 문의",
+    "friday": "전화 문의",
     "saturday": "휴무",
     "sunday": "휴무"
   },
@@ -80,15 +80,15 @@
       "languagesLabel": "만다린 중국어",
       "hours": {
         "monday": "9:00 AM - 6:00 PM",
-        "tuesday": "9:00 AM - 6:00 PM",
+        "tuesday": "휴무",
         "wednesday": "9:00 AM - 6:00 PM",
-        "thursday": "9:00 AM - 6:00 PM",
-        "friday": "9:00 AM - 6:00 PM",
+        "thursday": "전화 문의",
+        "friday": "전화 문의",
         "saturday": "휴무",
         "sunday": "휴무"
       },
-      "hoursText": "월–금 9:00–18:00 (병원 확인 예정)",
-      "footerHours": "월–금 9:00–18:00",
+      "hoursText": "월·수 9:00–18:00 · 화·토·일 휴무 · 목·금은 전화 문의",
+      "footerHours": "월·수 9:00–18:00 (목·금 전화 문의)",
       "transit": {
         "icon": "train",
         "text": "플러싱 다운타운, 7호선 지하철역에서 도보 약 5분"
@@ -118,9 +118,17 @@
       "phone": "718-281-2222",
       "phoneRaw": "7182812222",
       "languagesLabel": "중국어 · 영어 · 한국어",
-      "hours": {},
-      "hoursText": "진료 시간 병원 제공 예정",
-      "footerHours": "",
+      "hours": {
+        "monday": "9:00 AM - 6:00 PM",
+        "tuesday": "9:00 AM - 6:00 PM",
+        "wednesday": "9:00 AM - 6:00 PM",
+        "thursday": "9:00 AM - 6:00 PM",
+        "friday": "전화 문의",
+        "saturday": "휴무",
+        "sunday": "휴무"
+      },
+      "hoursText": "월–목 9:00–18:00 · 토·일 휴무 · 금요일은 전화 문의",
+      "footerHours": "월–목 9:00–18:00 (금 전화 문의)",
       "transit": {
         "icon": "car",
         "text": "Bell Blvd 중심가, 병원 전용 주차장 완비"

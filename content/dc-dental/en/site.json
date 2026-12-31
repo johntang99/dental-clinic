@@ -18,10 +18,10 @@
   "addressMapUrl": "https://www.google.com/maps/search/?api=1&query=142-10A+Roosevelt+Ave+Flushing+NY+11354",
   "hours": {
     "monday": "9:00 AM - 6:00 PM",
-    "tuesday": "9:00 AM - 6:00 PM",
+    "tuesday": "Closed",
     "wednesday": "9:00 AM - 6:00 PM",
-    "thursday": "9:00 AM - 6:00 PM",
-    "friday": "9:00 AM - 6:00 PM",
+    "thursday": "Please call",
+    "friday": "Please call",
     "saturday": "Closed",
     "sunday": "Closed"
   },
@@ -80,15 +80,15 @@
       "languagesLabel": "Mandarin",
       "hours": {
         "monday": "9:00 AM - 6:00 PM",
-        "tuesday": "9:00 AM - 6:00 PM",
+        "tuesday": "Closed",
         "wednesday": "9:00 AM - 6:00 PM",
-        "thursday": "9:00 AM - 6:00 PM",
-        "friday": "9:00 AM - 6:00 PM",
+        "thursday": "Please call",
+        "friday": "Please call",
         "saturday": "Closed",
         "sunday": "Closed"
       },
-      "hoursText": "Mon–Fri 9 AM–6 PM (to be confirmed)",
-      "footerHours": "Mon–Fri 9 AM–6 PM",
+      "hoursText": "Mon & Wed 9 AM–6 PM · Closed Tue, Sat & Sun · Thu & Fri: please call",
+      "footerHours": "Mon & Wed 9 AM–6 PM (Thu & Fri: please call)",
       "transit": {
         "icon": "train",
         "text": "Downtown Flushing, about a 5-minute walk from the 7 train"
@@ -118,9 +118,17 @@
       "phone": "718-281-2222",
       "phoneRaw": "7182812222",
       "languagesLabel": "Chinese · English · Korean",
-      "hours": {},
-      "hoursText": "Hours to be provided by clinic",
-      "footerHours": "",
+      "hours": {
+        "monday": "9:00 AM - 6:00 PM",
+        "tuesday": "9:00 AM - 6:00 PM",
+        "wednesday": "9:00 AM - 6:00 PM",
+        "thursday": "9:00 AM - 6:00 PM",
+        "friday": "Please call",
+        "saturday": "Closed",
+        "sunday": "Closed"
+      },
+      "hoursText": "Mon–Thu 9 AM–6 PM · Closed Sat & Sun · Fri: please call",
+      "footerHours": "Mon–Thu 9 AM–6 PM (Fri: please call)",
       "transit": {
         "icon": "car",
         "text": "On Bell Blvd, with on-site parking"

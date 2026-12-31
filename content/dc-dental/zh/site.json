@@ -18,10 +18,10 @@
   "addressMapUrl": "https://www.google.com/maps/search/?api=1&query=142-10A+Roosevelt+Ave+Flushing+NY+11354",
   "hours": {
     "monday": "9:00 AM - 6:00 PM",
-    "tuesday": "9:00 AM - 6:00 PM",
+    "tuesday": "休息",
     "wednesday": "9:00 AM - 6:00 PM",
-    "thursday": "9:00 AM - 6:00 PM",
-    "friday": "9:00 AM - 6:00 PM",
+    "thursday": "请来电确认",
+    "friday": "请来电确认",
     "saturday": "休息",
     "sunday": "休息"
   },
@@ -80,15 +80,15 @@
       "languagesLabel": "国语",
       "hours": {
         "monday": "9:00 AM - 6:00 PM",
-        "tuesday": "9:00 AM - 6:00 PM",
+        "tuesday": "休息",
         "wednesday": "9:00 AM - 6:00 PM",
-        "thursday": "9:00 AM - 6:00 PM",
-        "friday": "9:00 AM - 6:00 PM",
+        "thursday": "请来电确认",
+        "friday": "请来电确认",
         "saturday": "休息",
         "sunday": "休息"
       },
-      "hoursText": "周一至周五 9:00–18:00（待复核）",
-      "footerHours": "周一至周五 9:00–18:00",
+      "hoursText": "周一、周三 9:00–18:00 · 周二、周六、周日休息 · 周四、周五请来电确认",
+      "footerHours": "周一、周三 9:00–18:00（周四、周五请来电）",
       "transit": {
         "icon": "train",
         "text": "法拉盛市中心，步行约 5 分钟至 7 号线地铁站"
@@ -118,9 +118,17 @@
       "phone": "718-281-2222",
       "phoneRaw": "7182812222",
       "languagesLabel": "中文 · 英语 · 韩语",
-      "hours": {},
-      "hoursText": "营业时间待诊所提供",
-      "footerHours": "",
+      "hours": {
+        "monday": "9:00 AM - 6:00 PM",
+        "tuesday": "9:00 AM - 6:00 PM",
+        "wednesday": "9:00 AM - 6:00 PM",
+        "thursday": "9:00 AM - 6:00 PM",
+        "friday": "请来电确认",
+        "saturday": "休息",
+        "sunday": "休息"
+      },
+      "hoursText": "周一至周四 9:00–18:00 · 周六、周日休息 · 周五请来电确认",
+      "footerHours": "周一至周四 9:00–18:00（周五请来电）",
       "transit": {
         "icon": "car",
         "text": "Bell Blvd 主街，诊所设有停车场"
