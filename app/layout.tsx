@@ -29,6 +29,8 @@ export const metadata: Metadata = {
 function getLocaleFromPath(): string {
   try {
     const headersList = headers();
+    const fromMiddleware = headersList.get('x-locale');
+    if (fromMiddleware && locales.includes(fromMiddleware as any)) return fromMiddleware;
     const pathname = headersList.get('x-invoke-path') || headersList.get('x-next-url') || '';
     const segments = pathname.split('/').filter(Boolean);
     const firstSegment = segments[0];

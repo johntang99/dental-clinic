@@ -294,6 +294,9 @@ export async function middleware(request: NextRequest) {
     const forwarded = new Headers(request.headers);
     forwarded.delete('x-preview-site');
     forwarded.delete('x-preview-draft');
+    // Root layout reads this for <html lang>; Vercel sends no path header.
+    const pathLocale = pathname.split('/')[1];
+    forwarded.set('x-locale', pathLocale);
     if (previewSite && /^[a-z0-9-]{1,64}$/.test(previewSite)) {
       forwarded.set('x-preview-site', previewSite);
       if (request.nextUrl.searchParams.get('__draft') === '1') forwarded.set('x-preview-draft', '1');
@@ -302,10 +305,7 @@ export async function middleware(request: NextRequest) {
       res.headers.set('X-Robots-Tag', 'noindex, nofollow');
       return res;
     }
-    if (request.headers.has('x-preview-site') || request.headers.has('x-preview-draft')) {
-      return NextResponse.next({ request: { headers: forwarded } });
-    }
-    return NextResponse.next();
+    return NextResponse.next({ request: { headers: forwarded } });
   }
 
   // Redirect to site-specific default locale.
