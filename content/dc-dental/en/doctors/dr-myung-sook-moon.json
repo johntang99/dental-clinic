@@ -1,0 +1,28 @@
+{
+  "slug": "dr-myung-sook-moon",
+  "nameEN": "Myung Sook Moon, DDS / DMD",
+  "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/dr-moon-portrait.jpg",
+  "featured": false,
+  "order": 2,
+  "credentials": [
+    {
+      "credential": "B.S., Rensselaer Polytechnic Institute"
+    },
+    {
+      "credential": "DMD, University of Pennsylvania School of Dental Medicine (1997)"
+    },
+    {
+      "credential": "Active New York State Dental License"
+    }
+  ],
+  "certifications": [],
+  "name": "Dr. Myung Sook Moon",
+  "title": "General Dentist · Cosmetic & Restorative",
+  "role": "General dentistry · Cosmetic dentistry · Restorative care",
+  "bio": "Over 25 Years of Clinical Excellence in Conservative & Aesthetic Dentistry.",
+  "languages": [
+    "English",
+    "Korean",
+    "Spanish"
+  ]
+}

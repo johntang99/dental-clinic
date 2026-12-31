@@ -19,28 +19,18 @@
       "name": "Dr. Jun S. Song",
       "paragraphs": [
         {
-          "text": "Dr. Song graduated from Columbia University College of Dental Medicine in 1996 on a four-year full scholarship. In 1999 he completed a three-year, full-time periodontics residency at Harvard School of Dental Medicine, earning a certificate in periodontology and a master’s degree in oral biology. Now in his 28th year of practice, he focuses on dental implants, gum disease and LANAP laser therapy."
+          "text": "Dr. Song graduated from Columbia University College of Dental Medicine in 1996 on a four-year full scholarship, earning his Doctor of Dental Surgery degree. In 1999 he completed a three-year, full-time periodontics residency at Harvard School of Dental Medicine, earning a certificate in periodontology and a master’s degree in oral biology. He is board-certified by the American Board of Periodontology (ABP) and a member of the American Academy of Periodontology (AAP). Now in his 28th year of practice, he focuses on dental implants, gum disease and LANAP laser therapy."
         },
         {
-          "text": "According to clinic records, Dr. Song has placed more than 10,000 implants over his career and has served as a clinical instructor for a European implant company.",
-          "muted": true,
-          "note": "To be confirmed by clinic"
+          "text": "Over his career, Dr. Song has performed more than 15,000 implant and periodontal procedures."
         }
       ],
-      "cert": {
-        "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/harvard-certificate.jpg",
-        "alt": "Harvard School of Dental Medicine certificate in periodontology, Jun Suk Song, 1996–1999",
-        "tag": "Credentials",
-        "title": "Harvard School of Dental Medicine Certificate in Periodontology",
-        "text": "Harvard University School of Dental Medicine, Research Fellow in Periodontology. Completed the three-year periodontology program (July 1, 1996 to June 30, 1999). Certificate holder: Jun Suk Song."
-      },
       "card": {
         "title": "Dentist profile (structured for search engines and AI)",
         "rows": [
           {
             "k": "Name",
-            "v": "Jun S. Song, DDS",
-            "note": "Degree abbreviation to be confirmed"
+            "v": "Jun S. Song, DDS"
           },
           {
             "k": "Position",
@@ -56,11 +46,19 @@
           },
           {
             "k": "Master’s degree",
-            "v": "Oral Biology"
+            "v": "MMSc, Oral Biology, Harvard School of Dental Medicine"
+          },
+          {
+            "k": "Board certification",
+            "v": "American Board of Periodontology (ABP)"
           },
           {
             "k": "Memberships",
             "v": "ADA, NYSDA, ICOI, AAP"
+          },
+          {
+            "k": "Certifications",
+            "v": "LANAP Regenerative Specialist (IALD)"
           },
           {
             "k": "Focus areas",
@@ -72,7 +70,84 @@
             "note": "To be confirmed"
           }
         ]
-      }
+      },
+      "certs": [
+        {
+          "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/columbia-dds-diploma.jpg",
+          "alt": "Columbia University Doctor of Dental Surgery diploma, Jun Suk Song, 1996",
+          "tag": "Credentials",
+          "title": "Columbia University Doctor of Dental Surgery (DDS) Diploma",
+          "text": "Columbia University, Doctor of Dental Surgery, conferred May 15, 1996. Degree holder: Jun Suk Song."
+        },
+        {
+          "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/harvard-certificate.jpg",
+          "alt": "Harvard School of Dental Medicine certificate in periodontology, Jun Suk Song, 1996–1999",
+          "tag": "Credentials",
+          "title": "Harvard School of Dental Medicine Certificate in Periodontology",
+          "text": "Harvard University School of Dental Medicine, Research Fellow in Periodontology. Completed the three-year periodontology program (July 1, 1996 to June 30, 1999). Certificate holder: Jun Suk Song."
+        },
+        {
+          "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/lanap-regenerative-specialist.jpg",
+          "alt": "LANAP Regenerative Specialist certificate, Jun Song, DDS",
+          "tag": "Certification",
+          "title": "LANAP Regenerative Specialist Certificate",
+          "text": "Issued by the Institute for Advanced Laser Dentistry, certifying that Jun Song, DDS completed proficiency training in the LANAP protocol and is a certified LANAP Regenerative Specialist."
+        },
+        {
+          "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/advanced-laser-dentistry-certificate.jpg",
+          "alt": "Institute for Advanced Laser Dentistry certificate of completion, Jun Suk Song, DDS, MMSc, 2012",
+          "tag": "Training",
+          "title": "Advanced Laser Dentistry Certificate of Completion",
+          "text": "Institute for Advanced Laser Dentistry, Evolution 5 LANAP Proficiency Dental Laser course, completed July 14, 2012. Certificate holder: Jun Suk Song, DDS, MMSc."
+        }
+      ]
+    },
+    {
+      "type": "doctor",
+      "bg": "field",
+      "photo": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/dr-moon-portrait.jpg",
+      "photoAlt": "Dr. Myung Sook Moon",
+      "tag": "General · Cosmetic & Restorative Dentistry",
+      "name": "Dr. Myung Sook Moon, DDS / DMD",
+      "lead": "Over 25 Years of Clinical Excellence in Conservative & Aesthetic Dentistry",
+      "paragraphs": [
+        {
+          "text": "Combining a strong scientific foundation with an artistic eye, Dr. Myung Sook Moon brings over 25 years of clinical experience to our dental team. She is deeply committed to preventive and conservative dentistry, focusing on preserving natural teeth with meticulous attention to detail while restoring both optimal oral function and a confident, natural smile."
+        },
+        {
+          "text": "Consistently praised by patients on platforms like Zocdoc for being “professional, meticulous, gentle, and easy to talk to,” Dr. Moon is known for delivering thorough yet efficient care in a warm, reassuring manner. Fluent in English, Korean, and Spanish, she ensures clear, comfortable communication for our diverse patient community."
+        }
+      ],
+      "cv": [
+        {
+          "k": "B.S.",
+          "v": "Rensselaer Polytechnic Institute"
+        },
+        {
+          "k": "1997",
+          "v": "Doctor of Dental Medicine (DMD/DDS), University of Pennsylvania School of Dental Medicine"
+        },
+        {
+          "k": "Licensure",
+          "v": "Active New York State Dental License"
+        },
+        {
+          "k": "Expertise",
+          "v": "General Dentistry, Adult & Geriatric Dentistry, Advanced Restorative Care, and Cosmetic Dentistry"
+        },
+        {
+          "k": "Preventive & General",
+          "v": "Comprehensive Exams, Preventive Care, Tooth-Colored Restorations, Endodontic (Root Canal) Therapy, Extractions"
+        },
+        {
+          "k": "Cosmetic & Restorative",
+          "v": "Porcelain Veneers, All-Ceramic Crowns, Professional Whitening, Implant Restorations"
+        },
+        {
+          "k": "Languages",
+          "v": "English, Korean, Spanish"
+        }
+      ]
     },
     {
       "type": "team",
@@ -83,11 +158,6 @@
         {
           "name": "Rachel Yang, DDS",
           "image": "https://images.unsplash.com/photo-1659353888906-adb3e0041693?w=1400&q=80&fm=jpg&fit=crop",
-          "text": "Education, focus areas, languages and clinic location · To be provided"
-        },
-        {
-          "name": "Myung S. Moon, DMD",
-          "image": "https://images.unsplash.com/photo-1685022036567-0b91b29276e1?w=1400&q=80&fm=jpg&fit=crop",
           "text": "Education, focus areas, languages and clinic location · To be provided"
         },
         {

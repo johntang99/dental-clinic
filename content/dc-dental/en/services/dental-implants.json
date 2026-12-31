@@ -10,7 +10,11 @@
     "Single-tooth implants",
     "Multiple implants / implant bridges",
     "Full-arch fixed implants",
-    "Bone grafting & sinus lifts"
+    "Bone grafting & sinus lifts",
+    "Implant revision",
+    "All-on-X full-arch restoration",
+    "Malo Bridge",
+    "Implant overdentures"
   ],
   "seo": {
     "title": "Dental Implants in Flushing · 3D-Guided | Dr. Song",
@@ -56,6 +60,34 @@
           "icon": "implant",
           "title": "No teeth / trouble with dentures",
           "text": "Full-arch fixed implants replace loose removable dentures, so you can chew and smile with confidence again."
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "bg": "field",
+      "title": "More Implant Treatments",
+      "cols": 2,
+      "items": [
+        {
+          "icon": "implant",
+          "title": "Implant revision",
+          "text": "When an existing implant is loose, inflamed or poorly positioned, we evaluate it and clean, remove or replace it, preserving as much bone and gum as possible."
+        },
+        {
+          "icon": "implant",
+          "title": "All-on-X full-arch restoration",
+          "text": "A full row of fixed teeth supported by four to six implants, for patients missing all their teeth or whose remaining teeth can’t be saved."
+        },
+        {
+          "icon": "crown",
+          "title": "Malo Bridge",
+          "text": "A full-arch fixed design with individual crowns on a titanium framework. It looks natural and can be removed by the dentist for cleaning and maintenance."
+        },
+        {
+          "icon": "tooth",
+          "title": "Implant overdentures",
+          "text": "Two to four implants hold a removable denture firmly in place, so it no longer slips. You can take it out to clean it, and it costs less than full-arch fixed implants."
         }
       ]
     },

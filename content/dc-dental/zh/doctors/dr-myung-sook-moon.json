@@ -1,0 +1,28 @@
+{
+  "slug": "dr-myung-sook-moon",
+  "nameEN": "Myung Sook Moon, DDS / DMD",
+  "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/dr-moon-portrait.jpg",
+  "featured": false,
+  "order": 2,
+  "credentials": [
+    {
+      "credential": "B.S., Rensselaer Polytechnic Institute"
+    },
+    {
+      "credential": "DMD, University of Pennsylvania School of Dental Medicine (1997)"
+    },
+    {
+      "credential": "Active New York State Dental License"
+    }
+  ],
+  "certifications": [],
+  "name": "文明淑 医师 Dr. Myung Sook Moon",
+  "title": "全科牙医 · 美学与修复",
+  "role": "全科牙科 · 牙齿美容 · 牙体修复",
+  "bio": "拥有25年以上丰富临床经验的精细美学与微创修复专家。",
+  "languages": [
+    "韩语",
+    "英语",
+    "西班牙语"
+  ]
+}

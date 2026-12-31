@@ -51,7 +51,6 @@
           "muted": true
         }
       ],
-      "note": "Source references for these statistics to be provided by clinic (needed for GEO citations)",
       "cards": [
         {
           "icon": "gum",
@@ -96,7 +95,7 @@
         ],
         [
           "Stitches",
-          "Usually not needed",
+          "Not needed",
           "Needed"
         ],
         [
@@ -142,8 +141,8 @@
           "text": "A second laser pass forms a stable blood clot that seals the gum pocket."
         },
         {
-          "title": "Bite adjustment & follow-up",
-          "text": "We adjust your bite and schedule regular checkups to track tissue regeneration."
+          "title": "Adjustment & follow-up",
+          "text": "We make any adjustments your healing needs and schedule regular checkups to track tissue regeneration."
         }
       ]
     },

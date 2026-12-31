@@ -19,28 +19,18 @@
       "name": "Dr. Jun S. Song 宋医生",
       "paragraphs": [
         {
-          "text": "宋医生 1996 年以四年全额奖学金毕业于哥伦比亚大学牙医学院，1999 年在哈佛大学牙医学院完成三年全职牙周病专科住院训练，获牙周病治疗证书与口腔生物学硕士学位。临床执业至今已第 28 年，专注种植牙、牙周病与 LANAP 激光治疗。"
+          "text": "宋医生 1996 年以四年全额奖学金毕业于哥伦比亚大学牙医学院获得博士学位。1999 年在哈佛大学牙医学院完成三年全职牙周病专科住院学习，获牙周病治疗证书与口腔生物学硕士学位。美国牙周病学委员会（ABP）专科认证医师，美国牙周病学会（AAP）会员。临床执业至今已第 28 年，专注种植牙、牙周病与 LANAP 激光治疗。"
         },
         {
-          "text": "据诊所资料，宋医生职业生涯累计完成逾万颗植牙，并曾担任欧洲植体公司临床讲师。",
-          "muted": true,
-          "note": "待诊所确认"
+          "text": "累计完成逾 15,000 例植牙及牙周相关手术。"
         }
       ],
-      "cert": {
-        "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/harvard-certificate.jpg",
-        "alt": "哈佛大学牙医学院牙周病学证书，Jun Suk Song，1996–1999",
-        "tag": "学历认证",
-        "title": "哈佛大学牙医学院 牙周病学证书",
-        "text": "Harvard University School of Dental Medicine，Research Fellow in Periodontology。完成三年牙周病学课程（1996 年 7 月 1 日至 1999 年 6 月 30 日），证书持有人 Jun Suk Song。"
-      },
       "card": {
         "title": "医生资历卡（结构化，供搜索引擎与 AI 引用）",
         "rows": [
           {
             "k": "姓名",
-            "v": "Jun S. Song, DDS（宋医生）",
-            "note": "学位缩写待确认"
+            "v": "Jun S. Song, DDS     宋医生（博士）"
           },
           {
             "k": "职位",
@@ -56,11 +46,19 @@
           },
           {
             "k": "硕士",
-            "v": "口腔生物学（Oral Biology）"
+            "v": "口腔生物学硕士（MMSc），哈佛大学牙医学院"
+          },
+          {
+            "k": "专科认证",
+            "v": "美国牙周病学委员会（ABP）专科认证医师"
           },
           {
             "k": "学会会员",
             "v": "ADA、NYSDA、ICOI、AAP"
+          },
+          {
+            "k": "专业认证",
+            "v": "LANAP 激光牙周再生专科认证（IALD）"
           },
           {
             "k": "专长",
@@ -72,7 +70,84 @@
             "note": "待确认"
           }
         ]
-      }
+      },
+      "certs": [
+        {
+          "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/columbia-dds-diploma.jpg",
+          "alt": "哥伦比亚大学牙科外科学博士学位证书，Jun Suk Song，1996",
+          "tag": "学历认证",
+          "title": "哥伦比亚大学 牙科外科学博士（DDS）学位证书",
+          "text": "Columbia University，Doctor of Dental Surgery，1996 年 5 月 15 日授予，学位持有人 Jun Suk Song。"
+        },
+        {
+          "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/harvard-certificate.jpg",
+          "alt": "哈佛大学牙医学院牙周病学证书，Jun Suk Song，1996–1999",
+          "tag": "学历认证",
+          "title": "哈佛大学牙医学院 牙周病学证书",
+          "text": "Harvard University School of Dental Medicine，Research Fellow in Periodontology。完成三年牙周病学课程（1996 年 7 月 1 日至 1999 年 6 月 30 日），证书持有人 Jun Suk Song。"
+        },
+        {
+          "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/lanap-regenerative-specialist.jpg",
+          "alt": "LANAP 激光牙周再生专科认证证书，Jun Song, DDS",
+          "tag": "专科认证",
+          "title": "LANAP 激光牙周再生专科认证证书",
+          "text": "Institute for Advanced Laser Dentistry 颁发，认证 Jun Song, DDS 完成 LANAP 规程能力训练，为认证 LANAP 再生专科医师（LANAP Regenerative Specialist）。"
+        },
+        {
+          "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/advanced-laser-dentistry-certificate.jpg",
+          "alt": "高级激光牙科培训结业证书，Jun Suk Song, DDS, MMSc，2012",
+          "tag": "培训结业",
+          "title": "高级激光牙科培训结业证书",
+          "text": "Institute for Advanced Laser Dentistry，Evolution 5 LANAP 激光能力课程，2012 年 7 月 14 日结业，证书持有人 Jun Suk Song, DDS, MMSc。"
+        }
+      ]
+    },
+    {
+      "type": "doctor",
+      "bg": "field",
+      "photo": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/dr-moon-portrait.jpg",
+      "photoAlt": "文明淑医师 Dr. Myung Sook Moon",
+      "tag": "全科牙科 · 美学与修复",
+      "name": "文明淑 医师 Dr. Myung Sook Moon, DDS / DMD",
+      "lead": "拥有25年以上丰富临床经验的精细美学与微创修复专家",
+      "paragraphs": [
+        {
+          "text": "文明淑医师将严谨的科学背景与细腻的美学视角相结合，为我们牙科医疗团队带来了超过25年的卓越临床经验。她始终秉持“预防为主、微创保守”的诊疗理念，致力于最大限度保留患者的健康天然牙，为每一位患者量身定制温和、精准且兼具美感的治疗方案。"
+        },
+        {
+          "text": "在 Zocdoc 等本地医疗评价平台上，患者一致赞誉文医师“专业细致、手法轻柔、沟通耐心、诊疗高效”，能有效缓解患者的看牙紧张感。文医师精通韩语、英语及西班牙语，能够为不同背景的患者提供亲切、无障碍的沟通与贴心诊疗。"
+        }
+      ],
+      "cv": [
+        {
+          "k": "学士",
+          "v": "伦斯勒理工学院（Rensselaer Polytechnic Institute）"
+        },
+        {
+          "k": "1997",
+          "v": "宾夕法尼亚大学牙医学院（University of Pennsylvania School of Dental Medicine）牙医学博士"
+        },
+        {
+          "k": "执业资质",
+          "v": "持有美国纽约州正规牙科执业执照（Active NY Dental License）"
+        },
+        {
+          "k": "专业领域",
+          "v": "全科牙科（General Dentistry）、成人及老年口腔护理、高级牙体修复与美学设计"
+        },
+        {
+          "k": "预防与全科",
+          "v": "综合口腔检查、牙周预防护理、微创美学补牙、根管治疗、无痛拔牙"
+        },
+        {
+          "k": "美学与修复",
+          "v": "瓷贴面（Veneers）、全瓷牙冠（Crowns）、专业牙齿美白、种植牙修复"
+        },
+        {
+          "k": "语言",
+          "v": "韩语、英语、西班牙语"
+        }
+      ]
     },
     {
       "type": "team",
@@ -83,11 +158,6 @@
         {
           "name": "Rachel Yang, DDS",
           "image": "https://images.unsplash.com/photo-1659353888906-adb3e0041693?w=1400&q=80&fm=jpg&fit=crop",
-          "text": "学历、专长、语言与执业诊所 · 待提供"
-        },
-        {
-          "name": "Myung S. Moon, DMD",
-          "image": "https://images.unsplash.com/photo-1685022036567-0b91b29276e1?w=1400&q=80&fm=jpg&fit=crop",
           "text": "学历、专长、语言与执业诊所 · 待提供"
         },
         {

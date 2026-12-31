@@ -23,7 +23,7 @@
         "title": "Harvard-trained in gum care",
         "titleAccent": "Treated by Dr. Song",
         "titleTail": "Implants & laser gum therapy",
-        "lead": "Dr. Jun S. Song graduated from Columbia’s dental school\nand trained in periodontics at Harvard, now in his 28th year of practice.\nHe personally evaluates and treats every patient.",
+        "lead": "Dr. Jun S. Song earned his DDS at Columbia and completed\nperiodontal specialty training and a master’s (MMSc) at Harvard.\n28 years in practice, more than 10,000 implants placed.",
         "primary": {
           "text": "Book Online",
           "url": "/book",
@@ -38,16 +38,16 @@
         },
         "creds": [
           {
-            "value": "1996",
-            "label": "Columbia dental school\nfull four-year scholarship"
+            "value": "DDS",
+            "label": "Columbia University\nDoctor of Dental Surgery"
           },
           {
-            "value": "1999",
-            "label": "Harvard dental school\nperiodontal training"
+            "value": "MMSc",
+            "label": "Harvard School of Dental\nMedicine · periodontics"
           },
           {
-            "value": "28 yrs",
-            "label": "Hands-on care in\nimplants & gum disease"
+            "value": "ABP",
+            "label": "Board-certified periodontist\nAAP member"
           }
         ]
       },
@@ -166,8 +166,7 @@
         {
           "value": "10,000",
           "unit": "+",
-          "label": "Implants placed",
-          "note": "To be confirmed by clinic"
+          "label": "Implants placed"
         },
         {
           "value": "4",
@@ -222,7 +221,11 @@
         },
         {
           "k": "1999",
-          "v": "Completed a three-year periodontics residency at Harvard School of Dental Medicine, earning a certificate in periodontology and a master’s in oral biology"
+          "v": "Completed a three-year periodontics residency at Harvard School of Dental Medicine, earning a certificate in periodontology and a master’s in oral biology (MMSc)"
+        },
+        {
+          "k": "Board certification",
+          "v": "Board-certified by the American Board of Periodontology (ABP)"
         },
         {
           "k": "Memberships",
@@ -279,7 +282,7 @@
         {
           "icon": "align",
           "title": "Orthodontics",
-          "text": "Clear aligners · Traditional braces",
+          "text": "Clear aligners · Clear Correct",
           "href": "/services/orthodontics"
         },
         {

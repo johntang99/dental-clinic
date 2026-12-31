@@ -437,15 +437,19 @@ function renderBlock(b: SgBlock, ctx: Ctx, key: number): ReactNode {
                   ))}
                 </dl>
               )}
-              {b.cert && (
-                <div className="cert">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={b.cert.image} alt={b.cert.alt || ''} loading="lazy" />
-                  <div>
-                    <span className="tag">{b.cert.tag}</span>
-                    <b>{b.cert.title}</b>
-                    <p className="mute" style={{ fontSize: 14 }}>{b.cert.text}</p>
-                  </div>
+              {(b.cert || b.certs?.length > 0) && (
+                <div className="certs">
+                  {[b.cert, ...(b.certs || [])].filter(Boolean).map((c: any) => (
+                    <div className="cert" key={c.image}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={c.image} alt={c.alt || ''} loading="lazy" />
+                      <div>
+                        {c.tag && <span className="tag">{c.tag}</span>}
+                        <b>{c.title}</b>
+                        {c.text && <p className="mute" style={{ fontSize: 14 }}>{c.text}</p>}
+                      </div>
+                    </div>
+                  ))}
                 </div>
               )}
               {b.card && (

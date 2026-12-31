@@ -6,16 +6,15 @@
   "title": "牙齿矫正",
   "hubTitle": "矫正",
   "list": [
-    "隐形矫正（Clear Correct）",
-    "传统钢丝矫正"
+    "隐形矫正（Clear Correct）"
   ],
   "seo": {
     "title": "牙齿矫正 | 法拉盛 贝赛 实惠牙科 哈佛牙科",
-    "description": "隐形矫正（Clear Correct）与传统钢丝矫正，改善牙齿拥挤、牙缝、暴牙与咬合问题，让笑容更整齐，也更容易清洁。"
+    "description": "隐形矫正（Clear Correct）改善牙齿拥挤、牙缝、暴牙与咬合问题。透明牙套美观、可摘戴，让笑容更整齐，也更容易清洁。"
   },
   "head": {
     "title": "牙齿矫正",
-    "lead": "隐形矫正（Clear Correct）与传统钢丝矫正，改善牙齿拥挤、牙缝、暴牙与咬合问题，让笑容更整齐，也更容易清洁。",
+    "lead": "隐形矫正（Clear Correct）改善牙齿拥挤、牙缝、暴牙与咬合问题。透明牙套美观、可摘戴，让笑容更整齐，也更容易清洁。",
     "image": "https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=1400&q=80&fm=jpg&fit=crop",
     "alt": "透明隐形牙套",
     "icon": "align",
@@ -43,16 +42,12 @@
     {
       "type": "cards",
       "title": "服务项目",
-      "cols": 2,
+      "cols": 1,
       "check": true,
       "items": [
         {
           "title": "隐形矫正（Clear Correct）",
           "text": "透明牙套，美观、可摘戴，方便进食与清洁。"
-        },
-        {
-          "title": "传统钢丝矫正",
-          "text": "适用范围广，可处理较复杂的排列问题。"
         }
       ]
     },

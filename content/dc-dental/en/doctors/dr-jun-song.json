@@ -12,7 +12,13 @@
       "credential": "Certificate in Periodontology, Harvard School of Dental Medicine (1999)"
     },
     {
-      "credential": "MS, Oral Biology"
+      "credential": "MMSc, Oral Biology, Harvard School of Dental Medicine"
+    },
+    {
+      "credential": "Board-certified, American Board of Periodontology (ABP)"
+    },
+    {
+      "credential": "LANAP Regenerative Specialist, Institute for Advanced Laser Dentistry"
     }
   ],
   "certifications": [
@@ -24,7 +30,7 @@
   "name": "Dr. Jun S. Song",
   "title": "Lead Dentist · Periodontics-trained",
   "role": "Dental implants · Periodontics · LANAP laser therapy",
-  "bio": "Graduate of Columbia University College of Dental Medicine (1996) with periodontics training at Harvard School of Dental Medicine (1999). In his 28th year of practice, focused on implants, gum disease and LANAP laser therapy.",
+  "bio": "DDS, Columbia University College of Dental Medicine (1996); periodontics training and MMSc at Harvard School of Dental Medicine (1999). Board-certified by the American Board of Periodontology and an AAP member. In his 28th year of practice, focused on implants, gum disease and LANAP laser therapy.",
   "languages": [
     "English",
     "Korean"

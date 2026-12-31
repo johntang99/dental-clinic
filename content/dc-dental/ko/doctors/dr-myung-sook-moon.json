@@ -1,0 +1,28 @@
+{
+  "slug": "dr-myung-sook-moon",
+  "nameEN": "Myung Sook Moon, DDS / DMD",
+  "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/dr-moon-portrait.jpg",
+  "featured": false,
+  "order": 2,
+  "credentials": [
+    {
+      "credential": "B.S., Rensselaer Polytechnic Institute"
+    },
+    {
+      "credential": "DMD, University of Pennsylvania School of Dental Medicine (1997)"
+    },
+    {
+      "credential": "Active New York State Dental License"
+    }
+  ],
+  "certifications": [],
+  "name": "문명숙 원장 (Dr. Myung Sook Moon)",
+  "title": "일반 치과 · 심미 · 보존 진료",
+  "role": "일반 치과 · 심미 치료 · 보철 수복",
+  "bio": "자연치아를 소중히 여기는 25년 이상 경력의 정밀 심미·보존 진료 전문가.",
+  "languages": [
+    "한국어",
+    "영어",
+    "스페인어"
+  ]
+}

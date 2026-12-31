@@ -9,20 +9,20 @@
       {
         "id": "a",
         "tab": "院长",
-        "lead": "宋医生 Dr. Jun S. Song，哥伦比亚大学牙医学院毕业，\n哈佛大学牙医学院牙周病三年专科训练及临床实践。\n28 年资深牙医，植牙超过10,000例。",
+        "lead": "宋医生 Dr. Jun S. Song，哥伦比亚大学牙医学院博士，\n哈佛大学牙医学院牙周专科硕士。\n28 年资深牙医，植牙超过10,000例。",
         "tone": "light",
         "creds": [
           {
-            "label": "哥伦比亚大学牙医学院\n四年全额奖学金毕业",
-            "value": "1996"
+            "value": "博士",
+            "label": "哥伦比亚大学牙医学院\nDDS · 1996"
           },
           {
-            "label": "哈佛大学牙医学院\n牙周病专科训练",
-            "value": "1999"
+            "value": "硕士",
+            "label": "哈佛大学牙医学院\n牙周专科 · MMSc"
           },
           {
-            "label": "亲自临床诊疗\n植牙与牙周病",
-            "value": "28 年"
+            "value": "ABP",
+            "label": "美国牙周病学委员会专科认证医师\nAAP 美国牙周病学会会员"
           }
         ],
         "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/dr-song-hero.jpg",
@@ -164,7 +164,6 @@
           "value": "28"
         },
         {
-          "note": "待诊所确认",
           "unit": "+",
           "label": "颗植牙经验",
           "value": "10,000"
@@ -216,7 +215,11 @@
         },
         {
           "k": "1999",
-          "v": "哈佛大学牙医学院完成三年牙周病专科住院训练，获牙周病治疗证书及口腔生物学硕士"
+          "v": "哈佛大学牙医学院完成三年牙周病专科住院训练，获牙周病治疗证书及口腔生物学硕士（MMSc）"
+        },
+        {
+          "k": "认证",
+          "v": "美国牙周病学委员会（ABP）专科认证医师"
         },
         {
           "k": "学会",
@@ -274,7 +277,7 @@
         {
           "href": "/services/orthodontics",
           "icon": "align",
-          "text": "隐形矫正 · 传统钢丝矫正",
+          "text": "隐形矫正 · Clear Correct 透明牙套",
           "title": "牙齿矫正"
         },
         {

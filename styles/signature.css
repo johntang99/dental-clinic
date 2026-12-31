@@ -91,6 +91,7 @@
 .sg .cert b{font-family:"Noto Serif SC",serif;font-size:17px;display:block;margin-bottom:4px}
 .sg .cert .tag{background:var(--gold-50);color:var(--cu);margin-bottom:8px}
 @media(max-width:520px){.sg .cert{grid-template-columns:1fr}}
+.sg .certs{display:grid;gap:12px}
 .sg .creds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:6px}
 .sg .creds div{padding:14px 12px 14px 0}
 .sg .creds div+div{padding-left:14px;border-left:1px solid var(--line)}
