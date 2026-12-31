@@ -156,17 +156,12 @@
       "type": "team",
       "bg": "field",
       "title": "치과 의료진",
-      "text": "각 의사의 약력과 사진은 병원 제공 예정입니다.",
+      "text": "송준 원장, 문명숙 원장과 함께 플러싱과 베이사이드 두 병원의 환자를 진료합니다.",
       "items": [
         {
           "name": "Rachel Yang, DDS",
-          "image": "https://images.unsplash.com/photo-1659353888906-adb3e0041693?w=1400&q=80&fm=jpg&fit=crop",
-          "text": "학력, 전문 분야, 언어, 진료 병원 · 추후 제공"
-        },
-        {
-          "name": "세 번째 치의학 박사",
-          "image": "https://images.unsplash.com/photo-1634637167547-4c5c99d023ed?w=1400&q=80&fm=jpg&fit=crop",
-          "text": "성함 및 약력 · 병원 제공 예정"
+          "text": "치의학 박사 (DDS)",
+          "initial": "R"
         }
       ]
     }

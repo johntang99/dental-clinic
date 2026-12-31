@@ -156,17 +156,12 @@
       "type": "team",
       "bg": "field",
       "title": "Our Dentists",
-      "text": "Bios and photos for each dentist to be provided by clinic.",
+      "text": "Working alongside Dr. Song and Dr. Moon to care for patients at our Flushing and Bayside clinics.",
       "items": [
         {
           "name": "Rachel Yang, DDS",
-          "image": "https://images.unsplash.com/photo-1659353888906-adb3e0041693?w=1400&q=80&fm=jpg&fit=crop",
-          "text": "Education, focus areas, languages and clinic location · To be provided"
-        },
-        {
-          "name": "Third dentist",
-          "image": "https://images.unsplash.com/photo-1634637167547-4c5c99d023ed?w=1400&q=80&fm=jpg&fit=crop",
-          "text": "Name and bio · To be provided by clinic"
+          "text": "Doctor of Dental Surgery (DDS)",
+          "initial": "R"
         }
       ]
     }

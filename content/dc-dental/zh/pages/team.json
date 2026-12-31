@@ -156,17 +156,12 @@
       "type": "team",
       "bg": "field",
       "title": "牙医团队",
-      "text": "各位医生的个人简介与照片待诊所提供。",
+      "text": "与宋医生、文医师一起，为法拉盛与贝赛两家诊所的患者服务。",
       "items": [
         {
           "name": "Rachel Yang, DDS",
-          "image": "https://images.unsplash.com/photo-1659353888906-adb3e0041693?w=1400&q=80&fm=jpg&fit=crop",
-          "text": "学历、专长、语言与执业诊所 · 待提供"
-        },
-        {
-          "name": "第三位牙医博士",
-          "image": "https://images.unsplash.com/photo-1634637167547-4c5c99d023ed?w=1400&q=80&fm=jpg&fit=crop",
-          "text": "姓名与简介 · 待诊所提供"
+          "text": "牙医博士（DDS）",
+          "initial": "R"
         }
       ]
     }
