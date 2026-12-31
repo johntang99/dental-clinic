@@ -856,6 +856,13 @@ function renderBlock(b: SgBlock, ctx: Ctx, key: number): ReactNode {
               </div>
             ))}
           </div>
+          {b.image?.src && (
+            <figure className="tl-img">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={b.image.src} alt={b.image.alt || ''} loading="lazy" />
+              {b.image.caption && <figcaption className="mute">{b.image.caption}</figcaption>}
+            </figure>
+          )}
           {b.quote && (
             <blockquote>
               {b.quote.text}
@@ -869,17 +876,28 @@ function renderBlock(b: SgBlock, ctx: Ctx, key: number): ReactNode {
       return (
         <Band key={key} bg={b.bg}>
           <SecH title={b.title} text={b.text} locale={locale} />
-          <div className="g3">
+          <div className={(b.items || []).length === 2 ? 'g2' : 'g3'}>
             {(b.items || []).map((c: any) => (
-              <div key={c.title} className="card">
-                <div className="g2 case-pair">
-                  <Ph image={c.before} icon={c.icon} caption={ui.before} />
-                  <Ph image={c.after} icon={c.icon} caption={ui.after} />
-                </div>
-                <span className="tag" style={{ marginTop: 14 }}>
+              <div key={c.title} className={c.before || c.image ? 'card case-card' : 'card case-card case-text'}>
+                {c.before && c.after ? (
+                  <div className="g2 case-pair">
+                    <Ph image={c.before} icon={c.icon} caption={ui.before} />
+                    <Ph image={c.after} icon={c.icon} caption={ui.after} />
+                  </div>
+                ) : c.image ? (
+                  <Ph image={c.image} alt={c.alt} icon={c.icon} caption={c.caption} />
+                ) : null}
+                <span className="tag" style={{ marginTop: c.before || c.image ? 14 : 0, alignSelf: 'flex-start' }}>
                   {c.tag}
                 </span>
                 <h3>{c.title}</h3>
+                {c.text && <p className="mute">{c.text}</p>}
+                {c.quote && <blockquote className="case-quote">{c.quote}</blockquote>}
+                {c.source?.url && (
+                  <a className="more" href={c.source.url} target="_blank" rel="noopener">
+                    {c.source.text}
+                  </a>
+                )}
                 <Note text={c.note} />
               </div>
             ))}

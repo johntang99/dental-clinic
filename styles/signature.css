@@ -403,3 +403,14 @@
 /* shared hero layouts on signature pages: pill buttons like the home page */
 .sg .hx [data-hero-cta]{border-radius:999px;min-height:46px;padding:10px 22px;font-size:16px;line-height:1.4}
 .sg .hx [data-hero-cta] svg{width:18px;height:18px}
+.sg .tl-img{margin:36px 0 0;max-width:880px}
+.sg .tl-img img{display:block;width:100%;height:auto;border-radius:14px;background:#000}
+.sg .tl-img figcaption{font-size:13px;margin-top:10px}
+.sg .case-card{display:flex;flex-direction:column;gap:10px}
+.sg .case-card h3{margin:0}
+.sg .case-card .ph{min-height:260px}
+.sg .case-quote{margin:4px 0 0;padding-left:14px;border-left:3px solid var(--cu);font-size:17px;line-height:1.6}
+.sg .case-card .more{color:var(--pine);font-weight:700;text-decoration:none;margin-top:auto}
+.sg .case-text{justify-content:center;padding:clamp(24px,3vw,40px)}
+.sg .case-text .case-quote{font-size:clamp(19px,1.6vw,23px);margin:10px 0 6px}
+.sg .case-text .more{margin-top:8px}

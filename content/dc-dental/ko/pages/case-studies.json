@@ -38,7 +38,45 @@
       "quote": {
         "text": "“이 임플란트가 지금도 새것처럼 건강하다는 것이 무척 뿌듯합니다.”",
         "source": "송준 원장. 출처: 에포크타임스(大紀元) 2025년 11월 23일 보도."
+      },
+      "image": {
+        "src": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/implant-25-year-xrays.jpg",
+        "alt": "같은 임플란트의 2000~2025년 X-ray 및 3D 영상",
+        "caption": "같은 임플란트의 2000년, 2010년, 2018년(3D 영상), 2025년 모습이며, 오른쪽 아래는 현재 크라운입니다. 환자 개인정보는 가렸습니다. (DC Dental 제공, 에포크타임스 게재)"
       }
+    },
+    {
+      "type": "case-slots",
+      "bg": "field",
+      "title": "더 많은 사례",
+      "text": "아래 사례는 에포크타임스의 병원 취재 보도에서 발췌했습니다.",
+      "items": [
+        {
+          "tag": "전악 임플란트 · 베이사이드",
+          "title": "83세 오 선생님: 위아래 전악 임플란트로 다시 즐기는 식사",
+          "icon": "implant",
+          "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/case-full-arch-mr-wu.jpg",
+          "alt": "전악 임플란트를 마친 오 선생님을 진찰하는 송준 원장",
+          "caption": "사진: 쩡롄 / 에포크타임스",
+          "text": "오 선생님은 위아래 치아가 거의 없어 틀니와 브릿지로 겨우 씹었고, 한 끼에 한 시간 넘게 걸렸습니다. 송준 원장은 상한 치아를 단계적으로 발치하고 여러 차례 뼈이식으로 잇몸뼈를 재건한 뒤, 3D 네비게이션으로 임플란트를 식립해(위 4개, 아래 2개) 2025년 5월 고정식 전악 임플란트를 완성했습니다. 치료 기간에는 임시 치아로 일상 식사에 불편이 없었습니다.",
+          "quote": "“생각했던 것만큼 아프지 않았어요. 선생님 실력이 뛰어나고 모든 단계를 자세히 설명해 주셨습니다. 임플란트를 1년 일찍 하면 1년 더 질 좋은 삶을 누리는 셈입니다.” — 오 선생님 (번역)",
+          "source": {
+            "text": "에포크타임스 2025년 7월 보도 (중국어) →",
+            "url": "https://www.epochtimes.com/b5/25/7/21/n14557193.htm"
+          }
+        },
+        {
+          "tag": "임플란트 · 베이사이드",
+          "title": "치과가 무서웠던 Vicky: 명확한 임플란트 계획으로 안심하고 치료",
+          "icon": "tooth",
+          "text": "Vicky Song 씨는 치아 하나에 문제가 생겼지만 늘 치과를 무서워했습니다. 지인의 추천으로 베이사이드 Harvardian Dental Care를 찾았고, 송준 원장이 문제를 자세히 설명하고 임플란트 계획을 제안했습니다. 시술 후에는 데스크 팀이 비용 관련 질문에 친절히 답해 주었습니다.",
+          "quote": "“제 치아 문제를 아주 전문적으로 설명해 주시고 임플란트 계획을 제안해 주셨어요. 자세한 계획 덕분에 치료 과정에 확신이 생겼습니다.” — Vicky, Google 리뷰 (중국어 보도에서 번역)",
+          "source": {
+            "text": "에포크타임스 2025년 6월 보도 (중국어) →",
+            "url": "https://www.epochtimes.com/b5/25/6/13/n14530817.htm"
+          }
+        }
+      ]
     }
   ],
   "cta": true

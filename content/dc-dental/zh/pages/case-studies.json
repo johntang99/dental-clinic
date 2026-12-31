@@ -38,7 +38,45 @@
       "quote": {
         "text": "“让我欣慰的是，这颗植牙到现在还像新的一样健康。”",
         "source": "宋医生。来源：《大纪元》2025 年 11 月 23 日报道。"
+      },
+      "image": {
+        "src": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/implant-25-year-xrays.jpg",
+        "alt": "同一颗种植牙 2000 至 2025 年的 X 光片与 3D 影像",
+        "caption": "同一颗植牙：2000、2010、2018（3D 影像）与 2025 年，右下为现在的牙冠外观。患者个人信息已遮盖。（实惠牙科提供，原刊于《大纪元》）"
       }
+    },
+    {
+      "type": "case-slots",
+      "bg": "field",
+      "title": "更多病例",
+      "text": "以下病例摘自《大纪元》对两家诊所的采访报道。",
+      "items": [
+        {
+          "tag": "全口植牙 · 贝赛",
+          "title": "83 岁吴先生：上下全口植牙，重新享受吃饭",
+          "icon": "implant",
+          "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/case-full-arch-mr-wu.jpg",
+          "alt": "宋医生为完成全口植牙的吴先生复诊",
+          "caption": "摄影：曾莲／大纪元",
+          "text": "吴先生曾几乎上下全口无牙，靠活动假牙与牙桥勉强咀嚼，每餐要吃一个多小时。宋医生分阶段拔除坏牙、多次补骨重建牙床，再以 3D 导航植入植体（上颌 4 颗、下颌 2 颗），2025 年 5 月完成固定全口植牙。疗程期间配戴临时假牙，不影响日常进食。",
+          "quote": "“整个过程并没有想像中那么痛，医生技术高明，每一个步骤都讲解得很清楚。你提早一年植牙，就等于多享受一年品质生活。”—— 吴先生",
+          "source": {
+            "text": "《大纪元》2025 年 7 月报道 →",
+            "url": "https://www.epochtimes.com/b5/25/7/21/n14557193.htm"
+          }
+        },
+        {
+          "tag": "种植牙 · 贝赛",
+          "title": "怕看牙的 Vicky：植牙方案讲清楚，安心完成治疗",
+          "icon": "tooth",
+          "text": "Vicky Song 一颗牙齿出了问题，却一直很怕看牙。经朋友推荐来到贝赛哈佛牙科，宋医生详细解释她的牙齿问题并提出植牙方案；植牙后，前台团队也耐心解答她对费用的疑问。",
+          "quote": "“他非常专业地解释了我的牙齿问题，并提出了植牙的方案。他详细的方案让我对治疗过程充满了信心。”—— Vicky，Google 评价",
+          "source": {
+            "text": "《大纪元》2025 年 6 月报道 →",
+            "url": "https://www.epochtimes.com/b5/25/6/13/n14530817.htm"
+          }
+        }
+      ]
     }
   ],
   "cta": true

@@ -38,7 +38,45 @@
       "quote": {
         "text": "“What makes me happy is that this implant is still as healthy as a new one.”",
         "source": "Dr. Song. Source: The Epoch Times, November 23, 2025."
+      },
+      "image": {
+        "src": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/implant-25-year-xrays.jpg",
+        "alt": "X-rays and 3D scan of the same implant from 2000 to 2025",
+        "caption": "The same implant in 2000, 2010, 2018 (3D scan) and 2025; bottom right is the crown today. Patient details have been covered. (Provided by DC Dental; first published in The Epoch Times)"
       }
+    },
+    {
+      "type": "case-slots",
+      "bg": "field",
+      "title": "More Cases",
+      "text": "These cases come from The Epoch Times’ reports on our clinics.",
+      "items": [
+        {
+          "tag": "Full-arch implants · Bayside",
+          "title": "Mr. Wu, 83: full upper and lower implants, and meals he enjoys again",
+          "icon": "implant",
+          "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/case-full-arch-mr-wu.jpg",
+          "alt": "Dr. Song checking Mr. Wu after his full-arch implants",
+          "caption": "Photo: Zeng Lian / The Epoch Times",
+          "text": "Mr. Wu had almost no teeth left in either jaw and got by on dentures and bridges, with every meal taking over an hour. Dr. Song removed the failing teeth in stages, rebuilt the jawbone with several bone grafts, then placed implants with 3D guidance (four upper, two lower), completing fixed full-arch implants in May 2025. Temporary teeth let him eat normally throughout treatment.",
+          "quote": "“It wasn’t nearly as painful as I imagined. The doctor is very skilled and explained every step clearly. Getting implants a year earlier means one more year of a better life.” — Mr. Wu (translated)",
+          "source": {
+            "text": "The Epoch Times, July 2025 (Chinese) →",
+            "url": "https://www.epochtimes.com/b5/25/7/21/n14557193.htm"
+          }
+        },
+        {
+          "tag": "Dental implant · Bayside",
+          "title": "Vicky, who feared the dentist: a clear implant plan and a calm treatment",
+          "icon": "tooth",
+          "text": "Vicky Song had a problem tooth but had always been afraid of the dentist. On a friend’s recommendation she came to Harvardian Dental Care in Bayside, where Dr. Song explained the problem in detail and proposed an implant. After the surgery, the front-desk team patiently answered her questions about cost.",
+          "quote": "“He explained my dental problem very professionally and proposed an implant plan. His detailed plan gave me full confidence in the treatment.” — Vicky, Google review (translated from the Chinese report)",
+          "source": {
+            "text": "The Epoch Times, June 2025 (Chinese) →",
+            "url": "https://www.epochtimes.com/b5/25/6/13/n14530817.htm"
+          }
+        }
+      ]
     }
   ],
   "cta": true
