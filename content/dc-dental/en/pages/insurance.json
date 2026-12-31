@@ -33,44 +33,6 @@
       ]
     },
     {
-      "type": "table",
-      "bg": "field",
-      "title": "Fee Guide",
-      "text": "Actual fees depend on your exam results and treatment plan. Call either clinic for a quote.",
-      "head": [
-        "Treatment",
-        "Details",
-        "Price"
-      ],
-      "rows": [
-        [
-          "New patient exam & X-rays",
-          "Oral exam, X-rays, treatment recommendations",
-          "Call for pricing"
-        ],
-        [
-          "Single dental implant",
-          "Implant, abutment, crown",
-          "Call for pricing"
-        ],
-        [
-          "Full-arch fixed implants",
-          "Per arch, depending on plan",
-          "Call for pricing"
-        ],
-        [
-          "LANAP laser gum therapy",
-          "Full mouth",
-          "Call for pricing"
-        ],
-        [
-          "Clear aligners",
-          "Clear Correct",
-          "Call for pricing"
-        ]
-      ]
-    },
-    {
       "type": "faq",
       "title": "Payment FAQ",
       "items": [

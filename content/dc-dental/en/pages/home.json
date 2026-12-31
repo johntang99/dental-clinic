@@ -66,7 +66,7 @@
         "title": "Two clinics",
         "titleAccent": "Close to home",
         "titleTail": "Expert, comfortable, affordable",
-        "lead": "Flushing: Roosevelt Ave, near the 7 train, Mandarin spoken.\nBayside: Bell Blvd, with parking, Chinese, English and Korean spoken.\nMost dental insurance and No-Fault accepted; costs explained up front.",
+        "lead": "Flushing: Roosevelt Ave, near the 7 train, Chinese, English and Korean spoken.\nBayside: Bell Blvd, with parking, Chinese, English and Korean spoken.\nMost dental insurance and No-Fault accepted; costs explained up front.",
         "primary": {
           "text": "Choose a Clinic",
           "url": "/book",
@@ -82,7 +82,7 @@
         "creds": [
           {
             "value": "Flushing",
-            "label": "718-460-6868\nMandarin"
+            "label": "718-460-6868\nChinese · English · Korean"
           },
           {
             "value": "Bayside",
@@ -216,7 +216,7 @@
       "cv": [
         {
           "k": "1996",
-          "v": "Graduated from Columbia University College of Dental Medicine on a full four-year scholarship"
+          "v": "Graduated from Columbia University College of Dental Medicine on a full four-year scholarship, earning his DDS degree"
         },
         {
           "k": "1999",
@@ -350,7 +350,7 @@
         },
         {
           "q": "How are the two clinics different?",
-          "a": "DC Dental Flushing is on Roosevelt Ave near the 7 train, with care in Mandarin. Harvardian Dental Care Bayside is on Bell Blvd, has parking, and offers care in Chinese, English and Korean. Both are led by Dr. Song."
+          "a": "DC Dental Flushing is on Roosevelt Ave near the 7 train. Harvardian Dental Care Bayside is on Bell Blvd and has parking. Both offer care in Chinese, English and Korean, and both are led by Dr. Song."
         },
         {
           "q": "Why are your prices more affordable?",
