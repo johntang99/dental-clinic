@@ -55,12 +55,12 @@
         "id": "b",
         "tab": "두 개의 병원",
         "tone": "light",
-        "image": "https://images.unsplash.com/photo-1629909614456-6b1c5c94cecc?w=1400&q=80&fm=jpg&fit=crop",
-        "imageAlt": "병원 대기실",
-        "imagePosition": "70% 50%",
+        "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/bayside-treatment-room.jpg",
+        "imageAlt": "베이사이드 병원 진료실",
+        "imagePosition": "50% 55%",
         "caption": {
           "title": "플러싱 · 베이사이드",
-          "text": "플러싱 Roosevelt Ave · 베이사이드 Bell Blvd"
+          "text": "베이사이드 병원 진료실"
         },
         "kicker": "플러싱 · 베이사이드 · 뉴욕과 롱아일랜드 진료",
         "title": "두 곳의 병원",

@@ -68,11 +68,11 @@
             "value": "保险"
           }
         ],
-        "image": "https://images.unsplash.com/photo-1629909614456-6b1c5c94cecc?w=1400&q=80&fm=jpg&fit=crop",
+        "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/bayside-treatment-room.jpg",
         "title": "两家诊所",
         "kicker": "法拉盛 · 贝赛 · 服务大纽约及长岛",
         "caption": {
-          "text": "法拉盛 Roosevelt Ave · 贝赛 Bell Blvd",
+          "text": "贝赛诊所诊室",
           "title": "法拉盛 · 贝赛"
         },
         "primary": {
@@ -81,7 +81,7 @@
           "text": "选择诊所预约",
           "track": "cta_book_hero_b"
         },
-        "imageAlt": "诊所候诊区",
+        "imageAlt": "贝赛诊所诊室",
         "secondary": {
           "url": "tel:7182812222",
           "icon": "phone",
@@ -90,7 +90,7 @@
         },
         "titleTail": "专业舒适，价格实惠",
         "titleAccent": "就近看诊",
-        "imagePosition": "70% 50%"
+        "imagePosition": "50% 55%"
       },
       {
         "id": "c",

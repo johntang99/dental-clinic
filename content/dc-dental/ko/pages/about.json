@@ -37,8 +37,8 @@
       "type": "split",
       "bg": "field",
       "media": "right",
-      "image": "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=1400&q=80&fm=jpg&fit=crop",
-      "alt": "엑스레이를 확인하는 의사",
+      "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/bayside-3d-imaging.jpg",
+      "alt": "베이사이드 병원의 3D 영상 장비",
       "icon": "scan",
       "title": "첨단 장비와 철저한 감염 관리",
       "info": [

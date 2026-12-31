@@ -134,7 +134,7 @@
         "icon": "car",
         "text": "On Bell Blvd, with on-site parking"
       },
-      "image": "https://images.unsplash.com/photo-1704455306251-b4634215d98f?w=1400&q=80&fm=jpg&fit=crop",
+      "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/bayside-exterior.jpg",
       "mapQuery": "46-01+Bell+Blvd+Bayside+NY+11361",
       "intro": "On Bell Blvd in Bayside, close to the Korean and Chinese communities. We offer care in Chinese, English and Korean, and on-site parking makes it easy to drive in from Long Island and eastern Queens.",
       "footerTitle": "Harvardian Dental Care Bayside",

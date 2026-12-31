@@ -6,8 +6,8 @@
   "head": {
     "title": "医疗团队",
     "lead": "院长宋医生与三位牙医博士，分别在法拉盛与贝赛两家诊所服务，提供国语、英语、韩语就诊。",
-    "image": "https://images.unsplash.com/photo-1663755489920-5e09f66d011a?w=1400&q=80&fm=jpg&fit=crop",
-    "alt": "牙医为患者检查",
+    "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/bayside-team.jpg",
+    "alt": "宋医生与贝赛诊所团队",
     "icon": "tooth"
   },
   "blocks": [

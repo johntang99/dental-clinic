@@ -6,8 +6,8 @@
   "head": {
     "title": "의료진",
     "lead": "송준 원장과 세 명의 치의학 박사가 플러싱과 베이사이드 두 병원에서 진료하며, 중국어(만다린) · 영어 · 한국어로 상담하실 수 있습니다.",
-    "image": "https://images.unsplash.com/photo-1663755489920-5e09f66d011a?w=1400&q=80&fm=jpg&fit=crop",
-    "alt": "환자를 진찰하는 치과의사",
+    "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/bayside-team.jpg",
+    "alt": "송준 원장과 베이사이드 병원 팀",
     "icon": "tooth"
   },
   "blocks": [

@@ -37,8 +37,8 @@
       "type": "split",
       "bg": "field",
       "media": "right",
-      "image": "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=1400&q=80&fm=jpg&fit=crop",
-      "alt": "医生查看 X 光片",
+      "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/bayside-3d-imaging.jpg",
+      "alt": "贝赛诊所的 3D 影像设备",
       "icon": "scan",
       "title": "先进技术与严格感控",
       "info": [

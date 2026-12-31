@@ -6,8 +6,8 @@
   "head": {
     "title": "Our Team",
     "lead": "Lead Dentist Dr. Song and three dentists care for patients at our Flushing and Bayside clinics, with visits available in Mandarin, English and Korean.",
-    "image": "https://images.unsplash.com/photo-1663755489920-5e09f66d011a?w=1400&q=80&fm=jpg&fit=crop",
-    "alt": "Dentist examining a patient",
+    "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/bayside-team.jpg",
+    "alt": "Dr. Song with the Bayside clinic team",
     "icon": "tooth"
   },
   "blocks": [

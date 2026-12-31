@@ -55,12 +55,12 @@
         "id": "b",
         "tab": "Two Clinics",
         "tone": "light",
-        "image": "https://images.unsplash.com/photo-1629909614456-6b1c5c94cecc?w=1400&q=80&fm=jpg&fit=crop",
-        "imageAlt": "Clinic waiting area",
-        "imagePosition": "70% 50%",
+        "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/bayside-treatment-room.jpg",
+        "imageAlt": "Treatment room at the Bayside clinic",
+        "imagePosition": "50% 55%",
         "caption": {
           "title": "Flushing · Bayside",
-          "text": "Roosevelt Ave, Flushing · Bell Blvd, Bayside"
+          "text": "Treatment room, Bayside clinic"
         },
         "kicker": "Flushing · Bayside · Serving NYC & Long Island",
         "title": "Two clinics",
