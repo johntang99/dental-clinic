@@ -891,7 +891,7 @@ function renderBlock(b: SgBlock, ctx: Ctx, key: number): ReactNode {
       return (
         <Band key={key} bg={b.bg}>
           <SecH title={b.title} locale={locale} />
-          <div className="media">
+          <div className={b.article && b.video ? 'media' : 'media solo'}>
             {b.article && (
               <div className="card stack-txt">
                 <span className="tag" style={{ alignSelf: 'flex-start' }}>{b.article.tag}</span>
