@@ -18,8 +18,7 @@
         {
           "icon": "shield",
           "title": "Most dental insurance accepted",
-          "text": "We work with PPO and other major dental plans, and can check your benefits and file claims with your insurer for you.",
-          "note": "List of insurance carriers to be provided by clinic"
+          "text": "We work with PPO and other major dental plans, and can check your benefits and file claims with your insurer for you."
         },
         {
           "icon": "car",
@@ -29,8 +28,7 @@
         {
           "icon": "card",
           "title": "Self-pay & payment plans",
-          "text": "No insurance? You can still be seen. Self-pay prices are affordable, and payment plans are available for larger treatments.",
-          "note": "Payment methods and financing providers to be confirmed"
+          "text": "No insurance? You can still be seen. Self-pay prices are affordable, and payment plans are available for larger treatments."
         }
       ]
     },
@@ -38,7 +36,7 @@
       "type": "table",
       "bg": "field",
       "title": "Fee Guide",
-      "text": "Price list placeholder. Actual fees depend on your exam results and treatment plan.",
+      "text": "Actual fees depend on your exam results and treatment plan. Call either clinic for a quote.",
       "head": [
         "Treatment",
         "Details",
@@ -48,37 +46,27 @@
         [
           "New patient exam & X-rays",
           "Oral exam, X-rays, treatment recommendations",
-          {
-            "note": "To be provided"
-          }
+          "Call for pricing"
         ],
         [
           "Single dental implant",
           "Implant, abutment, crown",
-          {
-            "note": "To be provided"
-          }
+          "Call for pricing"
         ],
         [
           "Full-arch fixed implants",
           "Per arch, depending on plan",
-          {
-            "note": "To be provided"
-          }
+          "Call for pricing"
         ],
         [
           "LANAP laser gum therapy",
           "Full mouth",
-          {
-            "note": "To be provided"
-          }
+          "Call for pricing"
         ],
         [
           "Clear aligners",
           "Clear Correct",
-          {
-            "note": "To be provided"
-          }
+          "Call for pricing"
         ]
       ]
     },
