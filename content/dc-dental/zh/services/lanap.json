@@ -19,8 +19,8 @@
   "head": {
     "title": "LANAP 激光牙周治疗\n不开刀，保住真牙",
     "lead": "牙龈出血、牙齿松动、口气重，可能是牙周病。宋医生受过 LANAP 激光牙周治疗专门训练，使用 PerioLase 激光，在不切开牙龈的情况下清除病菌、帮助牙周组织再生。",
-    "image": "https://images.unsplash.com/photo-1657470179447-0f5aa16daa91?w=1400&q=80&fm=jpg&fit=crop",
-    "alt": "牙医为患者治疗",
+    "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/bayside-operatory-1.jpg",
+    "alt": "贝赛诊所诊室",
     "icon": "laser",
     "crumbLabel": "LANAP 激光牙周病治疗",
     "buttons": [

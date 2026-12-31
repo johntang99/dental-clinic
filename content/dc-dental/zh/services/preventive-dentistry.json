@@ -17,8 +17,8 @@
   "head": {
     "title": "预防牙科",
     "lead": "定期检查与洗牙，是预防蛀牙与牙周病最简单有效的方法。早发现、早处理，治疗更简单，费用也更低。",
-    "image": "https://images.unsplash.com/photo-1681939282781-341ac4f61996?w=1400&q=80&fm=jpg&fit=crop",
-    "alt": "牙医为患者检查牙齿",
+    "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/bayside-imaging-station.jpg",
+    "alt": "贝赛诊所影像检查区",
     "icon": "brush",
     "buttons": [
       {

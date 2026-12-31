@@ -6,8 +6,8 @@
   "head": {
     "title": "保险和支付",
     "lead": "实惠，是我们的名字，也是我们的承诺。治疗前先说明费用，保险能付多少、自付多少，都清清楚楚。",
-    "image": "https://images.unsplash.com/photo-1765896387398-1e1ae8d2eb85?w=1400&q=80&fm=jpg&fit=crop",
-    "alt": "护理人员与长者",
+    "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/bayside-waiting-room.jpg",
+    "alt": "贝赛诊所前台与候诊区",
     "icon": "card"
   },
   "blocks": [

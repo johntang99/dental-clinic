@@ -7,8 +7,8 @@
     "title": "Book an Appointment",
     "crumbLabel": "Book",
     "lead": "Fill out the form below and we’ll call you within one business day to confirm. For urgent problems, please call us directly.",
-    "image": "https://images.unsplash.com/photo-1777331903190-341a3dd0441b?w=1400&q=80&fm=jpg&fit=crop",
-    "alt": "Dentist talking with a patient",
+    "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/bayside-reception.jpg",
+    "alt": "Reception, Bayside clinic",
     "icon": "cal",
     "buttons": [
       {

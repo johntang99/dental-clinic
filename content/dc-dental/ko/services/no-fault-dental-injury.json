@@ -18,8 +18,8 @@
   "head": {
     "title": "No-Fault 치아 외상",
     "lead": "사고로 인한 치아 손상은 No-Fault(교통사고·산재 보험)로 치료받으실 수 있습니다. 서류 준비와 보험 청구를 도와드려 치료에만 집중하실 수 있도록 합니다.",
-    "image": "https://images.unsplash.com/photo-1777444969135-caf869407707?w=1400&q=80&fm=jpg&fit=crop",
-    "alt": "치과 X-ray를 확인하는 의사",
+    "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/bayside-front-desk.jpg",
+    "alt": "베이사이드 병원 데스크",
     "icon": "shield",
     "buttons": [
       {

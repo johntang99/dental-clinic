@@ -196,8 +196,8 @@
         },
         {
           "href": "/services/lanap",
-          "image": "https://images.unsplash.com/photo-1588776814546-daab30f310ce?w=1400&q=80&fm=jpg&fit=crop",
-          "alt": "Dentist providing treatment",
+          "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/bayside-operatory-2.jpg",
+          "alt": "Treatment room, Bayside clinic",
           "icon": "laser",
           "tag": "Specialty",
           "title": "LANAP Laser Gum Therapy",

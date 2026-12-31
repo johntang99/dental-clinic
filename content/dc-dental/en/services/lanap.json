@@ -19,8 +19,8 @@
   "head": {
     "title": "LANAP Laser Gum Therapy\nNo cutting, save your teeth",
     "lead": "Bleeding gums, loose teeth and persistent bad breath can be signs of gum disease. Dr. Song has specialized training in LANAP laser gum therapy and uses the PerioLase laser to remove bacteria and support gum tissue regeneration without cutting the gums.",
-    "image": "https://images.unsplash.com/photo-1657470179447-0f5aa16daa91?w=1400&q=80&fm=jpg&fit=crop",
-    "alt": "Dentist treating a patient",
+    "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/bayside-operatory-1.jpg",
+    "alt": "Treatment room, Bayside clinic",
     "icon": "laser",
     "crumbLabel": "LANAP Laser Gum Therapy",
     "buttons": [

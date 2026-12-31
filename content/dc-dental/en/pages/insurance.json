@@ -6,8 +6,8 @@
   "head": {
     "title": "Insurance & Payment",
     "lead": "Affordable care is in our name, and it’s a promise we keep. Before treatment, we explain the costs clearly: what insurance covers and what you’ll pay.",
-    "image": "https://images.unsplash.com/photo-1765896387398-1e1ae8d2eb85?w=1400&q=80&fm=jpg&fit=crop",
-    "alt": "Caregiver with an older patient",
+    "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/bayside-waiting-room.jpg",
+    "alt": "Front desk and waiting room, Bayside clinic",
     "icon": "card"
   },
   "blocks": [

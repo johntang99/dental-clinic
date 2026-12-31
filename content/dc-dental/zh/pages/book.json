@@ -7,8 +7,8 @@
     "title": "预约就诊",
     "crumbLabel": "预约",
     "lead": "填写下方表格，诊所将在一个工作日内致电确认。急症请直接来电。",
-    "image": "https://images.unsplash.com/photo-1777331903190-341a3dd0441b?w=1400&q=80&fm=jpg&fit=crop",
-    "alt": "医生与患者交谈",
+    "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/bayside-reception.jpg",
+    "alt": "贝赛诊所接待区",
     "icon": "cal",
     "buttons": [
       {

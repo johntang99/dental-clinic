@@ -17,8 +17,8 @@
   "head": {
     "title": "예방 치과",
     "lead": "정기 검진과 스케일링은 충치와 잇몸병을 예방하는 가장 간단하고 효과적인 방법입니다. 일찍 발견하고 일찍 치료할수록 치료는 더 간단하고 비용도 줄어듭니다.",
-    "image": "https://images.unsplash.com/photo-1681939282781-341ac4f61996?w=1400&q=80&fm=jpg&fit=crop",
-    "alt": "환자의 치아를 검진하는 치과의사",
+    "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/bayside-imaging-station.jpg",
+    "alt": "베이사이드 병원 영상 촬영실",
     "icon": "brush",
     "buttons": [
       {

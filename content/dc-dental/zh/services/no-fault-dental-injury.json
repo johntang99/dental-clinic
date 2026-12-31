@@ -18,8 +18,8 @@
   "head": {
     "title": "No-Fault 牙齿外伤",
     "lead": "意外造成的牙齿损伤，可使用 No-Fault 无过失保险治疗。我们协助整理资料与保险申报，让您专心治疗。",
-    "image": "https://images.unsplash.com/photo-1777444969135-caf869407707?w=1400&q=80&fm=jpg&fit=crop",
-    "alt": "医生查看牙科 X 光片",
+    "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/bayside-front-desk.jpg",
+    "alt": "贝赛诊所前台",
     "icon": "shield",
     "buttons": [
       {

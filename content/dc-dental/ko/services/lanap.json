@@ -19,8 +19,8 @@
   "head": {
     "title": "LANAP 레이저 잇몸 치료\n절개 없이, 내 치아를 지키다",
     "lead": "잇몸 출혈, 치아 흔들림, 심한 입 냄새는 잇몸병(치주질환)의 신호일 수 있습니다. LANAP 레이저 잇몸 치료 전문 교육을 이수한 송준 원장이 PerioLase 레이저를 사용해 잇몸을 절개하지 않고 세균을 제거하며 잇몸 조직의 재생을 돕습니다.",
-    "image": "https://images.unsplash.com/photo-1657470179447-0f5aa16daa91?w=1400&q=80&fm=jpg&fit=crop",
-    "alt": "환자를 치료하는 치과의사",
+    "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/bayside-operatory-1.jpg",
+    "alt": "베이사이드 병원 진료실",
     "icon": "laser",
     "crumbLabel": "LANAP 레이저 치주질환 치료",
     "buttons": [

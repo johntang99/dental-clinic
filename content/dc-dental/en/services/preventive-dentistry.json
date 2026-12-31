@@ -17,8 +17,8 @@
   "head": {
     "title": "Preventive Dentistry",
     "lead": "Regular checkups and cleanings are the simplest, most effective way to prevent cavities and gum disease. Catching problems early means simpler, less costly treatment.",
-    "image": "https://images.unsplash.com/photo-1681939282781-341ac4f61996?w=1400&q=80&fm=jpg&fit=crop",
-    "alt": "Dentist examining a patient’s teeth",
+    "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/bayside-imaging-station.jpg",
+    "alt": "Imaging area, Bayside clinic",
     "icon": "brush",
     "buttons": [
       {
