@@ -1,0 +1,32 @@
+{
+  "slug": "dr-cheng",
+  "nameEN": "Dr. Cheng, DDS",
+  "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/dr-cheng-portrait.jpg",
+  "featured": false,
+  "order": 3,
+  "credentials": [
+    {
+      "credential": "DDS, New York University College of Dentistry"
+    },
+    {
+      "credential": "General Practice Residency, Wyckoff Hospital"
+    },
+    {
+      "credential": "M.S., Case Western Reserve University"
+    },
+    {
+      "credential": "B.S., University of Pittsburgh"
+    }
+  ],
+  "certifications": [
+    "American Academy of Facial Esthetics (AAFE), Facial Injectables"
+  ],
+  "name": "程医生 Dr. Cheng",
+  "title": "全科牙医 · 面部美学",
+  "role": "全科牙科 · Botox 面部美学与治疗",
+  "bio": "手法轻柔、审美细腻的全科牙医，获 AAFE 面部注射认证。在法拉盛诊所应诊。",
+  "languages": [
+    "英语",
+    "国语"
+  ]
+}

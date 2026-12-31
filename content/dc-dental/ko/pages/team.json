@@ -6,8 +6,8 @@
   "head": {
     "title": "의료진",
     "lead": "송준 원장과 세 명의 치의학 박사가 플러싱과 베이사이드 두 병원에서 진료하며, 중국어(만다린) · 영어 · 한국어로 상담하실 수 있습니다.",
-    "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/bayside-team.jpg",
-    "alt": "송준 원장과 베이사이드 병원 팀",
+    "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/bayside-treatment-room.jpg",
+    "alt": "베이사이드 병원 진료실",
     "icon": "tooth"
   },
   "blocks": [
@@ -149,6 +149,52 @@
         {
           "k": "언어",
           "v": "한국어, 영어, 스페인어"
+        }
+      ]
+    },
+    {
+      "type": "doctor",
+      "photo": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/dr-cheng-portrait.jpg",
+      "photoAlt": "Dr. Cheng 원장",
+      "tag": "일반 치과 · 안면 미용",
+      "name": "Dr. Cheng 원장, DDS",
+      "lead": "부드러운 진료와 섬세한 미적 감각을 갖춘 일반 치과의사, AAFE 안면 주사 인증",
+      "paragraphs": [
+        {
+          "text": "Dr. Cheng은 뉴욕주 면허를 보유한 일반 치과의사로, 부드러운 진료와 섬세한 미적 감각, 그리고 환자 중심의 높은 진료 품질로 잘 알려져 있습니다. 뉴욕대학교(NYU) 치과대학에서 치의학 박사(DDS) 학위를 받았으며, Wyckoff 병원에서 일반 진료 레지던트 과정을 수료하며 종합 치과 진료 역량을 높였습니다."
+        },
+        {
+          "text": "미국안면미용학회(AAFE) 인증을 받았으며, 보톡스를 이용한 안면 리주버네이션과 치료 목적의 시술에 집중하고 있습니다. 영어와 중국어(만다린)에 능통해 다양한 배경의 환자를 진료합니다. 진료 외 시간에는 여행, 새로운 맛집 탐방, 사진 촬영을 즐깁니다."
+        }
+      ],
+      "cv": [
+        {
+          "k": "DDS",
+          "v": "뉴욕대학교 치과대학(New York University College of Dentistry) 치의학 박사"
+        },
+        {
+          "k": "레지던트",
+          "v": "Wyckoff 병원 일반 진료 레지던트(General Practice Residency)"
+        },
+        {
+          "k": "석사",
+          "v": "케이스 웨스턴 리저브 대학교(Case Western Reserve University) 이학 석사"
+        },
+        {
+          "k": "학사",
+          "v": "피츠버그 대학교(University of Pittsburgh) 이학 학사"
+        },
+        {
+          "k": "인증",
+          "v": "미국안면미용학회(AAFE) 안면 주사 인증"
+        },
+        {
+          "k": "진료 병원",
+          "v": "플러싱 DC Dental"
+        },
+        {
+          "k": "언어",
+          "v": "영어, 중국어(만다린)"
         }
       ]
     },

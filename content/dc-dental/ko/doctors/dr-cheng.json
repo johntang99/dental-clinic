@@ -1,0 +1,32 @@
+{
+  "slug": "dr-cheng",
+  "nameEN": "Dr. Cheng, DDS",
+  "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/dr-cheng-portrait.jpg",
+  "featured": false,
+  "order": 3,
+  "credentials": [
+    {
+      "credential": "DDS, New York University College of Dentistry"
+    },
+    {
+      "credential": "General Practice Residency, Wyckoff Hospital"
+    },
+    {
+      "credential": "M.S., Case Western Reserve University"
+    },
+    {
+      "credential": "B.S., University of Pittsburgh"
+    }
+  ],
+  "certifications": [
+    "American Academy of Facial Esthetics (AAFE), Facial Injectables"
+  ],
+  "name": "Dr. Cheng 원장",
+  "title": "일반 치과 · 안면 미용",
+  "role": "일반 치과 · 보톡스 안면 미용 및 치료",
+  "bio": "부드러운 진료와 섬세한 미적 감각을 갖춘 일반 치과의사, AAFE 안면 주사 인증. 플러싱 병원에서 진료합니다.",
+  "languages": [
+    "영어",
+    "중국어(만다린)"
+  ]
+}

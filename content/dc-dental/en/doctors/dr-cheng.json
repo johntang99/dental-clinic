@@ -1,0 +1,32 @@
+{
+  "slug": "dr-cheng",
+  "nameEN": "Dr. Cheng, DDS",
+  "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/dr-cheng-portrait.jpg",
+  "featured": false,
+  "order": 3,
+  "credentials": [
+    {
+      "credential": "DDS, New York University College of Dentistry"
+    },
+    {
+      "credential": "General Practice Residency, Wyckoff Hospital"
+    },
+    {
+      "credential": "M.S., Case Western Reserve University"
+    },
+    {
+      "credential": "B.S., University of Pittsburgh"
+    }
+  ],
+  "certifications": [
+    "American Academy of Facial Esthetics (AAFE), Facial Injectables"
+  ],
+  "name": "Dr. Cheng",
+  "title": "General Dentist · Facial Esthetics",
+  "role": "General dentistry · Botox for facial esthetics and therapy",
+  "bio": "A gentle general dentist with an aesthetic eye, certified in facial injectables by the AAFE. Sees patients at our Flushing clinic.",
+  "languages": [
+    "English",
+    "Mandarin"
+  ]
+}

@@ -6,8 +6,8 @@
   "head": {
     "title": "医疗团队",
     "lead": "院长宋医生与三位牙医博士，分别在法拉盛与贝赛两家诊所服务，提供国语、英语、韩语就诊。",
-    "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/bayside-team.jpg",
-    "alt": "宋医生与贝赛诊所团队",
+    "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/bayside-treatment-room.jpg",
+    "alt": "贝赛诊所诊室",
     "icon": "tooth"
   },
   "blocks": [
@@ -149,6 +149,52 @@
         {
           "k": "语言",
           "v": "韩语、英语、西班牙语"
+        }
+      ]
+    },
+    {
+      "type": "doctor",
+      "photo": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/dr-cheng-portrait.jpg",
+      "photoAlt": "程医生 Dr. Cheng",
+      "tag": "全科牙科 · 面部美学",
+      "name": "程医生 Dr. Cheng, DDS",
+      "lead": "手法轻柔、审美细腻的全科牙医，获 AAFE 面部注射认证",
+      "paragraphs": [
+        {
+          "text": "程医生是纽约州执照全科牙医，以手法轻柔、审美细腻，以及坚持高品质、以患者为中心的诊疗著称。她毕业于纽约大学牙医学院，获牙科外科学博士（DDS）学位，并在 Wyckoff 医院完成全科住院医师培训，进一步精进综合牙科技术。"
+        },
+        {
+          "text": "她获美国面部美学学会（AAFE）认证，专注于以 Botox 进行面部年轻化与治疗性护理。程医生精通英语和国语，乐于为不同背景的患者服务。工作之余，她喜欢旅行、探索新餐厅和摄影。"
+        }
+      ],
+      "cv": [
+        {
+          "k": "DDS",
+          "v": "纽约大学牙医学院（New York University College of Dentistry）牙科外科学博士"
+        },
+        {
+          "k": "住院医师",
+          "v": "Wyckoff 医院全科住院医师培训（General Practice Residency）"
+        },
+        {
+          "k": "硕士",
+          "v": "凯斯西储大学（Case Western Reserve University）理学硕士"
+        },
+        {
+          "k": "学士",
+          "v": "匹兹堡大学（University of Pittsburgh）理学学士"
+        },
+        {
+          "k": "认证",
+          "v": "美国面部美学学会（AAFE）面部注射认证"
+        },
+        {
+          "k": "执业诊所",
+          "v": "法拉盛实惠牙科（DC Dental）"
+        },
+        {
+          "k": "语言",
+          "v": "英语、国语"
         }
       ]
     },

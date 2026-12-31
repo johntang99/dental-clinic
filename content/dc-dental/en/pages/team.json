@@ -6,8 +6,8 @@
   "head": {
     "title": "Our Team",
     "lead": "Lead Dentist Dr. Song and three dentists care for patients at our Flushing and Bayside clinics, with visits available in Mandarin, English and Korean.",
-    "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/bayside-team.jpg",
-    "alt": "Dr. Song with the Bayside clinic team",
+    "image": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/bayside-treatment-room.jpg",
+    "alt": "Treatment room at the Bayside clinic",
     "icon": "tooth"
   },
   "blocks": [
@@ -149,6 +149,52 @@
         {
           "k": "Languages",
           "v": "English, Korean, Spanish"
+        }
+      ]
+    },
+    {
+      "type": "doctor",
+      "photo": "https://mmcmvmwcktqdeflcwfks.supabase.co/storage/v1/object/public/dental-media/dc-dental/general/dr-cheng-portrait.jpg",
+      "photoAlt": "Dr. Cheng",
+      "tag": "General Dentistry · Facial Esthetics",
+      "name": "Dr. Cheng, DDS",
+      "lead": "A gentle general dentist with an aesthetic eye, certified in facial injectables by the AAFE",
+      "paragraphs": [
+        {
+          "text": "Dr. Cheng is a New York State licensed general dentist known for her gentle approach, aesthetic eye, and commitment to delivering high-quality, patient-centered care. She received her Doctorate of Dental Surgery (DDS) degree from New York University College of Dentistry and completed a General Practice Residency at Wyckoff Hospital, where she advanced her skills in comprehensive dentistry."
+        },
+        {
+          "text": "She is certified by the American Academy of Facial Esthetics (AAFE) and focuses on Botox treatments for facial rejuvenation and therapeutic care. Fluent in both English and Mandarin, Dr. Cheng enjoys caring for a diverse community of patients. Outside of the office, she loves traveling, exploring new restaurants, and photography."
+        }
+      ],
+      "cv": [
+        {
+          "k": "DDS",
+          "v": "Doctorate of Dental Surgery, New York University College of Dentistry"
+        },
+        {
+          "k": "Residency",
+          "v": "General Practice Residency, Wyckoff Hospital"
+        },
+        {
+          "k": "M.S.",
+          "v": "Master of Science, Case Western Reserve University"
+        },
+        {
+          "k": "B.S.",
+          "v": "Bachelor of Science, University of Pittsburgh"
+        },
+        {
+          "k": "Certification",
+          "v": "Certified in Facial Injectables, American Academy of Facial Esthetics (AAFE)"
+        },
+        {
+          "k": "Clinic",
+          "v": "DC Dental (Flushing)"
+        },
+        {
+          "k": "Languages",
+          "v": "English, Mandarin"
         }
       ]
     },
