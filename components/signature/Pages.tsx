@@ -299,7 +299,7 @@ export async function SignatureClinic({ siteId, locale, id }: { siteId: string; 
               </a>
             </div>
           </div>
-          <Ph image={loc.image} alt={loc.name} icon="pin" caption={ui.photoPending} eager />
+          <Ph image={loc.image} alt={loc.name} icon="pin" caption={loc.photoCaption ?? ui.photoPending} eager />
         </div>
       </div>
       <div className="band">

@@ -103,7 +103,8 @@
       "gbpName": "DC Dental 法拉盛实惠牙科",
       "pageNote": "由院长宋医生主持。",
       "langOptionLabel": "国语",
-      "email": ""
+      "email": "",
+      "photoCaption": "法拉盛 Roosevelt Ave · 近 7 号线"
     },
     {
       "id": "bayside",
@@ -141,7 +142,8 @@
       "gbpName": "Harvardian Dental Care 哈佛牙科",
       "pageNote": "由院长宋医生主持，韩语患者可直接以韩语沟通。",
       "langOptionLabel": "中 · 英 · 韩",
-      "email": ""
+      "email": "",
+      "photoCaption": "贝赛 Bell Blvd · 设有停车场"
     }
   ],
   "clinicServices": [

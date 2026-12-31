@@ -103,7 +103,8 @@
       "gbpName": "DC Dental Flushing",
       "pageNote": "Led by Dr. Song, our Lead Dentist.",
       "langOptionLabel": "Mandarin",
-      "email": ""
+      "email": "",
+      "photoCaption": "Roosevelt Ave, Flushing · near the 7 train"
     },
     {
       "id": "bayside",
@@ -141,7 +142,8 @@
       "gbpName": "Harvardian Dental Care",
       "pageNote": "Led by Dr. Song, our Lead Dentist. Korean-speaking patients can communicate directly in Korean.",
       "langOptionLabel": "Chinese · English · Korean",
-      "email": ""
+      "email": "",
+      "photoCaption": "Bell Blvd, Bayside · parking available"
     }
   ],
   "clinicServices": [

@@ -25,6 +25,8 @@ export interface SgLocation {
   hours?: Record<string, string>;
   hoursText?: string;
   footerHours?: string;
+  /** Caption under the clinic photo; falls back to the "photo pending" label. */
+  photoCaption?: string;
   transit?: { icon?: string; text?: string };
   image?: string;
   mapQuery?: string;
