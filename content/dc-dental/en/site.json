@@ -20,8 +20,8 @@
     "monday": "9:00 AM - 6:00 PM",
     "tuesday": "Closed",
     "wednesday": "9:00 AM - 6:00 PM",
-    "thursday": "Please call",
-    "friday": "Please call",
+    "thursday": "9:00 AM - 6:00 PM",
+    "friday": "9:00 AM - 6:00 PM",
     "saturday": "Closed",
     "sunday": "Closed"
   },
@@ -82,13 +82,13 @@
         "monday": "9:00 AM - 6:00 PM",
         "tuesday": "Closed",
         "wednesday": "9:00 AM - 6:00 PM",
-        "thursday": "Please call",
-        "friday": "Please call",
+        "thursday": "9:00 AM - 6:00 PM",
+        "friday": "9:00 AM - 6:00 PM",
         "saturday": "Closed",
         "sunday": "Closed"
       },
-      "hoursText": "Mon & Wed 9 AM–6 PM · Closed Tue, Sat & Sun · Thu & Fri: please call",
-      "footerHours": "Mon & Wed 9 AM–6 PM (Thu & Fri: please call)",
+      "hoursText": "Mon & Wed–Fri 9 AM–6 PM · Closed Tue, Sat & Sun",
+      "footerHours": "Mon & Wed–Fri 9 AM–6 PM",
       "transit": {
         "icon": "train",
         "text": "Downtown Flushing, about a 5-minute walk from the 7 train"
@@ -124,12 +124,12 @@
         "tuesday": "9:00 AM - 6:00 PM",
         "wednesday": "9:00 AM - 6:00 PM",
         "thursday": "9:00 AM - 6:00 PM",
-        "friday": "Please call",
+        "friday": "9:00 AM - 6:00 PM",
         "saturday": "Closed",
         "sunday": "Closed"
       },
-      "hoursText": "Mon–Thu 9 AM–6 PM · Closed Sat & Sun · Fri: please call",
-      "footerHours": "Mon–Thu 9 AM–6 PM (Fri: please call)",
+      "hoursText": "Mon–Fri 9 AM–6 PM · Closed Sat & Sun",
+      "footerHours": "Mon–Fri 9 AM–6 PM",
       "transit": {
         "icon": "car",
         "text": "On Bell Blvd, with on-site parking"

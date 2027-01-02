@@ -20,8 +20,8 @@
     "monday": "9:00 AM - 6:00 PM",
     "tuesday": "휴무",
     "wednesday": "9:00 AM - 6:00 PM",
-    "thursday": "전화 문의",
-    "friday": "전화 문의",
+    "thursday": "9:00 AM - 6:00 PM",
+    "friday": "9:00 AM - 6:00 PM",
     "saturday": "휴무",
     "sunday": "휴무"
   },
@@ -82,13 +82,13 @@
         "monday": "9:00 AM - 6:00 PM",
         "tuesday": "휴무",
         "wednesday": "9:00 AM - 6:00 PM",
-        "thursday": "전화 문의",
-        "friday": "전화 문의",
+        "thursday": "9:00 AM - 6:00 PM",
+        "friday": "9:00 AM - 6:00 PM",
         "saturday": "휴무",
         "sunday": "휴무"
       },
-      "hoursText": "월·수 9:00–18:00 · 화·토·일 휴무 · 목·금은 전화 문의",
-      "footerHours": "월·수 9:00–18:00 (목·금 전화 문의)",
+      "hoursText": "월·수–금 9:00–18:00 · 화·토·일 휴무",
+      "footerHours": "월·수–금 9:00–18:00",
       "transit": {
         "icon": "train",
         "text": "플러싱 다운타운, 7호선 지하철역에서 도보 약 5분"
@@ -124,12 +124,12 @@
         "tuesday": "9:00 AM - 6:00 PM",
         "wednesday": "9:00 AM - 6:00 PM",
         "thursday": "9:00 AM - 6:00 PM",
-        "friday": "전화 문의",
+        "friday": "9:00 AM - 6:00 PM",
         "saturday": "휴무",
         "sunday": "휴무"
       },
-      "hoursText": "월–목 9:00–18:00 · 토·일 휴무 · 금요일은 전화 문의",
-      "footerHours": "월–목 9:00–18:00 (금 전화 문의)",
+      "hoursText": "월–금 9:00–18:00 · 토·일 휴무",
+      "footerHours": "월–금 9:00–18:00",
       "transit": {
         "icon": "car",
         "text": "Bell Blvd 중심가, 병원 전용 주차장 완비"

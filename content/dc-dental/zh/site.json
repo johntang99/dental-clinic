@@ -20,8 +20,8 @@
     "monday": "9:00 AM - 6:00 PM",
     "tuesday": "休息",
     "wednesday": "9:00 AM - 6:00 PM",
-    "thursday": "请来电确认",
-    "friday": "请来电确认",
+    "thursday": "9:00 AM - 6:00 PM",
+    "friday": "9:00 AM - 6:00 PM",
     "saturday": "休息",
     "sunday": "休息"
   },
@@ -82,13 +82,13 @@
         "monday": "9:00 AM - 6:00 PM",
         "tuesday": "休息",
         "wednesday": "9:00 AM - 6:00 PM",
-        "thursday": "请来电确认",
-        "friday": "请来电确认",
+        "thursday": "9:00 AM - 6:00 PM",
+        "friday": "9:00 AM - 6:00 PM",
         "saturday": "休息",
         "sunday": "休息"
       },
-      "hoursText": "周一、周三 9:00–18:00 · 周二、周六、周日休息 · 周四、周五请来电确认",
-      "footerHours": "周一、周三 9:00–18:00（周四、周五请来电）",
+      "hoursText": "周一、周三至周五 9:00–18:00 · 周二、周六、周日休息",
+      "footerHours": "周一、周三至周五 9:00–18:00",
       "transit": {
         "icon": "train",
         "text": "法拉盛市中心，步行约 5 分钟至 7 号线地铁站"
@@ -124,12 +124,12 @@
         "tuesday": "9:00 AM - 6:00 PM",
         "wednesday": "9:00 AM - 6:00 PM",
         "thursday": "9:00 AM - 6:00 PM",
-        "friday": "请来电确认",
+        "friday": "9:00 AM - 6:00 PM",
         "saturday": "休息",
         "sunday": "休息"
       },
-      "hoursText": "周一至周四 9:00–18:00 · 周六、周日休息 · 周五请来电确认",
-      "footerHours": "周一至周四 9:00–18:00（周五请来电）",
+      "hoursText": "周一至周五 9:00–18:00 · 周六、周日休息",
+      "footerHours": "周一至周五 9:00–18:00",
       "transit": {
         "icon": "car",
         "text": "Bell Blvd 主街，诊所设有停车场"
